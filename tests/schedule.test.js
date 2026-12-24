@@ -1,0 +1,7 @@
+const t=require('node:test'),a=require('node:assert'),{schedule:s,planDay:p,dayNumber:d}=require('../schedule.js');
+const deck=Array.from({length:40},(_,i)=>({id:'w'+i}));
+t('missed returns tomorrow, close in 2 days, known new word next week',()=>{a.equal(s(undefined,'miss',100).due,101);a.equal(s(undefined,'close',100).due,102);a.equal(s(undefined,'got',100).due,107)});
+t('recovery climbs 3,7,16 and a miss resets',()=>{let w=s(undefined,'miss',0);const g=[];let day=1;for(let i=0;i<7;i++){w=s(w,'got',day);g.push(w.due-day);day=w.due}a.deepEqual(g,[3,7,16,35,70,70,70]);a.equal(s(w,'miss',day).due,day+1);a.equal(s(s(w,'miss',day),'got',day+1).due,day+4)});
+t('five new a day, no second batch the same day',()=>{const w={};a.equal(p(deck,w,10).fresh.length,5);for(let i=0;i<3;i++)w['w'+i]=s(undefined,'got',10);a.deepEqual(p(deck,w,10).fresh.map(c=>c.id),['w3','w4']);w.w3=s(undefined,'miss',10);w.w4=s(undefined,'miss',10);a.equal(p(deck,w,10).fresh.length,0);const n=p(deck,w,11);a.deepEqual(n.reviews.map(c=>c.id),['w3','w4']);a.equal(n.fresh[0].id,'w5')});
+t('a big backlog is capped and pauses new words',()=>{const w={};for(let i=0;i<20;i++)w['w'+i]=s(undefined,'miss',0);const n=p(deck,w,9);a.equal(n.reviews.length,15);a.equal(n.fresh.length,0)});
+t('days advance by one at local midnight and over clock changes',()=>{a.equal(d(new Date(2026,11,25,0,1))-d(new Date(2026,11,24,23,59)),1);a.equal(d(new Date(2026,2,9))-d(new Date(2026,2,8)),1)});

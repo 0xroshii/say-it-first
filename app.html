@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d5748">
+<title>Say It First</title>
+<style>
+:root{color-scheme:light;--jade:#0d5748;--deep:#083c32;--mint:#d5efe4;--card:#fff;--ink:#14302a;--soft:#4b6760;--line:#c5d9d2;--red:#c9301c;--t1:#b3261e;--t2:#8f5300;--t3:#1c7038;--t4:#2356b8;--t0:#56636b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:var(--jade)}
+body{font:17px/1.45 ui-rounded,'SF Pro Rounded',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+#app{max-width:540px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column;gap:12px}
+h1,h2,p{margin:0}
+h1{font-size:40px;line-height:1.05;color:#fff;letter-spacing:-.02em}
+h2{font-size:22px;line-height:1.25}
+.lead{color:var(--mint)}
+.card{background:var(--card);border-radius:22px;padding:18px}
+.stack{display:flex;flex-direction:column;gap:12px}
+button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;min-height:48px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+button:active{transform:translateY(1px)}
+.main{background:var(--red);border-color:var(--red);color:#fff;font-size:19px;min-height:56px;width:100%}
+.plain{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.onjade{color:#fff}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.top{display:flex;align-items:center;gap:12px;color:#fff}
+.top button{background:none;border-color:#6fa899;color:#fff;min-height:44px}
+.bar{flex:1;height:10px;border-radius:9px;background:var(--deep);overflow:hidden}.bar i{display:block;height:100%;background:#ffcf4a;border-radius:9px}
+.prompt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;min-height:240px}
+.pic{font-size:68px;line-height:1.15;font-weight:700;white-space:pre}
+.dots{display:grid;grid-template-columns:repeat(5,28px);gap:10px;justify-content:center}.dots i{width:28px;height:28px;border-radius:50%;background:var(--jade)}
+.tag{font-size:14px;font-weight:700;color:var(--soft)}
+.soft{color:var(--soft)}
+.py{font-size:46px;line-height:1.15;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+.hz{font-size:26px;font-weight:500}
+.t0{color:var(--t0)}.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}
+.tip{background:#eaf5f0;border-radius:12px;padding:9px 12px;font-size:16px}
+.ex{display:flex;align-items:center;gap:10px}.ex div{flex:1}.ex b{display:block}
+.rate{color:#fff;font-weight:700;text-align:center}
+.grade button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;min-height:60px;border-color:#fff;padding:6px 4px}.grade small{font-weight:500;color:var(--soft);font-size:14px}
+.rec{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #ff9d8d66}}
+.note{background:#fff3cf;color:#4b3500;border-radius:14px;padding:10px 14px;font-size:16px}
+ul{list-style:none;margin:10px 0 0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}li span:last-child{color:var(--soft);text-align:right}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace;border:2px solid var(--line);border-radius:12px;padding:8px}
+@media(max-height:680px){.pic{font-size:54px}.prompt{min-height:190px}.py{font-size:38px}.card{padding:14px}h1{font-size:34px}#app{gap:9px}.stack{gap:9px}}
+@media(prefers-reduced-motion:reduce){.rec{animation:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="live" aria-live="polite" style="position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script>/*DECK*/</script>
+<script>/*SCHEDULE*/</script>
+<script>/*MAIN*/</script>
+</body>
+</html>
