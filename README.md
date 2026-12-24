@@ -4,6 +4,8 @@
 
 A short daily Mandarin speaking round for beginners. See a picture or situation, say it aloud, hear the answer, compare your recording, rate yourself.
 
+Words you miss here also come up more in the other Mandarin games on this site ([Say It First](https://0xroshii.github.io/say-it-first/), [Tone Trainer](https://0xroshii.github.io/tone-trainer/), [Delivery Run](https://0xroshii.github.io/delivery-run/)), through a list kept only in your browser.
+
 ## Highlights
 - **40 words, five new a day**, each with tone-colored pinyin, a pronunciation tip and an example sentence. Chinese characters are optional.
 - **Scheduled review:** missed words return tomorrow, close ones in 2 days. A new word you already know returns in 7 days, then 16, 35 and 70. After a miss the steps are 3, 7, 16, 35, 70.

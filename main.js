@@ -81,7 +81,7 @@ function show(name, html) { screen = name; $app.innerHTML = html; }
 function on(act, fn) { $app.querySelectorAll(`[data-act="${act}"]`).forEach(b => b.onclick = fn); }
 
 function home() {
-  const t = dayNumber(), p = planDay(DECK, S.words, t), n = p.reviews.length + p.fresh.length;
+  const t = dayNumber(), ask = Shared.wanted('say-it-first'), p = planDay(DECK, S.words, t, c => ask(c.hz)), n = p.reviews.length + p.fresh.length;
   const known = DECK.filter(c => S.words[c.id]);
   const parts = [p.reviews.length && plural(p.reviews.length, 'review'), p.fresh.length && plural(p.fresh.length, 'new word')].filter(Boolean).join(' and ');
   const next = known.length ? Math.min(...known.map(c => S.words[c.id].due)) : t;
@@ -101,7 +101,7 @@ function home() {
   on('hz', () => { S.hanzi = !S.hanzi; save(); home(); });
   on('copy', copy);
 }
-function begin(ids, extra) { micMsg = ''; R = { queue: ids, total: ids.length, extra, first: {}, phase: 'ask', noMic: !canRecord }; round(); }
+function begin(ids, extra) { const ask = Shared.wanted('say-it-first'); micMsg = ''; R = { from: Object.fromEntries(ids.map(i => [i, ask(card(i).hz)])), queue: ids, total: ids.length, extra, first: {}, phase: 'ask', noMic: !canRecord }; round(); }
 function leave() { hush(); cancelRec(); dropTake(); R = null; home(); }
 
 function round() {
@@ -111,7 +111,7 @@ function round() {
   const top = `<div class="top"><button data-act="leave">Stop</button><div class="bar" role="progressbar" aria-label="Words finished" aria-valuemin="0" aria-valuemax="${R.total}" aria-valuenow="${done}"><i style="width:${100 * done / R.total}%"></i></div><span>${done}/${R.total}</span></div>`;
   const note = micMsg ? `<p class="note">${micMsg}</p>` : '';
   if (R.phase !== 'answer') {
-    const tag = again ? 'Try it once more' : R.extra ? 'Extra practice' : S.words[c.id] ? 'Review' : 'New word';
+    const tag = again ? 'Try it once more' : R.extra ? 'Extra practice' : R.from[c.id] ? `Missed in ${R.from[c.id]}` : S.words[c.id] ? 'Review' : 'New word';
     const live = R.phase === 'recording', asking = R.phase === 'asking';
     show('round', `${top}<section class="card prompt"><span class="tag">${tag}</span>${pic(c)}<h2>${esc(c.cue)}</h2>
     <span class="soft">${plural(sylls, 'syllable')}</span>${c.hear && !live && !asking ? `<button data-act="hear">Hear them</button>` : ''}</section>${note}
@@ -141,14 +141,14 @@ function rate(r) {
     R.first[id] = r;
     if (!R.extra) { S.words[id] = schedule(S.words[id], r, t); }
     if (!S.days.includes(t)) S.days.push(t);
-    save();
+    save(); const c = card(id); Shared.note('say-it-first', { hz: c.hz, py: flat(c), en: c.en }, r === 'close' ? null : r === 'got');
   }
   if (r === 'miss') R.queue.splice(Math.min(2, R.queue.length), 0, id);
   dropTake(); micMsg = ''; R.dunno = false; R.phase = 'ask'; scrollTo(0, 0);
   if (R.queue.length) round(); else finish();
 }
 function finish() {
-  const ids = Object.keys(R.first), got = ids.filter(i => R.first[i] === 'got').length, t = dayNumber(), extra = R.extra; R = null;
+  const ids = Object.keys(R.first), got = ids.filter(i => R.first[i] === 'got').length, t = dayNumber(), extra = R.extra; R = null; Shared.done('say-it-first');
   const label = { got: 'got it', close: 'close', miss: 'missed' };
   show('end', `<h1>${extra ? 'Extra practice done' : 'That’s today done'}</h1><p class="lead">You said ${got} of ${ids.length} right on the first try, by your own rating.</p>
   <section class="card"><ul style="margin:0">${ids.map(i => { const c = card(i); return `<li><span><b>${flat(c)}</b> ${esc(c.en)}</span><span>${extra ? '' : label[S.words[i].last] + ', '}${when(S.words[i].due, t)}</span></li>`; }).join('')}</ul></section>

@@ -7,14 +7,16 @@ function schedule(prev, rating, today) {
   let step = p.step, gap;
   if (rating === 'miss') { step = -1; gap = 1; }
   else if (rating === 'close') { gap = 2; }
+  else if (prev && prev.due > today) { gap = prev.due - today; } // asked early, so its place in the schedule stays
   else { step = prev ? Math.min(step + 1, STEPS.length - 1) : 1; gap = STEPS[step]; }
   return { step, due: today + gap, first: p.first, seen: p.seen + 1, missed: p.missed + (rating === 'miss' ? 1 : 0), last: rating };
 }
-function planDay(deck, words, today) {
-  const due = deck.filter(c => words[c.id] && words[c.id].due <= today).sort((a, b) => words[a.id].due - words[b.id].due);
+// wanted(card) is true for a word just missed in another game: reviews come early, new words come first.
+function planDay(deck, words, today, wanted = () => false) {
+  const due = deck.filter(c => words[c.id] && (words[c.id].due <= today || wanted(c))).sort((a, b) => words[a.id].due - words[b.id].due);
   const reviews = due.slice(0, REVIEW_LIMIT);
   const startedToday = deck.filter(c => words[c.id] && words[c.id].first === today).length;
   const room = due.length >= REVIEW_LIMIT ? 0 : Math.max(0, NEW_PER_DAY - startedToday);
-  return { reviews, fresh: deck.filter(c => !words[c.id]).slice(0, room) };
+  return { reviews, fresh: deck.filter(c => !words[c.id]).sort((a, b) => !!wanted(b) - !!wanted(a)).slice(0, room) };
 }
 if (typeof module !== 'undefined') module.exports = { schedule, planDay, dayNumber, STEPS };

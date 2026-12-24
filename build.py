@@ -2,7 +2,7 @@
 from pathlib import Path
 r = Path(__file__).parent
 page = (r/'app.html').read_text()
-for mark, name in (('DECK', 'deck.js'), ('SCHEDULE', 'schedule.js'), ('MAIN', 'main.js')):
+for mark, name in (('DECK', 'deck.js'), ('SCHEDULE', 'schedule.js'), ('SHARED', 'shared.js'), ('MAIN', 'main.js')):
     assert page.count(f'/*{mark}*/') == 1
     page = page.replace(f'/*{mark}*/', (r/name).read_text())
 head = '''<meta name="description" content="See it, say it in Mandarin, then hear the answer. A short daily speaking round for beginners.">
