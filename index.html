@@ -51,6 +51,23 @@ button:active{transform:translateY(1px)}
 .note{background:#fff3cf;color:#4b3500;border-radius:14px;padding:10px 14px;font-size:16px}
 ul{list-style:none;margin:10px 0 0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}li span:last-child{color:var(--soft);text-align:right}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.modes{display:flex;gap:6px;background:var(--deep);border-radius:18px;padding:5px}
+.modes button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;background:none;border-color:transparent;color:#fff;padding:6px 8px;font-size:16px}
+.modes button[aria-pressed=true]{background:#fff;color:var(--ink)}.modes small{font-weight:500;font-size:13px;opacity:.85}
+.top h1.sm{font-size:28px;flex:1}
+.pys{font-size:28px;line-height:1.3;font-weight:800}
+.hzs{font-size:21px}
+.gp{gap:10px}.gp h2{font-size:21px}
+.base{display:flex;flex-direction:column;gap:2px;background:#eaf5f0;border-radius:14px;padding:10px 12px;width:100%}
+h3{display:flex;justify-content:space-between;gap:10px;margin:16px 0 0;font-size:17px}h3:first-child{margin-top:0}h3 span:last-child{color:var(--soft)}
+li.w{padding:0}
+.wrow{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;font-weight:500;background:none;border:0;border-radius:0;padding:6px 0;min-height:44px}
+.wrow span:last-child{color:var(--soft);text-align:right;flex:none}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:var(--soft)}
+select{font:inherit;font-size:16px;color:var(--ink);background:#fff;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:8px 10px;width:100%}
+li.chap{align-items:center}li.chap div{display:flex;flex-direction:column;gap:4px;flex:1}li.chap small{color:var(--soft);font-size:14px}
+li.chap .bar{flex:none;height:8px;background:var(--line)}li.chap .bar i{background:var(--jade)}li.chap button{flex:none}
+.card .bar{flex:none;background:var(--line)}.card .bar i{background:var(--jade)}
 textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace;border:2px solid var(--line);border-radius:12px;padding:8px}
 @media(max-height:680px){.pic{font-size:54px}.prompt{min-height:190px}.py{font-size:38px}.card{padding:14px}h1{font-size:34px}#app{gap:9px}.stack{gap:9px}}
 @media(prefers-reduced-motion:reduce){.rec{animation:none}}
@@ -108,7 +125,462 @@ const DECK = [
  {id:'che',hz:'车',py:'chē',en:'car, vehicle',pic:'🚗',cue:'Name it with the short everyday word.',ex:['我的车在这儿','Wǒ de chē zài zhèr','My car is here'],tip:'High and level, close to “chuh”.'},
  {id:'yiyuan',hz:'医院',py:'yī.yuàn',en:'hospital',pic:'🏥',cue:'Name this place.',ex:['医院在哪儿？','Yīyuàn zài nǎr?','Where is the hospital?'],tip:'High and level, then fall.'},
  {id:'chaoshi',hz:'超市',py:'chāo.shì',en:'supermarket',pic:'🛒',cue:'Where do you buy groceries?',ex:['我在超市','Wǒ zài chāoshì','I’m at the supermarket'],tip:'High and level, then fall.'},
- {id:'nar',hz:'哪儿',py:'nǎr',en:'where',pic:'📍❓',cue:'You are lost. Which question word do you need? One syllable.',ex:['你在哪儿？','Nǐ zài nǎr?','Where are you?'],tip:'Low dip asks “where”. A falling nàr means “there”.'}
+ {id:'nar',hz:'哪儿',py:'nǎr',en:'where',pic:'📍❓',cue:'You are lost. Which question word do you need? One syllable.',ex:['你在哪儿？','Nǐ zài nǎr?','Where are you?'],tip:'Low dip asks “where”. A falling nàr means “there”.'},
+ // Day 9: me, you, them
+ {id:'wo',hz:'我',py:'wǒ',en:'I, me',pic:'🙋',cue:'Point at yourself. Say the word for “me”.',ex:['我也要','Wǒ yě yào','Me too (I want one too)'],tip:'Low dip. Never a high wō.'},
+ {id:'ni',hz:'你',py:'nǐ',en:'you',pic:'👉🧑',cue:'Point at the person in front of you. Say “you”.',ex:['你是老师吗？','Nǐ shì lǎoshī ma?','Are you a teacher?'],tip:'Low dip, a short “nee”.'},
+ {id:'ta',hz:'他',py:'tā',en:'he, she, it (他 她 它)',pic:'👨 👩 🐱',cue:'Talk about someone who isn’t here: him, her, even the cat. One sound for all three.',ex:['她是我的朋友','Tā shì wǒ de péngyou','She is my friend'],tip:'他 她 它 all sound tā: high and level.'},
+ {id:'women',hz:'我们',py:'wǒ.men',en:'we, us',pic:'👫',cue:'You and your friend, together. Say “we”.',ex:['我们是朋友','Wǒmen shì péngyou','We are friends'],tip:'wǒ dips, men is short and light.'},
+ {id:'tamen',hz:'他们',py:'tā.men',en:'they, them',pic:'👨‍👩‍👧 ➡️',cue:'Talk about that group over there. Say “they”.',ex:['它们是我的猫','Tāmen shì wǒ de māo','They are my cats'],tip:'tā stays high, men is light. 他们 她们 它们 all sound the same.'},
+ // Day 10: hello and who
+ {id:'nihao',hz:'你好',py:'nǐ hǎo',en:'hello',pic:'👋🙂',cue:'You meet someone new. Greet them.',ex:['你们好！','Nǐmen hǎo!','Hello, everyone!'],tip:'Written as two dips, said ní hǎo: the first one rises.'},
+ {id:'nin',hz:'您',py:'nín',en:'you (polite)',pic:'👴🙇',cue:'You greet your friend’s grandfather. Use the polite “you”.',ex:['您好！','Nín hǎo!','Hello! (polite)'],tip:'Rises. It is nǐ with respect added.'},
+ {id:'nimen',hz:'你们',py:'nǐ.men',en:'you (plural)',pic:'👉👥',cue:'Talk to a whole group at once: “You all…”',ex:['你们是中国人吗？','Nǐmen shì Zhōngguó rén ma?','Are you all Chinese?'],tip:'Dip, then a light men.'},
+ {id:'dajia',hz:'大家',py:'dà.jiā',en:'everyone',pic:'👥👥👥',cue:'You walk into a room full of people. “Hello, ___!”',ex:['大家好！','Dàjiā hǎo!','Hello, everyone!'],tip:'Fall, then high and level.'},
+ {id:'shei',hz:'谁',py:'shéi',en:'who',pic:'🚪❓',cue:'Someone knocks on the door. Ask “who?”',ex:['他是谁？','Tā shì shéi?','Who is he?'],tip:'Rises. Some people say shuí. Both are fine.'},
+ // Day 11: rescue phrases
+ {id:'tingbudong',hz:'我听不懂',py:'wǒ tīng.bu.dǒng',en:'I don’t understand (what I hear)',pic:'👂😵‍💫',cue:'Someone speaks fast Mandarin to you. Tell them you can’t follow.',hear:'你今天晚上想去哪儿吃饭？',ex:['对不起，我听不懂','Duìbuqǐ, wǒ tīngbudǒng','Sorry, I don’t understand'],tip:'bu is short and light in the middle. dǒng dips at the end.'},
+ {id:'shuoman',hz:'你可以说慢一点吗',py:'nǐ kě.yǐ shuō màn yì.diǎn ma',en:'can you speak a bit slower?',pic:'🐢🗣️',cue:'They are talking too fast. Politely ask them to slow down.',hear:'你好！你是哪国人？你来中国多久了？',ex:['请你说慢一点','Qǐng nǐ shuō màn yìdiǎn','Please speak a bit slower'],tip:'màn falls, then yìdiǎn. The ma at the end makes it a polite question.'},
+ {id:'shenmeyisi',hz:'这个是什么意思',py:'zhè.ge shì shén.me yì.si',en:'what does this mean?',pic:'📝❓',cue:'You see a word on the menu you don’t know. Point and ask what it means.',ex:['“可爱”是什么意思？','“Kě’ài” shì shénme yìsi?','What does “kě’ài” mean?'],tip:'shì falls, shén rises, yìsi ends light. No ma: shénme already asks.'},
+ {id:'zaishuo',hz:'再说一遍',py:'zài shuō yí.biàn',en:'say it again',pic:'🔁🗣️',cue:'You missed what they said. Ask them to say it one more time.',ex:['请再说一遍','Qǐng zài shuō yíbiàn','Please say it again'],tip:'yí rises because biàn falls right after it.'},
+ {id:'meishi',hz:'没事',py:'méi.shì',en:'it’s nothing, I’m fine',pic:'👌',cue:'You trip and a friend asks if you’re okay. Tell them it’s nothing.',hear:'你没事吧？',ex:['没事，没事','Méishì, méishì','It’s fine, it’s fine'],tip:'Rise, then fall. Shorter than méi guānxi.'},
+ // Day 12: family
+ {id:'baba',hz:'爸爸',py:'bà.ba',en:'dad',pic:'👨',cue:'Introduce your father: “This is my ___.”',ex:['这是我爸爸','Zhè shì wǒ bàba','This is my dad'],tip:'Fall, then a light ba.'},
+ {id:'mama',hz:'妈妈',py:'mā.ma',en:'mom',pic:'👩',cue:'Introduce your mother: “This is my ___.”',ex:['我妈妈很忙','Wǒ māma hěn máng','My mom is busy'],tip:'High, then light. Not mǎ (horse).'},
+ {id:'gege',hz:'哥哥',py:'gē.ge',en:'older brother',pic:'👦⬆️',cue:'Your brother is older than you. What do you call him?',ex:['我哥哥是医生','Wǒ gēge shì yīshēng','My older brother is a doctor'],tip:'High, then light, close to “guh-guh”.'},
+ {id:'jiejie',hz:'姐姐',py:'jiě.jie',en:'older sister',pic:'👧⬆️',cue:'Your sister is older than you. What do you call her?',ex:['我姐姐喜欢唱歌','Wǒ jiějie xǐhuan chàng gē','My older sister likes singing'],tip:'Dip, then light.'},
+ {id:'jiaren',hz:'家人',py:'jiā.rén',en:'family members',pic:'👨‍👩‍👧‍👦',cue:'Everyone in your family photo. One word for them all.',ex:['我爱我的家人','Wǒ ài wǒ de jiārén','I love my family'],tip:'High and level, then rise.'},
+ // Day 13: more family
+ {id:'didi',hz:'弟弟',py:'dì.di',en:'younger brother',pic:'👦⬇️',cue:'Your brother is younger than you. What do you call him?',ex:['我弟弟八岁','Wǒ dìdi bā suì','My little brother is eight'],tip:'Fall, then light.'},
+ {id:'meimei',hz:'妹妹',py:'mèi.mei',en:'younger sister',pic:'👧⬇️',cue:'Your sister is younger than you. What do you call her?',ex:['我妹妹很可爱','Wǒ mèimei hěn kě’ài','My little sister is cute'],tip:'Fall, then light. No duō after hěn.'},
+ {id:'erzi',hz:'儿子',py:'ér.zi',en:'son',pic:'👶👦',cue:'A father points at his boy. “This is my ___.”',ex:['他有两个儿子','Tā yǒu liǎng ge érzi','He has two sons'],tip:'ér rises with a curled tongue, zi is light.'},
+ {id:'nver',hz:'女儿',py:'nǚ.ér',en:'daughter',pic:'👶👧',cue:'A mother points at her girl. “This is my ___.”',ex:['她女儿是大学生','Tā nǚ’ér shì dàxuéshēng','Her daughter is a university student'],tip:'nǚ: round your lips for ü, then dip.'},
+ {id:'haizi',hz:'孩子',py:'hái.zi',en:'child',pic:'🧒',cue:'Ask a new friend if they have kids.',ex:['你有孩子吗？','Nǐ yǒu háizi ma?','Do you have children?'],tip:'Rise, then light zi.'},
+ // Day 14: names and age
+ {id:'mingzi',hz:'名字',py:'míng.zi',en:'name',pic:'📛',cue:'You want to know someone’s name. Say the word “name”.',ex:['你叫什么名字？','Nǐ jiào shénme míngzi?','What’s your name?'],tip:'Rise, then a light zi.'},
+ {id:'jiao',hz:'叫',py:'jiào',en:'be called',pic:'📛🗣️',cue:'“My name is…” Say the verb that goes after wǒ.',ex:['我叫大卫','Wǒ jiào Dàwèi','My name is David'],tip:'Falls. Use jiào for names, not shì.'},
+ {id:'sui',hz:'岁',py:'suì',en:'years old',pic:'🎂',cue:'Someone asks your age. Say the word that goes after the number.',hear:'你几岁？',ex:['她三岁','Tā sān suì','She is three'],tip:'Falls. No shì needed: tā sān suì.'},
+ {id:'renshi',hz:'认识',py:'rèn.shi',en:'know (a person)',pic:'🤝',cue:'You have just met someone. “Nice to ___ you.”',ex:['认识你很高兴','Rènshi nǐ hěn gāoxìng','Nice to meet you'],tip:'Fall, then a light shi. For facts use zhīdào.'},
+ {id:'pengyou',hz:'朋友',py:'péng.you',en:'friend',pic:'🧑‍🤝‍🧑',cue:'Introduce your buddy: “This is my ___.”',ex:['他是我的好朋友','Tā shì wǒ de hǎo péngyou','He is my good friend'],tip:'Rise, then a light you.'},
+ // Day 15: jobs
+ {id:'laoshi',hz:'老师',py:'lǎo.shī',en:'teacher',pic:'👩‍🏫',cue:'Who stands at the front of the classroom?',ex:['老师好！','Lǎoshī hǎo!','Hello, teacher!'],tip:'Dip, then high and level.'},
+ {id:'xuesheng',hz:'学生',py:'xué.sheng',en:'student',pic:'🎒',cue:'Who sits in the classroom and learns?',ex:['我是学生','Wǒ shì xuésheng','I’m a student'],tip:'Rise, then a light sheng.'},
+ {id:'yisheng',hz:'医生',py:'yī.shēng',en:'doctor',pic:'🧑‍⚕️',cue:'Who works at the hospital and treats you?',ex:['我要看医生','Wǒ yào kàn yīshēng','I need to see a doctor'],tip:'Both high and level.'},
+ {id:'gongzuo',hz:'工作',py:'gōng.zuò',en:'work, job',pic:'💼',cue:'Ask what someone does for a living: “What ___ do you do?”',ex:['你做什么工作？','Nǐ zuò shénme gōngzuò?','What do you do for work?'],tip:'High and level, then fall.'},
+ {id:'gongsi',hz:'公司',py:'gōng.sī',en:'company',pic:'🏢',cue:'You work there every weekday. Not a shop, a ___.',ex:['我在公司工作','Wǒ zài gōngsī gōngzuò','I work at a company'],tip:'Both high and level.'},
+ // Day 16: counting
+ {id:'yi',hz:'一',py:'yī',en:'one',dots:1,cue:'How many dots?',ex:['一、二、三','yī, èr, sān','one, two, three'],tip:'High and level when counting. Before other words it changes: yí ge, yì bēi.'},
+ {id:'er',hz:'二',py:'èr',en:'two (counting)',dots:2,cue:'How many dots? You are counting, not ordering.',ex:['二加二是四','Èr jiā èr shì sì','2 + 2 is 4'],tip:'Falls with a curled tongue. Before a measure word use liǎng.'},
+ {id:'san',hz:'三',py:'sān',en:'three',dots:3,cue:'How many dots?',ex:['三杯茶','sān bēi chá','three cups of tea'],tip:'High and level, flat tongue s. Not shān.'},
+ {id:'wu',hz:'五',py:'wǔ',en:'five',dots:5,cue:'How many dots?',ex:['五个苹果','wǔ ge píngguǒ','five apples'],tip:'Low dip, round lips.'},
+ {id:'ba',hz:'八',py:'bā',en:'eight',dots:8,cue:'How many dots?',ex:['八个人','bā ge rén','eight people'],tip:'High and level. Don’t skip it after qī when counting fast.'},
+ // Day 17: big numbers
+ {id:'yibai',hz:'一百',py:'yì bǎi',en:'one hundred',pic:'💯',cue:'Say the number on the sign.',ex:['一百块','yì bǎi kuài','a hundred yuan'],tip:'yì falls before bǎi. bǎi dips; bēi (cup) stays high.'},
+ {id:'yiqian',hz:'一千',py:'yì qiān',en:'one thousand',pic:'1000',cue:'Say this number.',ex:['一千块太贵了','Yì qiān kuài tài guì le','A thousand yuan is too expensive'],tip:'yì falls, qiān is high and level. Money (qián) rises.'},
+ {id:'ban',hz:'半',py:'bàn',en:'half',pic:'🕠',cue:'The clock shows 5:30. “Five and a ___.”',ex:['现在五点半','Xiànzài wǔ diǎn bàn','It’s half past five'],tip:'Falls. Half of something is yíbàn.'},
+ {id:'yiban',hz:'一半',py:'yí.bàn',en:'one half (of it)',pic:'🍕✂️',cue:'You split your pizza equally. Each person gets ___.',ex:['我吃一半，你吃一半','Wǒ chī yíbàn, nǐ chī yíbàn','I eat half, you eat half'],tip:'yí rises because bàn falls.'},
+ {id:'diyi',hz:'第一',py:'dì yī',en:'first, number one',pic:'🥇',cue:'You won the race. Which place?',ex:['今天是第一天','Jīntiān shì dì yī tiān','Today is the first day'],tip:'dì falls, yī stays high: ordinals keep yī.'},
+ // Day 18: money
+ {id:'qian',hz:'钱',py:'qián',en:'money',pic:'💴',cue:'You pay with it. Name it.',ex:['我没有钱','Wǒ méiyǒu qián','I have no money'],tip:'Rises. Thousand (qiān) stays high.'},
+ {id:'kuai',hz:'块',py:'kuài',en:'yuan (spoken); a piece',pic:'¥50',cue:'Say the price the everyday way: fifty ___.',ex:['五十块','wǔshí kuài','fifty yuan'],tip:'Falls. The everyday word for yuán.'},
+ {id:'yuan',hz:'元',py:'yuán',en:'yuan (written, formal)',pic:'🧾',cue:'Read the price on a printed receipt, the formal way: seventy-five ___.',ex:['七十五元','qīshíwǔ yuán','seventy-five yuan'],tip:'Rises. People say kuài, signs say yuán.'},
+ {id:'pianyi',hz:'便宜',py:'pián.yi',en:'cheap',pic:'🏷️⬇️',cue:'A cup of tea costs ¥1. Describe the price.',ex:['这个很便宜','Zhège hěn piányi','This is cheap'],tip:'pián rises (not biàn), yi is light. Opposite of guì.'},
+ {id:'mai3',hz:'买',py:'mǎi',en:'buy',pic:'🛍️',cue:'You’re the customer. “I want to ___ this one.”',ex:['我想买这个','Wǒ xiǎng mǎi zhège','I want to buy this'],tip:'Dips. Sell (mài) falls.'},
+ // Day 19: shopping
+ {id:'mai4',hz:'卖',py:'mài',en:'sell',pic:'🧑‍🍳🏪',cue:'Ask the stall owner: “Do you ___ fruit here?”',ex:['这儿卖水果吗？','Zhèr mài shuǐguǒ ma?','Do you sell fruit here?'],tip:'Falls. Buy (mǎi) dips.'},
+ {id:'shangdian',hz:'商店',py:'shāng.diàn',en:'shop',pic:'🏪',cue:'Where do you go to buy things? The general word.',ex:['商店里有很多东西','Shāngdiàn li yǒu hěn duō dōngxi','There are lots of things in the shop'],tip:'High and level, then fall.'},
+ {id:'dongxi',hz:'东西',py:'dōng.xi',en:'thing, stuff',pic:'📦',cue:'You’re heading out shopping. “I’m going to buy ___.”',ex:['我去买东西','Wǒ qù mǎi dōngxi','I’m going shopping'],tip:'High, then a light xi. Literally “east-west”.'},
+ {id:'ji',hz:'几',py:'jǐ',en:'how many (small number)',pic:'🍎❓',cue:'You expect fewer than ten. Ask “how many?”',ex:['你要几个？','Nǐ yào jǐ ge?','How many do you want?'],tip:'Dips. Use duōshao for big amounts and prices.'},
+ {id:'ge',hz:'个',py:'gè',en:'(everyday measure word)',pic:'1️⃣🍎',cue:'“One ___ apple.” Say the everyday measure word.',ex:['一个苹果','yí ge píngguǒ','one apple'],tip:'Usually light after a number: yí ge. Falls when stressed.'},
+ // Day 20: cute is not many
+ {id:'henkeai',hz:'很可爱',py:'hěn kě.ài',en:'(is) cute',pic:'🐱💕',cue:'A kitten looks up at you. Say it’s cute. No “many” in it.',ex:['你的狗很可爱','Nǐ de gǒu hěn kě’ài','Your dog is cute'],tip:'hěn, then kě’ài. No duō: hěn duō means “many”.'},
+ {id:'henduomao',hz:'很多猫',py:'hěn duō māo',en:'lots of cats',pic:'🐱🐱🐱🐱🐱',cue:'The café is full of cats. Say “lots of cats”.',ex:['这儿有很多猫','Zhèr yǒu hěn duō māo','There are lots of cats here'],tip:'Here duō belongs: hěn duō = many. For “cute” there is no duō.'},
+ {id:'zhezhi',hz:'这只猫',py:'zhè zhī māo',en:'this cat',pic:'👇🐱',cue:'The cat is right by your feet. Say “this cat”.',ex:['我很喜欢这只猫','Wǒ hěn xǐhuan zhè zhī māo','I really like this cat'],tip:'zhè falls, zhī stays high and level. Don’t flatten them into one tone.'},
+ {id:'nazhi',hz:'那只狗',py:'nà zhī gǒu',en:'that dog',pic:'👉　🐶',cue:'The dog is across the street. Say “that dog”.',ex:['那只狗是你的吗？','Nà zhī gǒu shì nǐ de ma?','Is that dog yours?'],tip:'nà falls, zhī high and level, gǒu dips. zhī is the animal measure word.'},
+ {id:'henxihuan',hz:'我很喜欢猫',py:'wǒ hěn xǐ.huan māo',en:'I really like cats',pic:'😍🐱',cue:'Tell a friend you really love cats in general.',ex:['我很喜欢狗，不喜欢猫','Wǒ hěn xǐhuan gǒu, bù xǐhuan māo','I really like dogs, not cats'],tip:'hěn goes before xǐhuan. No shì, no duō.'},
+ // Day 21: fizzy drinks
+ {id:'qishui',hz:'汽水',py:'qì.shuǐ',en:'soda, soft drink',pic:'🥤',cue:'A sweet fizzy drink in a can. Name it.',ex:['请给我一杯汽水','Qǐng gěi wǒ yì bēi qìshuǐ','A soda, please'],tip:'Fall, then dip. Sweet and fizzy.'},
+ {id:'qipaoshui',hz:'气泡水',py:'qì.pào shuǐ',en:'sparkling water',pic:'💧🫧',cue:'Plain water with bubbles, no sugar. Name it.',ex:['我要气泡水，不要汽水','Wǒ yào qìpào shuǐ, búyào qìshuǐ','I want sparkling water, not soda'],tip:'qì-pào both fall: “air-bubble” water.'},
+ {id:'sudashui',hz:'苏打水',py:'sū.dá shuǐ',en:'soda water',pic:'🫧🍋',cue:'Fizzy mixer water from the bar. Name it.',ex:['我想喝苏打水','Wǒ xiǎng hē sūdá shuǐ','I’d like soda water'],tip:'sū high, dá rises, shuǐ dips. Three drinks: qìshuǐ, qìpào shuǐ, sūdá shuǐ.'},
+ {id:'kele',hz:'可乐',py:'kě.lè',en:'cola, Coke',pic:'🥤🟤',cue:'Dark, sweet and fizzy. Name it.',ex:['我喜欢可口可乐','Wǒ xǐhuan Kěkǒu Kělè','I like Coca-Cola'],tip:'Dip, then fall. Not two falling tones.'},
+ {id:'pijiu',hz:'啤酒',py:'pí.jiǔ',en:'beer',pic:'🍺',cue:'You want two of these at the bar. Name the drink.',ex:['请给我两杯啤酒','Qǐng gěi wǒ liǎng bēi píjiǔ','Two beers, please'],tip:'Rise, then dip. jiǔ sounds like nine.'},
+ // Day 22: meals and dishes
+ {id:'fan',hz:'饭',py:'fàn',en:'meal; cooked rice',pic:'🍱',cue:'Hungry at noon. “Let’s go eat ___.” Say the word after chī.',ex:['我们去吃饭吧','Wǒmen qù chī fàn ba','Let’s go eat'],tip:'Falls. chī fàn means “have a meal”.'},
+ {id:'cai',hz:'菜',py:'cài',en:'dish; vegetables',pic:'🥬🍲',cue:'At a restaurant: “This ___ is tasty.”',ex:['这个菜很好吃','Zhège cài hěn hǎochī','This dish is tasty'],tip:'Falls. ts sound, like the end of “cats”.'},
+ {id:'jidan',hz:'鸡蛋',py:'jī.dàn',en:'egg',pic:'🥚',cue:'Name this breakfast food.',ex:['我早饭吃鸡蛋','Wǒ zǎofàn chī jīdàn','I eat eggs for breakfast'],tip:'High, then fall. “Chicken egg.”'},
+ {id:'jiaozi',hz:'饺子',py:'jiǎo.zi',en:'dumplings',pic:'🥟',cue:'Name this food.',ex:['我想吃饺子','Wǒ xiǎng chī jiǎozi','I want dumplings'],tip:'Dip, then a light zi.'},
+ {id:'miantiao',hz:'面条儿',py:'miàn.tiáor',en:'noodles',pic:'🍜',cue:'Long and slurpy in a bowl. Name it.',ex:['一碗面条儿','yì wǎn miàntiáor','a bowl of noodles'],tip:'Fall, then rise with a curled r.'},
+ // Day 23: breakfast table
+ {id:'mianbao',hz:'面包',py:'miàn.bāo',en:'bread',pic:'🍞',cue:'Name this food.',ex:['我买了面包','Wǒ mǎi le miànbāo','I bought bread'],tip:'Fall, then high and level.'},
+ {id:'niunai',hz:'牛奶',py:'niú.nǎi',en:'milk',pic:'🥛',cue:'White drink from a cow. Name it.',ex:['我喝牛奶','Wǒ hē niúnǎi','I drink milk'],tip:'Rise, then dip.'},
+ {id:'pingguo',hz:'苹果',py:'píng.guǒ',en:'apple',pic:'🍎',cue:'Name this fruit. Also a phone brand.',ex:['这个苹果很大','Zhège píngguǒ hěn dà','This apple is big'],tip:'Rise, then dip.'},
+ {id:'shuiguo',hz:'水果',py:'shuǐ.guǒ',en:'fruit',pic:'🍎🍌🍇',cue:'One word for all of these.',ex:['我喜欢吃水果','Wǒ xǐhuan chī shuǐguǒ','I like eating fruit'],tip:'Two dips: said shuí guǒ, the first one rises.'},
+ {id:'baozi',hz:'包子',py:'bāo.zi',en:'steamed bun',pic:'⚪️🥢',cue:'Soft white bun with a filling, from the breakfast stall. Name it.',ex:['两个包子','liǎng ge bāozi','two steamed buns'],tip:'High, then a light zi. Dumplings are jiǎozi.'},
+ // Day 24: meals of the day
+ {id:'zaofan',hz:'早饭',py:'zǎo.fàn',en:'breakfast',pic:'🌅🍳',cue:'The meal you eat right after you wake up.',ex:['你吃早饭了吗？','Nǐ chī zǎofàn le ma?','Have you had breakfast?'],tip:'Dip, then fall.'},
+ {id:'wufan',hz:'午饭',py:'wǔ.fàn',en:'lunch',pic:'☀️🍱',cue:'The meal at noon.',ex:['我们一起吃午饭吧','Wǒmen yìqǐ chī wǔfàn ba','Let’s have lunch together'],tip:'Dip, then fall.'},
+ {id:'wanfan',hz:'晚饭',py:'wǎn.fàn',en:'dinner',pic:'🌙🍲',cue:'The meal in the evening.',ex:['晚饭吃什么？','Wǎnfàn chī shénme?','What’s for dinner?'],tip:'Dip, then fall.'},
+ {id:'zuofan',hz:'做饭',py:'zuò fàn',en:'cook (a meal)',pic:'🧑‍🍳',cue:'You’re in the kitchen making dinner. “I’m ___.”',ex:['妈妈在做饭','Māma zài zuò fàn','Mom is cooking'],tip:'Two falls. zuò, not zòu.'},
+ {id:'fandian',hz:'饭店',py:'fàn.diàn',en:'restaurant',pic:'🍽️🏠',cue:'You don’t want to cook tonight. Where do you go?',ex:['这个饭店很贵','Zhège fàndiàn hěn guì','This restaurant is expensive'],tip:'Two falls.'},
+ // Day 25: treats and trading
+ {id:'qiaokeli',hz:'巧克力冰淇淋',py:'qiǎo.kè.lì bīng.qí.lín',en:'chocolate ice cream',pic:'🍫🍦',cue:'Your favourite dessert, the brown flavour. Name it.',ex:['我喜欢巧克力冰淇淋','Wǒ xǐhuan qiǎokèlì bīngqílín','I like chocolate ice cream'],tip:'qiǎo-kè-lì: dip, fall, fall. Hold the n at the end of lín.'},
+ {id:'chaogu',hz:'炒股',py:'chǎo.gǔ',en:'trade stocks',pic:'📈',cue:'You buy and sell shares. Say what you do. Literally “stir-fry stocks”.',ex:['我喜欢炒股','Wǒ xǐhuan chǎogǔ','I like trading stocks'],tip:'Two dips, said cháo gǔ: the first one rises.'},
+ {id:'rinei',hz:'日内交易',py:'rì.nèi jiāo.yì',en:'day trading',pic:'📊⏱️',cue:'You open and close every trade the same day. Name it.',ex:['我不喜欢日内交易','Wǒ bù xǐhuan rìnèi jiāoyì','I don’t like day trading'],tip:'rì-nèi falls twice. jiāo-yì: no L sound in yì.'},
+ {id:'dengyu',hz:'等于',py:'děng.yú',en:'equals',pic:'3 + 4 = 7',cue:'Say only the “=” sign.',ex:['三加四等于七','Sān jiā sì děngyú qī','3 + 4 equals 7'],tip:'Dip, then rise.'},
+ {id:'buxihuan',hz:'不喜欢',py:'bù xǐ.huan',en:'don’t like',pic:'😖🍺',cue:'Tell a friend you don’t like beer.',ex:['我不喜欢喝啤酒','Wǒ bù xǐhuan hē píjiǔ','I don’t like drinking beer'],tip:'bù stays falling before xǐ. No shì.'},
+ // Day 26: core verbs
+ {id:'chi',hz:'吃',py:'chī',en:'eat',pic:'😋🍜',cue:'“I want to ___ noodles.” Say the action.',ex:['你想吃什么？','Nǐ xiǎng chī shénme?','What do you want to eat?'],tip:'High and level, tongue curled back.'},
+ {id:'he',hz:'喝',py:'hē',en:'drink',pic:'🥤😋',cue:'“I want to ___ tea.” Say the action.',ex:['你想喝什么？','Nǐ xiǎng hē shénme?','What would you like to drink?'],tip:'High and level, close to “huh”.'},
+ {id:'xiang',hz:'想',py:'xiǎng',en:'would like to; miss',pic:'💭🍜',cue:'“I ___ eat noodles.” A softer word than yào.',ex:['我想你','Wǒ xiǎng nǐ','I miss you'],tip:'Dips. Softer than yào.'},
+ {id:'ai',hz:'爱',py:'ài',en:'love',pic:'❤️',cue:'Stronger than xǐhuan. Tell your family how you feel.',ex:['我爱你','Wǒ ài nǐ','I love you'],tip:'One falling sound, like “eye!”'},
+ {id:'gei',hz:'给',py:'gěi',en:'give; for',pic:'🎁➡️',cue:'At the counter: “Please ___ me a cup of water.”',ex:['请给我一杯水','Qǐng gěi wǒ yì bēi shuǐ','A cup of water, please'],tip:'Dips, like “gay”. Never put yào after qǐng gěi wǒ.'},
+ // Day 27: parts of the day
+ {id:'shangwu',hz:'上午',py:'shàng.wǔ',en:'morning (before noon)',pic:'🕙',cue:'It is 10 a.m. Which part of the day?',ex:['我上午工作','Wǒ shàngwǔ gōngzuò','I work in the morning'],tip:'Fall, then dip. Earlier than this is zǎoshang.'},
+ {id:'zhongwu',hz:'中午',py:'zhōng.wǔ',en:'noon',pic:'🕛☀️',cue:'12 o’clock, lunch time. Which part of the day?',ex:['中午吃什么？','Zhōngwǔ chī shénme?','What’s for lunch?'],tip:'High, then dip.'},
+ {id:'xiawu',hz:'下午',py:'xià.wǔ',en:'afternoon',pic:'🕒',cue:'It is 3 p.m. Which part of the day?',ex:['下午见','Xiàwǔ jiàn','See you this afternoon'],tip:'Fall, then dip.'},
+ {id:'wanshang',hz:'晚上',py:'wǎn.shang',en:'evening, night',pic:'🌙',cue:'It is 8 p.m. Which part of the day?',ex:['晚上好','Wǎnshang hǎo','Good evening'],tip:'Dip, then a light shang.'},
+ {id:'baitian',hz:'白天',py:'bái.tiān',en:'daytime',pic:'🌞🏙️',cue:'Not at night: while the sun is up.',ex:['白天很热','Báitiān hěn rè','It’s hot in the daytime'],tip:'Rise, then high and level.'},
+ // Day 28: clock time
+ {id:'dian',hz:'点',py:'diǎn',en:'o’clock',pic:'🕗',cue:'Say the time: eight ___.',ex:['现在八点','Xiànzài bā diǎn','It’s eight o’clock'],tip:'Dips. Shop (diàn) falls.'},
+ {id:'fenzhong',hz:'分钟',py:'fēn.zhōng',en:'minute(s)',pic:'⏱️ 5',cue:'“Wait five ___.”',ex:['五分钟','wǔ fēnzhōng','five minutes'],tip:'Both high and level.'},
+ {id:'xiaoshi',hz:'小时',py:'xiǎo.shí',en:'hour',pic:'⏳',cue:'Sixty minutes. Name it.',ex:['我工作八个小时','Wǒ gōngzuò bā ge xiǎoshí','I work eight hours'],tip:'Dip, then rise.'},
+ {id:'shijian',hz:'时间',py:'shí.jiān',en:'time (free time)',pic:'🗓️❓',cue:'Ask a friend if they are free: “Do you have ___?”',ex:['你有时间吗？','Nǐ yǒu shíjiān ma?','Do you have time?'],tip:'Rise, then high and level.'},
+ {id:'shihou',hz:'时候',py:'shí.hou',en:'(the) time when',pic:'⏰❓',cue:'Ask “when?”: “What ___ are you going?”',ex:['你什么时候去？','Nǐ shénme shíhou qù?','When are you going?'],tip:'Rise, then a light hou. shénme shíhou = when.'},
+ // Day 29: calendar
+ {id:'nian',hz:'年',py:'nián',en:'year',pic:'📆',cue:'Twelve months make one ___.',ex:['一年有十二个月','Yì nián yǒu shí’èr ge yuè','A year has twelve months'],tip:'Rises.'},
+ {id:'yue',hz:'月',py:'yuè',en:'month; moon',pic:'🌙📅',cue:'January is “one ___”.',ex:['一月一号','Yī yuè yī hào','January 1st'],tip:'Falls. Round your lips: yuè.'},
+ {id:'hao4',hz:'号',py:'hào',en:'date (day of the month)',pic:'📅 24',cue:'Say the date: today is the 24th ___.',ex:['今天几号？','Jīntiān jǐ hào?','What’s the date today?'],tip:'Falls. Not hǎo (good).'},
+ {id:'xingqi',hz:'星期',py:'xīng.qī',en:'week',pic:'🗓️ 7',cue:'Seven days make one ___.',ex:['星期一我上班','Xīngqīyī wǒ shàngbān','On Monday I go to work'],tip:'Both high and level. Monday is xīngqīyī.'},
+ {id:'xingqitian',hz:'星期天',py:'xīng.qī.tiān',en:'Sunday',pic:'☀️😴',cue:'The last day of the weekend. Name it.',ex:['星期日你做什么？','Xīngqīrì nǐ zuò shénme?','What do you do on Sunday?'],tip:'Three high, level tones. 星期日 xīngqīrì means the same.'},
+ // Day 30: years and days
+ {id:'jinnian',hz:'今年',py:'jīn.nián',en:'this year',pic:'📆👇',cue:'Not last year, not next year.',ex:['我今年三十岁','Wǒ jīnnián sānshí suì','I’m thirty this year'],tip:'High, then rise.'},
+ {id:'mingnian',hz:'明年',py:'míng.nián',en:'next year',pic:'📆➡️',cue:'The year after this one.',ex:['明年我去中国','Míngnián wǒ qù Zhōngguó','Next year I’m going to China'],tip:'Two rises.'},
+ {id:'qunian',hz:'去年',py:'qù.nián',en:'last year',pic:'⬅️📆',cue:'The year before this one.',ex:['去年我很忙','Qùnián wǒ hěn máng','Last year I was busy'],tip:'Fall, then rise. qù = gone.'},
+ {id:'tian',hz:'天',py:'tiān',en:'day; sky',pic:'☀️×3',cue:'Count them: three ___ off work.',ex:['我休息三天','Wǒ xiūxi sān tiān','I’m resting for three days'],tip:'High and level. No measure word: sān tiān.'},
+ {id:'ri',hz:'日',py:'rì',en:'day (formal); sun',pic:'🎂🎉',cue:'Birthday is shēng___. Say the “day” part.',ex:['生日快乐','Shēngrì kuàilè','Happy birthday'],tip:'Falls, tongue curled back.'},
+ // Day 31: daily routine
+ {id:'qichuang',hz:'起床',py:'qǐ.chuáng',en:'get up',pic:'⏰🛏️',cue:'Your alarm rings at 7. What do you do?',ex:['我七点起床','Wǒ qī diǎn qǐchuáng','I get up at seven'],tip:'Dip, then rise.'},
+ {id:'shuijiao',hz:'睡觉',py:'shuì.jiào',en:'go to sleep',pic:'😴🛏️',cue:'It’s 11 p.m. and you’re tired. What do you do?',ex:['我十一点睡觉','Wǒ shíyī diǎn shuìjiào','I go to bed at eleven'],tip:'Two falls.'},
+ {id:'shangban',hz:'上班',py:'shàng.bān',en:'go to work',pic:'🚶💼',cue:'Monday, 8 a.m. Where are you heading? “I’m going ___.”',ex:['我九点上班','Wǒ jiǔ diǎn shàngbān','I start work at nine'],tip:'Fall, then high and level.'},
+ {id:'xiaban',hz:'下班',py:'xià.bān',en:'finish work',pic:'🏃🏠',cue:'6 p.m. You’re leaving the office. “I ___.”',ex:['你几点下班？','Nǐ jǐ diǎn xiàbān?','What time do you finish work?'],tip:'Fall, then high and level. Opposite of shàngbān.'},
+ {id:'xiuxi',hz:'休息',py:'xiū.xi',en:'rest',pic:'🛋️',cue:'You’re tired after work. “I want to ___.”',ex:['我想休息一下','Wǒ xiǎng xiūxi yíxià','I want to rest for a bit'],tip:'High, then a light xi.'},
+ // Day 32: school day
+ {id:'shangxue',hz:'上学',py:'shàng.xué',en:'go to school',pic:'🎒🏫',cue:'A kid leaves home at 7:30 a.m. with a backpack. Where to?',ex:['孩子们去上学了','Háizimen qù shàngxué le','The kids have gone to school'],tip:'Fall, then rise.'},
+ {id:'shangke',hz:'上课',py:'shàng.kè',en:'start class',pic:'🔔📚',cue:'The bell rings and the teacher walks in. Class ___.',ex:['我们八点上课','Wǒmen bā diǎn shàngkè','Our class starts at eight'],tip:'Two falls.'},
+ {id:'xiake',hz:'下课',py:'xià.kè',en:'class is over',pic:'🔔🏃',cue:'The bell rings and everyone runs out.',ex:['下课了！','Xiàkè le!','Class is over!'],tip:'Two falls. Opposite of shàngkè.'},
+ {id:'xuexiao',hz:'学校',py:'xué.xiào',en:'school',pic:'🏫',cue:'Name this building.',ex:['我的学校很大','Wǒ de xuéxiào hěn dà','My school is big'],tip:'Rise, then fall.'},
+ {id:'tongxue',hz:'同学',py:'tóng.xué',en:'classmate',pic:'🧑‍🎓🧑‍🎓',cue:'The person who sits next to you in class.',ex:['他是我的同学','Tā shì wǒ de tóngxué','He is my classmate'],tip:'Two rises.'},
+ // Day 33: schools
+ {id:'daxue',hz:'大学',py:'dà.xué',en:'university',pic:'🎓',cue:'The school you go to after high school.',ex:['我哥哥在大学读书','Wǒ gēge zài dàxué dúshū','My older brother studies at university'],tip:'Fall, then rise.'},
+ {id:'xiaoxue',hz:'小学',py:'xiǎo.xué',en:'primary school',pic:'🧒🏫',cue:'The school for six-year-olds.',ex:['我妹妹是小学生','Wǒ mèimei shì xiǎoxuéshēng','My little sister is in primary school'],tip:'Dip, then rise. “Small school.”'},
+ {id:'zhongxue',hz:'中学',py:'zhōng.xué',en:'middle school',pic:'🧑🏫',cue:'The school between primary school and university.',ex:['他是中学生','Tā shì zhōngxuéshēng','He is a middle-school student'],tip:'High, then rise.'},
+ {id:'daxuesheng',hz:'大学生',py:'dà.xué.shēng',en:'university student',pic:'🎓🧑',cue:'Your cousin studies at university. What is she?',ex:['我是大学生','Wǒ shì dàxuéshēng','I’m a university student'],tip:'Fall, rise, high.'},
+ {id:'ke',hz:'课',py:'kè',en:'class, lesson',pic:'📖🕘',cue:'“I have a Chinese ___ today.”',ex:['今天有汉语课','Jīntiān yǒu Hànyǔ kè','There’s Chinese class today'],tip:'Falls.'},
+ // Day 34: learning Chinese
+ {id:'xue',hz:'学',py:'xué',en:'learn',pic:'📚🧠',cue:'“I ___ Chinese.” The short verb.',ex:['我学中文','Wǒ xué Zhōngwén','I’m learning Chinese'],tip:'Rises. Round your lips for ü.'},
+ {id:'xuexi',hz:'学习',py:'xué.xí',en:'study',pic:'✍️📖',cue:'You’re at your desk with your books all evening. “I’m ___ing.”',ex:['我在学习汉语','Wǒ zài xuéxí Hànyǔ','I’m studying Chinese'],tip:'Two rises.'},
+ {id:'hanyu',hz:'汉语',py:'Hàn.yǔ',en:'Chinese (language)',pic:'🗣️🇨🇳',cue:'The language you are learning: the textbook word.',ex:['你会说汉语吗？','Nǐ huì shuō Hànyǔ ma?','Can you speak Chinese?'],tip:'Fall, then dip.'},
+ {id:'zhongwen',hz:'中文',py:'Zhōng.wén',en:'Chinese (language)',pic:'🀄',cue:'The everyday word for the Chinese language.',ex:['我的中文不好','Wǒ de Zhōngwén bù hǎo','My Chinese isn’t good'],tip:'High, then rise.'},
+ {id:'hanzi',hz:'汉字',py:'Hàn.zì',en:'Chinese characters',pic:'✍️🈶',cue:'The squares you write Chinese with. Name them.',ex:['汉字很难','Hànzì hěn nán','Chinese characters are hard'],tip:'Two falls.'},
+ // Day 35: reading and writing
+ {id:'shu',hz:'书',py:'shū',en:'book',pic:'📕',cue:'Name this.',ex:['一本书','yì běn shū','a book'],tip:'High and level, tongue curled back.'},
+ {id:'ben',hz:'本',py:'běn',en:'(measure word for books)',pic:'📕📕',cue:'“Two ___ books.” Say the measure word.',ex:['我买了两本书','Wǒ mǎi le liǎng běn shū','I bought two books'],tip:'Dips. Things with a spine take běn.'},
+ {id:'du',hz:'读',py:'dú',en:'read (aloud)',pic:'📖🗣️',cue:'The teacher points at a sentence. “Please ___ it.”',ex:['请读一下','Qǐng dú yíxià','Please read it'],tip:'Rises. dúshū means “to study”.'},
+ {id:'xie',hz:'写',py:'xiě',en:'write',pic:'✍️',cue:'You pick up a pen. “I ___ characters.”',ex:['我会写我的名字','Wǒ huì xiě wǒ de míngzi','I can write my name'],tip:'Dips. Thank you (xiè) falls.'},
+ {id:'zi',hz:'字',py:'zì',en:'character, written word',pic:'🔤',cue:'Point at the sign: “How do you read this ___?”',ex:['这个字怎么读？','Zhège zì zěnme dú?','How do you read this character?'],tip:'Falls, flat tongue z.'},
+ // Day 36: talking
+ {id:'shuo',hz:'说',py:'shuō',en:'speak, say',pic:'🗣️',cue:'“Can you ___ Chinese?”',ex:['你说什么？','Nǐ shuō shénme?','What did you say?'],tip:'High and level.'},
+ {id:'shuohua',hz:'说话',py:'shuō.huà',en:'talk',pic:'💬💬',cue:'Two people chatting. What are they doing?',ex:['他不说话','Tā bù shuōhuà','He isn’t talking'],tip:'High, then fall.'},
+ {id:'wen',hz:'问',py:'wèn',en:'ask (a question)',pic:'🙋❓',cue:'You have a question for the teacher. “Can I ___ you?”',ex:['我可以问你吗？','Wǒ kěyǐ wèn nǐ ma?','Can I ask you something?'],tip:'Falls. Only for questions. To ask someone to do something, use qǐng or jiào.'},
+ {id:'wenti',hz:'问题',py:'wèn.tí',en:'question, problem',pic:'❓',cue:'Your friend asks for a favour. “No ___!”',ex:['没问题！','Méi wèntí!','No problem!'],tip:'Fall, then rise.'},
+ {id:'zhidao',hz:'知道',py:'zhī.dào',en:'know (a fact)',pic:'💡',cue:'Someone asks where the shop is. You have no idea. “I don’t ___.”',ex:['我不知道','Wǒ bù zhīdào','I don’t know'],tip:'High, then fall. For people use rènshi.'},
+ // Day 37: seeing and hearing
+ {id:'kan',hz:'看',py:'kàn',en:'look, watch, read',pic:'👀',cue:'“I’m ___ing TV.”',ex:['我在看电视','Wǒ zài kàn diànshì','I’m watching TV'],tip:'Falls.'},
+ {id:'kanjian',hz:'看见',py:'kàn.jiàn',en:'see',pic:'👀🐱',cue:'You spot the lost cat. “I ___ it!”',ex:['你看见我的手机了吗？','Nǐ kànjiàn wǒ de shǒujī le ma?','Have you seen my phone?'],tip:'Two falls. kàn is looking, kànjiàn is seeing.'},
+ {id:'ting',hz:'听',py:'tīng',en:'listen',pic:'🎧',cue:'You put on headphones. What do you do?',ex:['我喜欢听歌','Wǒ xǐhuan tīng gē','I like listening to music'],tip:'High and level.'},
+ {id:'tingjian',hz:'听见',py:'tīng.jiàn',en:'hear',pic:'👂🔔',cue:'The doorbell rang. “Did you ___ it?”',ex:['你听见了吗？','Nǐ tīngjiàn le ma?','Did you hear that?'],tip:'High, then fall.'},
+ {id:'jian4',hz:'见',py:'jiàn',en:'see, meet',pic:'👋📅',cue:'“See you tomorrow” ends with this word.',ex:['一会儿见','Yíhuìr jiàn','See you in a bit'],tip:'Falls. Minus (jiǎn) dips.'},
+ // Day 38: fun and music
+ {id:'wan',hz:'玩',py:'wán',en:'play, have fun',pic:'🎮',cue:'Kids in the park. What are they doing?',ex:['我们去玩吧','Wǒmen qù wán ba','Let’s go have fun'],tip:'Rises.'},
+ {id:'haowanr',hz:'好玩儿',py:'hǎo.wánr',en:'fun',pic:'🎢😆',cue:'The theme park was great. Describe it.',ex:['这个游戏很好玩儿','Zhège yóuxì hěn hǎowánr','This game is fun'],tip:'Dip, then rise with a curled r.'},
+ {id:'chang',hz:'唱',py:'chàng',en:'sing',pic:'🎤',cue:'Karaoke night. What do you do?',ex:['我们去唱歌吧','Wǒmen qù chàng gē ba','Let’s go sing'],tip:'Falls. chàng gē = sing songs.'},
+ {id:'ge1',hz:'歌',py:'gē',en:'song',pic:'🎵',cue:'“I like this ___.”',ex:['这首歌很好听','Zhè shǒu gē hěn hǎotīng','This song sounds nice'],tip:'High and level.'},
+ {id:'haoting',hz:'好听',py:'hǎo.tīng',en:'nice to listen to',pic:'🎶😊',cue:'Her voice sounds lovely. Describe it.',ex:['你的名字很好听','Nǐ de míngzi hěn hǎotīng','Your name sounds nice'],tip:'Dip, then high and level.'},
+ // Day 39: screens
+ {id:'dianshi',hz:'电视',py:'diàn.shì',en:'TV',pic:'📺',cue:'Name this.',ex:['晚上我看电视','Wǎnshang wǒ kàn diànshì','I watch TV in the evening'],tip:'Two falls.'},
+ {id:'dianying',hz:'电影',py:'diàn.yǐng',en:'movie',pic:'🎬',cue:'Two hours, big screen, popcorn. Name it.',ex:['我们去看电影吧','Wǒmen qù kàn diànyǐng ba','Let’s go see a movie'],tip:'Fall, then dip.'},
+ {id:'dianyingyuan',hz:'电影院',py:'diàn.yǐng.yuàn',en:'cinema',pic:'🎦🏢',cue:'Where do you go to see a film?',ex:['电影院在哪儿？','Diànyǐngyuàn zài nǎr?','Where is the cinema?'],tip:'Fall, dip, fall.'},
+ {id:'shouji',hz:'手机',py:'shǒu.jī',en:'mobile phone',pic:'📱',cue:'Name this.',ex:['我的手机呢？','Wǒ de shǒujī ne?','Where’s my phone?'],tip:'Dip, then high. “Hand machine.”'},
+ {id:'diannao',hz:'电脑',py:'diàn.nǎo',en:'computer',pic:'💻',cue:'Name this.',ex:['我用电脑工作','Wǒ yòng diànnǎo gōngzuò','I work on a computer'],tip:'Fall, then dip. “Electric brain.”'},
+ // Day 40: phone and coming home
+ {id:'dianhua',hz:'电话',py:'diàn.huà',en:'phone call; telephone',pic:'☎️',cue:'Your colleague holds out the desk phone: “___ for you!”',ex:['你的电话！','Nǐ de diànhuà!','Phone call for you!'],tip:'Two falls.'},
+ {id:'dadianhua',hz:'打电话',py:'dǎ diàn.huà',en:'make a phone call',pic:'📱🗣️',cue:'“I’ll ___ you tonight.”',ex:['晚上给你打电话','Wǎnshang gěi nǐ dǎ diànhuà','I’ll call you tonight'],tip:'dǎ dips. The person you call goes before it with gěi.'},
+ {id:'wei',hz:'喂',py:'wéi',en:'hello? (on the phone)',pic:'📞',cue:'Your phone rings. You pick up. What’s the first word?',ex:['喂，你好！','Wéi, nǐ hǎo!','Hello? Hi!'],tip:'On the phone it usually rises: wéi? Dictionaries list wèi.'},
+ {id:'lai',hz:'来',py:'lái',en:'come',pic:'🫴',cue:'Wave your friend over to your place: “___ to my home!”',ex:['你来我家吧','Nǐ lái wǒ jiā ba','Come over to my place'],tip:'Rises.'},
+ {id:'hui',hz:'回',py:'huí',en:'go back, return',pic:'↩️🏠',cue:'Work is over. “I’m going ___ home.”',ex:['我回家了','Wǒ huí jiā le','I’m going home now'],tip:'Rises.'},
+ // Day 41: transport
+ {id:'feiji',hz:'飞机',py:'fēi.jī',en:'airplane',pic:'✈️',cue:'Name this.',ex:['我坐飞机去中国','Wǒ zuò fēijī qù Zhōngguó','I’m flying to China'],tip:'Both high and level.'},
+ {id:'huoche',hz:'火车',py:'huǒ.chē',en:'train',pic:'🚆',cue:'Name this.',ex:['火车站在哪儿？','Huǒchēzhàn zài nǎr?','Where is the train station?'],tip:'Dip, then high. “Fire vehicle.”'},
+ {id:'chuzuche',hz:'出租车',py:'chū.zū.chē',en:'taxi',pic:'🚕',cue:'Name this car you can wave down on the street.',ex:['我们坐出租车去吧','Wǒmen zuò chūzūchē qù ba','Let’s take a taxi there'],tip:'Three high, level tones.'},
+ {id:'kaiche',hz:'开车',py:'kāi.chē',en:'drive',pic:'🚗🧑',cue:'You’re behind the wheel. What are you doing?',ex:['我不开车','Wǒ bù kāichē','I don’t drive'],tip:'Both high and level.'},
+ {id:'zuo4',hz:'坐',py:'zuò',en:'sit; take (transport)',pic:'🪑',cue:'Offer a guest a chair: “Please ___.”',ex:['请坐','Qǐng zuò','Please have a seat'],tip:'Falls. Also for rides: zuò fēijī.'},
+ // Day 42: places
+ {id:'home',hz:'家',py:'jiā',en:'home, family',pic:'🏠',cue:'Where you live. “I’m at ___.”',ex:['我在家','Wǒ zài jiā','I’m at home'],tip:'High and level, same sound as plus (加).'},
+ {id:'fangjian',hz:'房间',py:'fáng.jiān',en:'room',pic:'🛏️🚪',cue:'At the hotel: “My ___ is very small.”',ex:['我的房间很小','Wǒ de fángjiān hěn xiǎo','My room is small'],tip:'Rise, then high.'},
+ {id:'shudian',hz:'书店',py:'shū.diàn',en:'bookstore',pic:'📚🏪',cue:'Where do you buy books?',ex:['书店里有很多书','Shūdiàn li yǒu hěn duō shū','There are lots of books in the bookstore'],tip:'High, then fall.'},
+ {id:'dian4',hz:'店',py:'diàn',en:'shop, store',pic:'🏬',cue:'The short word for any shop: “This ___ is cheap.”',ex:['这家店很便宜','Zhè jiā diàn hěn piányi','This shop is cheap'],tip:'Falls. o’clock (diǎn) dips.'},
+ {id:'zhongguo',hz:'中国',py:'Zhōng.guó',en:'China',pic:'🇨🇳',cue:'Name this country.',ex:['你去过中国吗？','Nǐ qùguo Zhōngguó ma?','Have you been to China?'],tip:'High, then rise.'},
+ // Day 43: here and there
+ {id:'zher',hz:'这儿',py:'zhèr',en:'here',pic:'📍👇',cue:'Your friend is looking for you in the crowd. “I’m ___!”',ex:['我在这儿！','Wǒ zài zhèr!','I’m here!'],tip:'Falls with a curled r. zhèlǐ means the same.'},
+ {id:'nar4',hz:'那儿',py:'nàr',en:'there',pic:'👉📍',cue:'Point at the café across the street. “It’s over ___.”',ex:['超市在那儿','Chāoshì zài nàr','The supermarket is over there'],tip:'Falls. A dipping nǎr asks “where?”'},
+ {id:'zheli',hz:'这里',py:'zhè.lǐ',en:'here',pic:'🗺️👇',cue:'You love this spot. “It’s pretty ___.” Use the other word, not zhèr.',ex:['这里很漂亮','Zhèlǐ hěn piàoliang','It’s pretty here'],tip:'Fall, then dip (often light).'},
+ {id:'nali4',hz:'那里',py:'nà.lǐ',en:'there',pic:'🗺️👉',cue:'Point at the busy market far away. “Lots of people ___.”',ex:['那里有很多人','Nàlǐ yǒu hěn duō rén','There are lots of people there'],tip:'Fall, then dip.'},
+ {id:'nali3',hz:'哪里',py:'nǎ.lǐ',en:'where',pic:'🗺️❓',cue:'Ask a new friend where they live: “You live ___?”',ex:['你住在哪里？','Nǐ zhù zài nǎlǐ?','Where do you live?'],tip:'Written as two dips, said ná lǐ.'},
+ // Day 44: positions
+ {id:'shang',hz:'上',py:'shàng',en:'on, up',pic:'📕⬆️🪵',cue:'The book is ___ the table. Say “on”.',ex:['书在桌子上','Shū zài zhuōzi shang','The book is on the table'],tip:'Falls; light after a noun: zhuōzi shang.'},
+ {id:'xia',hz:'下',py:'xià',en:'under, down',pic:'🐱⬇️🪑',cue:'The cat is ___ the chair.',ex:['猫在椅子下边','Māo zài yǐzi xiàbian','The cat is under the chair'],tip:'Falls.'},
+ {id:'li',hz:'里',py:'lǐ',en:'inside',pic:'📦🐱',cue:'The cat is ___ the box.',ex:['猫在房间里','Māo zài fángjiān li','The cat is in the room'],tip:'Dips; light after a noun: fángjiān li.'},
+ {id:'qian2',hz:'前',py:'qián',en:'in front; before',pic:'🧍⬅️🚗',cue:'The car is ___ you. Say the position word.',ex:['学校前边有一个商店','Xuéxiào qiánbian yǒu yí ge shāngdiàn','There’s a shop in front of the school'],tip:'Rises. Same sound as money.'},
+ {id:'hou',hz:'后',py:'hòu',en:'behind; after',pic:'🚗➡️🧍',cue:'The car is ___ you.',ex:['我后边是谁？','Wǒ hòubian shì shéi?','Who’s behind me?'],tip:'Falls.'},
+ // Day 45: sides and living
+ {id:'zhebian',hz:'这边',py:'zhè.biān',en:'this side, over here',pic:'👈🚶',cue:'Guide your friend: “Come ___ way!”',ex:['请这边走','Qǐng zhèbiān zǒu','This way, please'],tip:'Fall, then high.'},
+ {id:'nabian',hz:'那边',py:'nà.biān',en:'that side, over there',pic:'🚶👉',cue:'The taxis wait on the other side of the road.',ex:['出租车在那边','Chūzūchē zài nàbiān','The taxis are over there'],tip:'Fall, then high.'},
+ {id:'waibian',hz:'外边',py:'wài.bian',en:'outside',pic:'🌳🚪',cue:'It’s sunny. “Let’s go ___.”',ex:['外边很冷','Wàibian hěn lěng','It’s cold outside'],tip:'Fall, then a light bian. 外 alone also means outside.'},
+ {id:'zai',hz:'在',py:'zài',en:'be at, in',pic:'📍',cue:'Ask if Mom is home. Use the location word, not shì.',ex:['妈妈在家吗？','Māma zài jiā ma?','Is Mom home?'],tip:'Falls. Location uses zài, never shì.'},
+ {id:'zhu',hz:'住',py:'zhù',en:'live (somewhere)',pic:'🏠🧑',cue:'Tell someone where your home is: “I ___ in Hawaii.”',ex:['我住在夏威夷','Wǒ zhù zài Xiàwēiyí','I live in Hawaii'],tip:'Falls, tongue curled back.'},
+ // Day 46: which and these
+ {id:'nage3',hz:'哪个',py:'nǎ.ge',en:'which one',pic:'🍎🍐❓',cue:'Two apples. Ask your friend “which one?”',ex:['你要哪个？','Nǐ yào nǎge?','Which one do you want?'],tip:'Dips. That one (nàge) falls.'},
+ {id:'naxie3',hz:'哪些',py:'nǎ.xiē',en:'which ones',pic:'🍎🍐🍇❓',cue:'Ask which of several dishes they like.',ex:['你喜欢哪些菜？','Nǐ xǐhuan nǎxiē cài?','Which dishes do you like?'],tip:'Dip, then high.'},
+ {id:'zhexie',hz:'这些',py:'zhè.xiē',en:'these',pic:'👇📚',cue:'Point at the pile of books right here. “___ are mine.”',ex:['这些是我的书','Zhèxiē shì wǒ de shū','These are my books'],tip:'Fall, then high.'},
+ {id:'naxie',hz:'那些',py:'nà.xiē',en:'those',pic:'👉👥',cue:'Point at the group across the room. “Who are ___ people?”',ex:['那些人是谁？','Nàxiē rén shì shéi?','Who are those people?'],tip:'Fall, then high.'},
+ {id:'yixie',hz:'一些',py:'yì.xiē',en:'some, a few',pic:'🍎🍎',cue:'Not one, not lots. “I bought ___ fruit.”',ex:['我买了一些水果','Wǒ mǎi le yìxiē shuǐguǒ','I bought some fruit'],tip:'yì falls before xiē.'},
+ // Day 47: having
+ {id:'you',hz:'有',py:'yǒu',en:'have; there is',pic:'🙋🐱',cue:'“I ___ a cat.”',ex:['我有一只猫','Wǒ yǒu yì zhī māo','I have a cat'],tip:'Dips.'},
+ {id:'meiyou',hz:'没有',py:'méi.yǒu',en:'don’t have; didn’t',pic:'🤷',cue:'Your friend wants to meet now, but you’re busy. “I ___ time.”',ex:['我没有时间','Wǒ méiyǒu shíjiān','I don’t have time'],tip:'Rise, then dip. Never bù yǒu.'},
+ {id:'youde',hz:'有的',py:'yǒu.de',en:'some (of them)',pic:'😺😾',cue:'Some cats are friendly, some aren’t. Start with “some…”',ex:['有的人喜欢，有的人不喜欢','Yǒude rén xǐhuan, yǒude rén bù xǐhuan','Some people like it, some don’t'],tip:'Dip, then a light de.'},
+ {id:'youxie',hz:'有些',py:'yǒu.xiē',en:'some',pic:'🏷️💸',cue:'Some of the things in this shop cost a lot. Start with “some…”',ex:['有些东西很贵','Yǒuxiē dōngxi hěn guì','Some things are expensive'],tip:'Dip, then high.'},
+ {id:'yidianr',hz:'一点儿',py:'yì.diǎnr',en:'a little',pic:'🤏',cue:'Someone asks if you speak Chinese. “I speak ___.”',ex:['我会说一点儿中文','Wǒ huì shuō yìdiǎnr Zhōngwén','I can speak a little Chinese'],tip:'yì falls before diǎnr. Goes after the verb or adjective.'},
+ // Day 48: how much
+ {id:'youdianr',hz:'有点儿',py:'yǒu.diǎnr',en:'a bit (too)',pic:'😕',cue:'The price is slightly too high. Complain gently: “It’s ___ expensive.”',ex:['这个有点儿贵','Zhège yǒudiǎnr guì','This is a bit expensive'],tip:'Goes before the adjective, usually for something you don’t like. yìdiǎnr goes after.'},
+ {id:'feichang',hz:'非常',py:'fēi.cháng',en:'very, extremely',pic:'💯😃',cue:'Stronger than hěn: “I’m ___ well!”',ex:['我非常好','Wǒ fēicháng hǎo','I’m very well'],tip:'High, then rise. Unwell is fēicháng bù hǎo, not bù fēicháng.'},
+ {id:'tai',hz:'太',py:'tài',en:'too',pic:'🥵',cue:'Too much! “It’s ___ hot!”',ex:['太好了！','Tài hǎo le!','Great!'],tip:'Falls. Usually with le at the end: tài guì le.'},
+ {id:'zhen',hz:'真',py:'zhēn',en:'really, truly',pic:'😲',cue:'Amazed at the view: “It’s ___ pretty!”',ex:['你真好','Nǐ zhēn hǎo','You’re so kind'],tip:'High and level.'},
+ {id:'hen',hz:'很',py:'hěn',en:'very (often just “is”)',pic:'🙂',cue:'Plain “I’m good.” Say the little linking word before hǎo.',ex:['我很好','Wǒ hěn hǎo','I’m good'],tip:'Dips. Before adjectives it often just means “is”. Never add shì.'},
+ // Day 49: feelings and health
+ {id:'gaoxing',hz:'高兴',py:'gāo.xìng',en:'happy, glad',pic:'😄',cue:'Your friend gave you good news. How do you feel?',ex:['我很高兴','Wǒ hěn gāoxìng','I’m happy'],tip:'High, then fall.'},
+ {id:'mang',hz:'忙',py:'máng',en:'busy',pic:'🏃📋',cue:'Too much work today. Describe yourself.',ex:['你忙吗？','Nǐ máng ma?','Are you busy?'],tip:'Rises.'},
+ {id:'shengbing',hz:'生病',py:'shēng.bìng',en:'get sick',pic:'🤒',cue:'You have a fever and can’t go to work. “I ___.”',ex:['我生病了','Wǒ shēngbìng le','I’m sick'],tip:'High, then fall. bìng alone = illness.'},
+ {id:'kanbing',hz:'看病',py:'kàn.bìng',en:'see a doctor',pic:'🏥🤒',cue:'You’re going to the hospital because you feel ill. Why are you going?',ex:['我去医院看病','Wǒ qù yīyuàn kànbìng','I’m going to the hospital to see a doctor'],tip:'Two falls.'},
+ {id:'juede',hz:'觉得',py:'jué.de',en:'feel, think',pic:'🤔',cue:'Give your opinion: “I ___ it’s tasty.”',ex:['我觉得很好吃','Wǒ juéde hěn hǎochī','I think it’s tasty'],tip:'Rise, then a light de.'},
+ // Day 50: weather
+ {id:'tianqi',hz:'天气',py:'tiān.qì',en:'weather',pic:'🌦️',cue:'Ask: “How’s the ___ today?”',ex:['今天天气怎么样？','Jīntiān tiānqì zěnmeyàng?','How’s the weather today?'],tip:'High, then fall.'},
+ {id:'leng',hz:'冷',py:'lěng',en:'cold',pic:'🥶',cue:'It’s snowing and you’re shivering. Describe the day.',ex:['你冷吗？','Nǐ lěng ma?','Are you cold?'],tip:'Dips.'},
+ {id:'re',hz:'热',py:'rè',en:'hot',pic:'🥵☀️',cue:'Noon in summer. Describe it.',ex:['今天太热了','Jīntiān tài rè le','It’s too hot today'],tip:'Falls, tongue curled back: rè.'},
+ {id:'xue3',hz:'雪',py:'xuě',en:'snow',pic:'❄️',cue:'White and cold, falling from the sky.',ex:['下雪了！','Xià xuě le!','It’s snowing!'],tip:'Dips. Round your lips: xuě.'},
+ {id:'yu',hz:'雨',py:'yǔ',en:'rain',pic:'🌧️',cue:'Wet, falling from the sky.',ex:['外边在下雨','Wàibian zài xià yǔ','It’s raining outside'],tip:'Dips with rounded lips.'},
+ // Day 51: big and small
+ {id:'da',hz:'大',py:'dà',en:'big',pic:'🐘',cue:'Describe the elephant in one word.',ex:['这个房间很大','Zhège fángjiān hěn dà','This room is big'],tip:'Falls.'},
+ {id:'xiao',hz:'小',py:'xiǎo',en:'small',pic:'🐭',cue:'Describe the mouse in one word.',ex:['我的猫很小','Wǒ de māo hěn xiǎo','My cat is small'],tip:'Dips.'},
+ {id:'xin',hz:'新',py:'xīn',en:'new',pic:'✨📱',cue:'You bought this phone today. Describe it.',ex:['我的新手机','wǒ de xīn shǒujī','my new phone'],tip:'High and level. One-syllable adjectives need no de: xīn shǒujī.'},
+ {id:'haokan',hz:'好看',py:'hǎo.kàn',en:'good-looking; good (to watch)',pic:'😍🎬',cue:'You loved the film. Describe it.',ex:['这个电影很好看','Zhège diànyǐng hěn hǎokàn','This movie is good'],tip:'Dip, then fall.'},
+ {id:'duo',hz:'多',py:'duō',en:'many, much',pic:'👥👥👥',cue:'The market is packed. “So ___ people!”',ex:['人很多','Rén hěn duō','There are lots of people'],tip:'High and level. hěn duō = many; hěn kě’ài has no duō.'},
+ // Day 52: few, right, early, late
+ {id:'shao',hz:'少',py:'shǎo',en:'few, little',pic:'🧍',cue:'Only two people came to the party. “Very ___ people.”',ex:['今天人很少','Jīntiān rén hěn shǎo','Not many people today'],tip:'Dips. Opposite of duō.'},
+ {id:'dui',hz:'对',py:'duì',en:'right, correct',pic:'✅',cue:'Your friend gives the right answer. Tell them they’re right.',ex:['对，对，对！','Duì, duì, duì!','Yes, that’s right!'],tip:'Falls. Wrong is bú duì.'},
+ {id:'hao3',hz:'好',py:'hǎo',en:'good; okay',pic:'👍',cue:'Your friend suggests dinner. Agree in one word.',ex:['好的','Hǎo de','Okay'],tip:'Dips. The date word (hào) falls.'},
+ {id:'zao',hz:'早',py:'zǎo',en:'early; morning!',pic:'🐓',cue:'You meet your neighbour at 6 a.m. Greet them with one word.',ex:['你今天很早','Nǐ jīntiān hěn zǎo','You’re early today'],tip:'Dips.'},
+ {id:'wan3',hz:'晚',py:'wǎn',en:'late',pic:'⏰😬',cue:'You arrive at 9:30 for a 9:00 meeting. Apologise: “I came ___.”',ex:['对不起，我来晚了','Duìbuqǐ, wǒ lái wǎn le','Sorry, I’m late'],tip:'Dips.'},
+ // Day 53: clothes and furniture
+ {id:'chuan',hz:'穿',py:'chuān',en:'wear, put on',pic:'🧥',cue:'It’s cold. Tell your friend to ___ a coat.',ex:['你穿什么？','Nǐ chuān shénme?','What are you wearing?'],tip:'High and level.'},
+ {id:'yifu',hz:'衣服',py:'yī.fu',en:'clothes',pic:'👕👖',cue:'One word for shirts, pants and dresses.',ex:['我想买衣服','Wǒ xiǎng mǎi yīfu','I want to buy clothes'],tip:'High, then a light fu.'},
+ {id:'yizi',hz:'椅子',py:'yǐ.zi',en:'chair',pic:'🪑',cue:'Name this.',ex:['这把椅子很新','Zhè bǎ yǐzi hěn xīn','This chair is new'],tip:'Dip, then a light zi.'},
+ {id:'zhuozi',hz:'桌子',py:'zhuō.zi',en:'table, desk',pic:'🪵🍽️',cue:'Name the flat thing you eat on.',ex:['一张桌子','yì zhāng zhuōzi','a table'],tip:'High, then a light zi.'},
+ {id:'kai',hz:'开',py:'kāi',en:'open; drive',pic:'🚪➡️',cue:'It’s hot inside. “Please ___ the door.”',ex:['请开门','Qǐng kāi mén','Please open the door'],tip:'High and level.'},
+ // Day 54: question words
+ {id:'shenme',hz:'什么',py:'shén.me',en:'what',pic:'❓',cue:'Someone hands you a strange fruit. “What is this?” Say the question word.',ex:['你要什么？','Nǐ yào shénme?','What do you want?'],tip:'Rise, then a light me.'},
+ {id:'zenme',hz:'怎么',py:'zěn.me',en:'how',pic:'🗺️🤔',cue:'Ask how your friend is getting to the party.',ex:['你怎么去？','Nǐ zěnme qù?','How are you getting there?'],tip:'Dip, then a light me.'},
+ {id:'zenmeyang',hz:'怎么样',py:'zěn.me.yàng',en:'how is it? how about…?',pic:'👍❓',cue:'Your friend tries your cooking. Ask what they think.',ex:['你觉得怎么样？','Nǐ juéde zěnmeyàng?','What do you think?'],tip:'Dip, a light me, then fall.'},
+ {id:'ma',hz:'吗',py:'ma',en:'(yes/no question ending)',pic:'？',cue:'Turn “You are busy” into a question. Say the little word at the end.',ex:['你好吗？','Nǐ hǎo ma?','How are you?'],tip:'Light and short. Just add it to a statement.'},
+ {id:'ne',hz:'呢',py:'ne',en:'and you? where is…?',pic:'🔄',cue:'They said they’re fine. Bounce the question back: “And you?” Say the little word after nǐ.',hear:'我很好！',ex:['你呢？','Nǐ ne?','And you?'],tip:'Light and short.'},
+ // Day 55: can and let’s
+ {id:'hui4',hz:'会',py:'huì',en:'can (learned skill); will',pic:'🏊',cue:'You learned to swim as a kid. “I ___ swim.”',ex:['我会说中文','Wǒ huì shuō Zhōngwén','I can speak Chinese'],tip:'Falls. A skill you learned.'},
+ {id:'neng',hz:'能',py:'néng',en:'can (able to)',pic:'💪',cue:'Your friend asks if you’re free tomorrow. “I ___ come.”',ex:['你明天能来吗？','Nǐ míngtiān néng lái ma?','Can you come tomorrow?'],tip:'Rises. Able to, right now.'},
+ {id:'keyi',hz:'可以',py:'kě.yǐ',en:'may, can (allowed)',pic:'🙆',cue:'Ask permission to take the empty seat.',ex:['我可以坐这儿吗？','Wǒ kěyǐ zuò zhèr ma?','Can I sit here?'],tip:'Two dips, said ké yǐ.'},
+ {id:'ba0',hz:'吧',py:'ba',en:'(let’s… / I suppose)',pic:'🤝',cue:'Make it a friendly suggestion: “Let’s go ___.” Say the soft ending.',ex:['我们走吧','Wǒmen zǒu ba','Let’s go'],tip:'Light and short. Turns a sentence into “let’s”.'},
+ {id:'zhao',hz:'找',py:'zhǎo',en:'look for',pic:'🔍🔑',cue:'You can’t find your phone. “I’m ___ing my phone.”',ex:['我在找我的手机','Wǒ zài zhǎo wǒ de shǒujī','I’m looking for my phone'],tip:'Dips. Found it = zhǎodào le.'},
+ // Day 56: also, all, again
+ {id:'he2',hz:'和',py:'hé',en:'and (between nouns)',pic:'🐱➕🐶',cue:'“Cats ___ dogs.” Join the two nouns.',ex:['我和你','wǒ hé nǐ','me and you'],tip:'Rises. Joins nouns, not sentences.'},
+ {id:'ye',hz:'也',py:'yě',en:'also, too',pic:'🙋🙋',cue:'Your friend says she likes tea. “I ___ like it.”',ex:['我也喜欢','Wǒ yě xǐhuan','I like it too'],tip:'Dips. Goes before the verb.'},
+ {id:'dou',hz:'都',py:'dōu',en:'all, both',pic:'👨‍👩‍👧✅',cue:'Everyone in your family likes cats. “We ___ like cats.”',ex:['我们都喜欢猫','Wǒmen dōu xǐhuan māo','We all like cats'],tip:'High and level. Goes before the verb.'},
+ {id:'hai',hz:'还',py:'hái',en:'still; else',pic:'⏳',cue:'The waiter asks what ___ you want.',ex:['你还要什么？','Nǐ hái yào shénme?','What else do you want?'],tip:'Rises.'},
+ {id:'zai4',hz:'再',py:'zài',en:'again',pic:'🔁',cue:'You loved the dumplings. Order “one more”: ___ lái yí ge.',ex:['再来一个！','Zài lái yí ge!','One more!'],tip:'Falls. Same sound as zài (at).'},
+ // Day 57: grammar glue
+ {id:'de',hz:'的',py:'de',en:'’s (possessive)',pic:'🧑➡️📱',cue:'Say “my” in two pieces: wǒ + ___.',ex:['这是我的','Zhè shì wǒ de','This is mine'],tip:'Light and short.'},
+ {id:'le',hz:'了',py:'le',en:'(done / now changed)',pic:'✅',cue:'You just finished your meal. “I ate.” Add the little completion word after chī.',ex:['我吃了','Wǒ chī le','I’ve eaten'],tip:'Light and short. Marks a finished action or a new situation.'},
+ {id:'zhengzai',hz:'正在',py:'zhèng.zài',en:'right now (-ing)',pic:'🔴⏯️',cue:'Your friend calls while you’re in the middle of dinner. “I’m ___ eating.”',ex:['我正在吃饭','Wǒ zhèngzài chī fàn','I’m eating right now'],tip:'Two falls. Goes right before the verb.'},
+ {id:'yixia',hz:'一下',py:'yí.xià',en:'a moment, a bit',pic:'⏱️🤏',cue:'Ask someone to wait a moment: “Wait ___.”',ex:['请等一下','Qǐng děng yíxià','Please wait a moment'],tip:'yí rises because xià falls. Softens a request.'},
+ {id:'bu',hz:'不',py:'bù',en:'not, no',pic:'🙅',cue:'Someone offers you meat. “I ___ eat it.” Say the “not” word.',ex:['我不吃','Wǒ bù chī','I don’t eat it'],tip:'Falls, but rises (bú) before another falling tone: bú shì.'},
+ // Day 58: partners and politeness
+ {id:'nanpengyou',hz:'男朋友',py:'nán.péng.you',en:'boyfriend',pic:'👨❤️',cue:'Introduce the man you’re dating.',ex:['她有男朋友吗？','Tā yǒu nánpéngyou ma?','Does she have a boyfriend?'],tip:'Rise, rise, light.'},
+ {id:'nvpengyou',hz:'女朋友',py:'nǚ.péng.you',en:'girlfriend',pic:'👩❤️',cue:'Introduce the woman you’re dating.',ex:['这是我女朋友','Zhè shì wǒ nǚpéngyou','This is my girlfriend'],tip:'Dip with round lips, rise, light.'},
+ {id:'xiansheng',hz:'先生',py:'xiān.sheng',en:'Mr; sir; husband',pic:'🤵',cue:'Politely greet a man in a shop: “Hello, ___.”',ex:['先生，您好！','Xiānsheng, nín hǎo!','Hello, sir!'],tip:'High, then a light sheng.'},
+ {id:'nvshi',hz:'女士',py:'nǚ.shì',en:'Ms; madam',pic:'👩‍💼',cue:'Politely address a woman at the front desk.',ex:['女士们，先生们','Nǚshìmen, xiānshengmen','Ladies and gentlemen'],tip:'Dip with round lips, then fall.'},
+ {id:'xiaopengyou',hz:'小朋友',py:'xiǎo.péng.you',en:'kid (friendly)',pic:'🧒👋',cue:'A little boy waves at you. Greet him the friendly way: “Hi, ___!”',ex:['小朋友，你几岁？','Xiǎopéngyou, nǐ jǐ suì?','How old are you, kiddo?'],tip:'Dip, rise, light.'},
+ // Day 59: people and countries
+ {id:'nan',hz:'男',py:'nán',en:'male',pic:'🚹',cue:'Which toilet sign is this?',ex:['男的还是女的？','Nán de háishi nǚ de?','A man or a woman?'],tip:'Rises.'},
+ {id:'nv',hz:'女',py:'nǚ',en:'female',pic:'🚺',cue:'Which toilet sign is this?',ex:['她们都是女学生','Tāmen dōu shì nǚ xuésheng','They are all female students'],tip:'Dips with rounded lips. Not nǔ.'},
+ {id:'ren',hz:'人',py:'rén',en:'person',pic:'🧍',cue:'Ask where someone is from: “You are a which-country ___?”',ex:['你是哪国人？','Nǐ shì nǎ guó rén?','Which country are you from?'],tip:'Rises, tongue curled back.'},
+ {id:'guo',hz:'国',py:'guó',en:'country',pic:'🌏',cue:'China is Zhōng-___. Say the “country” part.',ex:['中国很大','Zhōngguó hěn dà','China is big'],tip:'Rises.'},
+ {id:'kou',hz:'口',py:'kǒu',en:'mouth; (counts family members)',pic:'👄',cue:'Name this part of your face.',ex:['我家有四口人','Wǒ jiā yǒu sì kǒu rén','There are four people in my family'],tip:'Dips.'},
+ // Day 60: final core
+ {id:'shi4',hz:'是',py:'shì',en:'am, is, are (noun = noun)',pic:'🟰',cue:'Point at your dad in the photo: “He ___ my dad.”',ex:['他是我爸爸','Tā shì wǒ bàba','He is my dad'],tip:'Falls. Only for noun = noun, never before adjectives.'},
+ {id:'zuo',hz:'做',py:'zuò',en:'do, make',pic:'🛠️',cue:'Ask a friend: “What are you ___ing?”',ex:['你在做什么？','Nǐ zài zuò shénme?','What are you doing?'],tip:'Falls. Same sound as sit (坐).'},
+ {id:'shi4b',hz:'事',py:'shì',en:'thing, matter',pic:'📋',cue:'Your friend looks worried. “What’s the ___?”',ex:['有什么事？','Yǒu shénme shì?','What’s up?'],tip:'Falls. méishì = nothing’s wrong.'},
+ {id:'shui4',hz:'睡',py:'shuì',en:'sleep',pic:'💤',cue:'The baby is still ___ing. Use the one-syllable word.',ex:['他还在睡','Tā hái zài shuì','He is still sleeping'],tip:'Falls.'},
+ {id:'dao',hz:'到',py:'dào',en:'arrive; reach',pic:'📍✅',cue:'You text your friend from the station: “I’m here!” (I’ve ___.)',ex:['我到了','Wǒ dào le','I’m here'],tip:'Falls.'}
+];
+// The 60-day ladder: five cards a day, in DECK order. Day n is DECK[5(n-1)] to DECK[5n-1].
+const DAYS = ['Starters', 'Numbers that get swapped', 'Polite phrases', 'Wanting and paying', 'Food and drink', 'Pointing and describing', 'Time', 'Getting around',
+  'Me, you, them', 'Hello and who', 'Rescue phrases', 'Family', 'More family', 'Names and age', 'Jobs', 'Counting', 'Big numbers', 'Money', 'Shopping', 'Cute is not many',
+  'Fizzy drinks', 'Meals and dishes', 'Breakfast table', 'Meals of the day', 'Treats and trading', 'Core verbs', 'Parts of the day', 'Clock time', 'Calendar', 'Years and days',
+  'Daily routine', 'School day', 'Schools', 'Learning Chinese', 'Reading and writing', 'Talking', 'Seeing and hearing', 'Fun and music', 'Screens', 'Phone and coming home',
+  'Transport', 'Places', 'Here and there', 'Positions', 'Sides and living', 'Which and these', 'Having', 'How much', 'Feelings and health', 'Weather',
+  'Big and small', 'Few, right, early, late', 'Clothes and furniture', 'Question words', 'Can and let’s', 'Also, all, again', 'Grammar glue', 'Partners and politeness', 'People and countries', 'Final core'];
+// Packs group the days for browsing. [name, first day, last day]
+const PACKS = [['First steps', 1, 8], ['People and rescue phrases', 9, 15], ['Numbers, money and favourites', 16, 21], ['Food and drink', 22, 26], ['Time and routine', 27, 33],
+  ['Learning and media', 34, 40], ['Places and positions', 41, 47], ['Describing things', 48, 53], ['Questions and glue words', 54, 60]];
+const dayOf = i => Math.floor(i / 5) + 1;
+</script>
+<script>// Grammar Reflex: 18 chapters from Conversational Chinese Grammar (Canto to Mando), 6 spoken transformations each.
+// Each drill: base sentence [hz, py, en] + an instruction (do) -> target hz/py/en + a one-line rule (note).
+// Pinyin follows deck.js: "." joins syllables of one word, a space separates words, sandhi for 不 and 一 is written in.
+const GRAMMAR = [
+ {ch:1,title:'Three Core Patterns',key:'Subject + Time + Place + Verb + Object. Verbs go in real-life order.',drills:[
+  {id:'g1a',base:['我喝茶','wǒ hē chá','I drink tea'],do:'Add the time: in the morning',hz:'我早上喝茶',py:'wǒ zǎo.shang hē chá',en:'I drink tea in the morning',note:'Time goes right after the subject, never at the end.'},
+  {id:'g1b',base:['我早上喝茶','wǒ zǎo.shang hē chá','I drink tea in the morning'],do:'Add the place: at home',hz:'我早上在家喝茶',py:'wǒ zǎo.shang zài jiā hē chá',en:'I drink tea at home in the morning',note:'Order: subject, time, place (在 + place), then the verb.'},
+  {id:'g1c',base:['我去中国','wǒ qù Zhōng.guó','I go to China'],do:'Chain a second action: to see friends',hz:'我去中国看朋友',py:'wǒ qù Zhōng.guó kàn péng.you',en:'I’m going to China to see friends',note:'No word for “to”: put the verbs in the order they happen.'},
+  {id:'g1d',base:['我吃饭','wǒ chī fàn','I eat'],do:'Add the tool first: with chopsticks',hz:'我用筷子吃饭',py:'wǒ yòng kuài.zi chī fàn',en:'I eat with chopsticks',note:'用 + tool comes before the main verb.'},
+  {id:'g1e',base:['我吃面','wǒ chī miàn','I eat noodles'],do:'Make it happening now: I’m eating noodles',hz:'我在吃面',py:'wǒ zài chī miàn',en:'I’m eating noodles',note:'在 before the verb = -ing. The verb itself never changes.'},
+  {id:'g1f',base:['明天下雨','míng.tiān xià yǔ','it rains tomorrow'],do:'Make it a prediction: it will rain',hz:'明天会下雨',py:'míng.tiān huì xià yǔ',en:'It will rain tomorrow',note:'会 before the verb = will.'}]},
+ {ch:2,title:'Adjectives',key:'Adjectives act like verbs: use 很, never 是. One-syllable adjective + noun needs no 的.',drills:[
+  {id:'g2a',base:['他 / 高','tā / gāo','he / tall'],do:'Join them into “He is tall”',hz:'他很高',py:'tā hěn gāo',en:'He is tall',note:'很 links subject and adjective. 他是高 is wrong.'},
+  {id:'g2b',base:['我很高','wǒ hěn gāo','I am tall'],do:'Compare: I’m taller than him',hz:'我比他高',py:'wǒ bǐ tā gāo',en:'I’m taller than him',note:'A 比 B + adjective. Drop 很 in a comparison.'},
+  {id:'g2c',base:['书 / 新','shū / xīn','book / new'],do:'Put the adjective in front: a new book',hz:'新书',py:'xīn shū',en:'a new book',note:'One-syllable adjective sticks straight onto the noun.'},
+  {id:'g2d',base:['问题 / 简单','wèn.tí / jiǎn.dān','question / simple'],do:'Put the adjective in front: a simple question',hz:'简单的问题',py:'jiǎn.dān de wèn.tí',en:'a simple question',note:'Two or more syllables: add 的 before the noun.'},
+  {id:'g2e',base:['他很胖','tā hěn pàng','he is fat'],do:'Soften it to “chubby” by doubling',hz:'他胖胖的',py:'tā pàng.pàng de',en:'He’s chubby',note:'AA的 makes an adjective softer and cuter.'},
+  {id:'g2f',base:['这只猫 / 可爱','zhè zhī māo / kě.ài','this cat / cute'],do:'Say “This cat is cute” (trap: no 多)',hz:'这只猫很可爱',py:'zhè zhī māo hěn kě.ài',en:'This cat is cute',note:'很 + adjective. 很多 means “many”: 很多猫 = lots of cats.'}]},
+ {ch:3,title:'Measure Words',key:'Number or 这/那 + measure word + noun. Default 个; Function > Shape > Category.',drills:[
+  {id:'g3a',base:['猫','māo','cat'],do:'Count them: three cats',hz:'三只猫',py:'sān zhī māo',en:'three cats',note:'只 for animals (not people, not fish).'},
+  {id:'g3b',base:['鱼','yú','fish'],do:'Count it: one fish',hz:'一条鱼',py:'yì tiáo yú',en:'one fish',note:'条 for long, narrow things: fish, roads, trousers.'},
+  {id:'g3c',base:['票','piào','ticket'],do:'Count them: two tickets',hz:'两张票',py:'liǎng zhāng piào',en:'two tickets',note:'张 for flat things. 两, not 二, before a measure word.'},
+  {id:'g3d',base:['书','shū','book'],do:'Point at it: this book',hz:'这本书',py:'zhè běn shū',en:'this book',note:'这/那 + measure word + noun. 本 for things with a spine.'},
+  {id:'g3e',base:['伞','sǎn','umbrella'],do:'Ask for one: an umbrella',hz:'一把伞',py:'yì bǎ sǎn',en:'an umbrella',note:'把 for things with a handle.'},
+  {id:'g3f',base:['鞋','xié','shoe'],do:'Count the set: a pair of shoes',hz:'一双鞋',py:'yì shuāng xié',en:'a pair of shoes',note:'双 for a working pair; 只 for one of the pair.'}]},
+ {ch:4,title:'Basic Verbs and Verb Phrases',key:'Actions take a default object (唱歌). No 是 before adjectives, 在, or -ing.',drills:[
+  {id:'g4a',base:['我唱','wǒ chàng','I sing'],do:'Make it the everyday activity: I sing (songs)',hz:'我唱歌',py:'wǒ chàng gē',en:'I sing',note:'Many verbs need a default object: 唱歌, 吃饭, 睡觉.'},
+  {id:'g4b',base:['他是在工作','tā shì zài gōng.zuò','he is working (wrong)'],do:'Fix it: drop the extra 是',hz:'他在工作',py:'tā zài gōng.zuò',en:'He is working',note:'Never 是 before 在 + verb.'},
+  {id:'g4c',base:['我是很累','wǒ shì hěn lèi','I am tired (wrong)'],do:'Fix it: no 是 before an adjective',hz:'我很累',py:'wǒ hěn lèi',en:'I’m tired',note:'是 only links noun = noun.'},
+  {id:'g4d',base:['我们是在家','wǒ.men shì zài jiā','we are at home (wrong)'],do:'Fix it: location needs no 是',hz:'我们在家',py:'wǒ.men zài jiā',en:'We’re at home',note:'在 already means “be at”.'},
+  {id:'g4e',base:['我找钥匙','wǒ zhǎo yào.shi','I look for my keys'],do:'Add the result: I found my keys',hz:'我找到钥匙了',py:'wǒ zhǎo.dào yào.shi le',en:'I found my keys',note:'找 = look for. 找到 = found (result added).'},
+  {id:'g4f',base:['我吃了','wǒ chī le','I ate'],do:'Add the result: I finished eating',hz:'我吃完了',py:'wǒ chī wán le',en:'I’ve finished eating',note:'完 = finished. 吃了 only says you ate some.'}]},
+ {ch:5,title:'Time and Aspect',key:'Zero conjugation: time word after the subject, then 了 / 在 / 会 / 还没.',drills:[
+  {id:'g5a',base:['我吃面','wǒ chī miàn','I eat noodles'],do:'Flip to done: I ate noodles',hz:'我吃了面',py:'wǒ chī le miàn',en:'I ate noodles',note:'了 right after the verb = completed.'},
+  {id:'g5b',base:['我看书','wǒ kàn shū','I read'],do:'Flip to right now: I’m in the middle of reading',hz:'我正在看书',py:'wǒ zhèng.zài kàn shū',en:'I’m reading right now',note:'正在 before the verb = right in the middle of it.'},
+  {id:'g5c',base:['我去中国','wǒ qù Zhōng.guó','I go to China'],do:'Add: next year, will',hz:'我明年会去中国',py:'wǒ míng.nián huì qù Zhōng.guó',en:'I’ll go to China next year',note:'Time after the subject, 会 before the verb.'},
+  {id:'g5d',base:['他昨天来','tā zuó.tiān lái','he comes yesterday'],do:'Make it past and done',hz:'他昨天来了',py:'tā zuó.tiān lái le',en:'He came yesterday',note:'The time word sets the past; 了 marks it done.'},
+  {id:'g5e',base:['我没吃早饭','wǒ méi chī zǎo.fàn','I didn’t eat breakfast'],do:'Change to “not yet”',hz:'我还没吃早饭',py:'wǒ hái méi chī zǎo.fàn',en:'I haven’t had breakfast yet',note:'还没 = not yet. No 了 after 没.'},
+  {id:'g5f',base:['我回家 / 我睡觉','wǒ huí jiā / wǒ shuì.jiào','I go home / I sleep'],do:'As soon as I get home, I sleep',hz:'我一回家就睡觉',py:'wǒ yì huí jiā jiù shuì.jiào',en:'As soon as I get home, I sleep',note:'一 + action 1, 就 + action 2.'}]},
+ {ch:6,title:'Five Verb Frameworks',key:'Result, separable, direction, and 得/不 in the middle for can/can’t.',drills:[
+  {id:'g6a',base:['我推门','wǒ tuī mén','I push the door'],do:'Add the result: pushed it open',hz:'我推开了门',py:'wǒ tuī.kāi le mén',en:'I pushed the door open',note:'Result Recipe: verb + result, then 了.'},
+  {id:'g6b',base:['我打开门','wǒ dǎ.kāi mén','I open the door'],do:'Bridge it: I can’t open the door',hz:'我打不开门',py:'wǒ dǎ.bu.kāi mén',en:'I can’t open the door',note:'Bridge Block: 不 between verb and result = can’t.'},
+  {id:'g6c',base:['这么多菜','zhè.me duō cài','so much food'],do:'Ask with 得: can you finish it?',hz:'你吃得完吗',py:'nǐ chī.de.wán ma?',en:'Can you finish it all?',note:'得 between verb and result = can.'},
+  {id:'g6d',base:['我吃饭','wǒ chī fàn','I eat a meal'],do:'Split the sandwich with 了: I ate',hz:'我吃了饭',py:'wǒ chī le fàn',en:'I ate (a meal)',note:'Separable verbs split: 吃了饭, 睡了觉, 唱了歌.'},
+  {id:'g6e',base:['他跑','tā pǎo','he runs'],do:'Add direction: he ran out (away from me)',hz:'他跑出去了',py:'tā pǎo.chu.qu le',en:'He ran out',note:'Direction + 去 = away from the speaker.'},
+  {id:'g6f',base:['请进','qǐng jìn','please enter'],do:'Make it toward me: please come in',hz:'请进来',py:'qǐng jìn.lai',en:'Please come in',note:'来 = toward the speaker.'}]},
+ {ch:7,title:'Le (了)',key:'Done Deal (V + 了), Status Switch (end 了), Phantom Finish (V不了).',drills:[
+  {id:'g7a',base:['我吃早饭','wǒ chī zǎo.fàn','I eat breakfast'],do:'Done Deal: I ate breakfast',hz:'我吃了早饭',py:'wǒ chī le zǎo.fàn',en:'I ate breakfast',note:'了 after the verb: the action is complete.'},
+  {id:'g7b',base:['我不喝酒','wǒ bù hē jiǔ','I don’t drink'],do:'Status Switch: I don’t drink any more',hz:'我不喝酒了',py:'wǒ bù hē jiǔ le',en:'I don’t drink any more',note:'了 at the end: the situation has changed.'},
+  {id:'g7c',base:['天气冷','tiān.qì lěng','the weather is cold'],do:'Status Switch: it’s turned cold',hz:'天气冷了',py:'tiān.qì lěng le',en:'It’s got cold',note:'End 了 = new state. Breaking news.'},
+  {id:'g7d',base:['我学中文三年','wǒ xué Zhōng.wén sān nián','I study Chinese three years'],do:'Double 了: I’ve been learning for three years (and still am)',hz:'我学了三年中文了',py:'wǒ xué le sān nián Zhōng.wén le',en:'I’ve been learning Chinese for three years',note:'V了 … 了 = done so far AND still going.'},
+  {id:'g7e',base:['太好','tài hǎo','too good'],do:'Peak reaction: Great!',hz:'太好了',py:'tài hǎo le!',en:'Great!',note:'太 + adjective + 了 = peak feeling.'},
+  {id:'g7f',base:['我吃了三碗饭','wǒ chī le sān wǎn fàn','I ate three bowls of rice'],do:'Phantom Finish: I can’t eat any more',hz:'我吃不了了',py:'wǒ chī.bu.liǎo le',en:'I can’t eat any more',note:'不了 (liǎo) = can’t finish. The last 了 = that’s the new state.'}]},
+ {ch:8,title:'Adverbs',key:'Adverbs go before the verb or adjective. 有点儿 before (complaint), 一点儿 after (comparison).',drills:[
+  {id:'g8a',base:['他跑 / 快','tā pǎo / kuài','he runs / fast'],do:'Score it with 得: he runs fast',hz:'他跑得很快',py:'tā pǎo de hěn kuài',en:'He runs fast',note:'Verb + 得 + how well. 快地跑 is wrong.'},
+  {id:'g8b',base:['开车 / 慢慢','kāi chē / màn.màn','drive / slowly'],do:'Put the manner first with 地: drive slowly',hz:'慢慢地开车',py:'màn.màn de kāi chē',en:'Drive slowly',note:'Adjective + 地 before the verb = how you do it.'},
+  {id:'g8c',base:['我比他高','wǒ bǐ tā gāo','I’m taller than him'],do:'Add: just a little',hz:'我比他高一点儿',py:'wǒ bǐ tā gāo yì.diǎnr',en:'I’m a little taller than him',note:'一点儿 goes AFTER the adjective.'},
+  {id:'g8d',base:['我累','wǒ lèi','I’m tired'],do:'Complain gently: a bit tired',hz:'我有点儿累',py:'wǒ yǒu.diǎnr lèi',en:'I’m a bit tired',note:'有点儿 goes BEFORE the adjective, for something unwelcome.'},
+  {id:'g8e',base:['我舒服','wǒ shū.fu','I’m comfortable'],do:'Say: I’m really not well (order trap)',hz:'我非常不舒服',py:'wǒ fēi.cháng bù shū.fu',en:'I feel really unwell',note:'Degree first, then 不: 非常不舒服, not 不非常.'},
+  {id:'g8f',base:['他迟到','tā chí.dào','he is late'],do:'Add: always',hz:'他总是迟到',py:'tā zǒng.shì chí.dào',en:'He’s always late',note:'Frequency adverbs sit right before the verb.'}]},
+ {ch:9,title:'De Particles (的, 地, 得)',key:'的 sticks to nouns, 地 screws onto verbs before, 得 scores the verb after.',drills:[
+  {id:'g9a',base:['我 / 妈妈','wǒ / mā.ma','I / mom'],do:'Make it possessive: my mom',hz:'我的妈妈',py:'wǒ de mā.ma',en:'my mom',note:'的 = ’s. Close family can drop it: 我妈妈.'},
+  {id:'g9b',base:['他 / 猫','tā / māo','he / cat'],do:'Make it possessive: his cat',hz:'他的猫',py:'tā de māo',en:'his cat',note:'的 before the noun it describes.'},
+  {id:'g9c',base:['认真 / 工作','rèn.zhēn / gōng.zuò','serious / work'],do:'Manner before the verb: work carefully',hz:'认真地工作',py:'rèn.zhēn de gōng.zuò',en:'work conscientiously',note:'地 = how, before the verb.'},
+  {id:'g9d',base:['小心 / 开车','xiǎo.xīn / kāi chē','careful / drive'],do:'Manner before the verb: drive carefully',hz:'小心地开车',py:'xiǎo.xīn de kāi chē',en:'drive carefully',note:'地 joins the manner word to the verb.'},
+  {id:'g9e',base:['他唱 / 好','tā chàng / hǎo','he sings / good'],do:'Score it after the verb: he sings well',hz:'他唱得很好',py:'tā chàng de hěn hǎo',en:'He sings well',note:'得 after the verb + the score.'},
+  {id:'g9f',base:['他中文说 / 好','tā Zhōng.wén shuō / hǎo','his Chinese, speaks / good'],do:'Score it: he speaks Chinese very well',hz:'他中文说得很好',py:'tā Zhōng.wén shuō de hěn hǎo',en:'He speaks Chinese very well',note:'With an object, put it first, then verb + 得.'}]},
+ {ch:10,title:'Word Order',key:'Full stack: Subject + Time + Place + Manner + Verb + Object. Questions keep the same order.',drills:[
+  {id:'g10a',base:['我做饭','wǒ zuò fàn','I cook'],do:'Add time: on Sunday',hz:'我星期天做饭',py:'wǒ xīng.qī.tiān zuò fàn',en:'I cook on Sunday',note:'Time after the subject.'},
+  {id:'g10b',base:['我星期天做饭','wǒ xīng.qī.tiān zuò fàn','I cook on Sunday'],do:'Add place: at home',hz:'我星期天在家做饭',py:'wǒ xīng.qī.tiān zài jiā zuò fàn',en:'I cook at home on Sunday',note:'Place after time.'},
+  {id:'g10c',base:['我星期天在家做饭','wǒ xīng.qī.tiān zài jiā zuò fàn','I cook at home on Sunday'],do:'Add manner: happily',hz:'我星期天在家开心地做饭',py:'wǒ xīng.qī.tiān zài jiā kāi.xīn de zuò fàn',en:'I happily cook at home on Sunday',note:'Manner + 地 goes right before the verb.'},
+  {id:'g10d',base:['我星期天在家做饭','wǒ xīng.qī.tiān zài jiā zuò fàn','I cook at home on Sunday'],do:'Flip to done: I cooked (add 了)',hz:'我星期天在家做饭了',py:'wǒ xīng.qī.tiān zài jiā zuò fàn le',en:'I cooked at home on Sunday',note:'Nothing moves. Just add 了.'},
+  {id:'g10e',base:['我星期天在家做饭了','wǒ xīng.qī.tiān zài jiā zuò fàn le','I cooked at home on Sunday'],do:'Negate it: I didn’t cook',hz:'我星期天没在家做饭',py:'wǒ xīng.qī.tiān méi zài jiā zuò fàn',en:'I didn’t cook at home on Sunday',note:'Past negation is 没, and 了 drops out.'},
+  {id:'g10f',base:['你星期天在家做饭','nǐ xīng.qī.tiān zài jiā zuò fàn','you cook at home on Sunday'],do:'Turn it into a question with 吗',hz:'你星期天在家做饭吗',py:'nǐ xīng.qī.tiān zài jiā zuò fàn ma?',en:'Do you cook at home on Sundays?',note:'Same order, add 吗 at the end.'}]},
+ {ch:11,title:'Eight Question Patterns',key:'Never move words to ask. Add 吗, mirror V不V, 有没有, swap in a question word, 还是, 呢.',drills:[
+  {id:'g11a',base:['你喜欢咖啡','nǐ xǐ.huan kā.fēi','you like coffee'],do:'Particle plug: add 吗',hz:'你喜欢咖啡吗',py:'nǐ xǐ.huan kā.fēi ma?',en:'Do you like coffee?',note:'Statement + 吗 = yes/no question.'},
+  {id:'g11b',base:['你去','nǐ qù','you go'],do:'Mirror move: go or not?',hz:'你去不去',py:'nǐ qù.bu.qù?',en:'Are you going or not?',note:'V不V. No 吗 with it.'},
+  {id:'g11c',base:['你喜欢猫','nǐ xǐ.huan māo','you like cats'],do:'Mirror a two-syllable verb',hz:'你喜不喜欢猫',py:'nǐ xǐ.bu.xǐ.huan māo?',en:'Do you like cats?',note:'Two-syllable verb: 喜不喜欢 (first syllable only).'},
+  {id:'g11d',base:['你吃饭了吗','nǐ chī fàn le ma?','have you eaten?'],do:'Have Hook: ask with 有没有',hz:'你有没有吃饭',py:'nǐ yǒu.méi.yǒu chī fàn?',en:'Have you eaten?',note:'有没有 + verb = did you / have you.'},
+  {id:'g11e',base:['你去超市','nǐ qù chāo.shì','you go to the supermarket'],do:'Slot swap: where are you going?',hz:'你去哪儿',py:'nǐ qù nǎr?',en:'Where are you going?',note:'Put the question word where the answer goes.'},
+  {id:'g11f',base:['你喝咖啡 / 茶','nǐ hē kā.fēi / chá','you drink coffee / tea'],do:'Fork flip: coffee or tea?',hz:'你喝咖啡还是茶',py:'nǐ hē kā.fēi hái.shi chá?',en:'Coffee or tea?',note:'Questions use 还是. Statements use 或者.'}]},
+ {ch:12,title:'Five Levels of Chinese',key:'Every description goes BEFORE the noun, joined with 的.',drills:[
+  {id:'g12a',base:['书 / 我买的','shū / wǒ mǎi de','book / that I bought'],do:'Say: the book I bought',hz:'我买的书',py:'wǒ mǎi de shū',en:'the book I bought',note:'Clause + 的 + noun.'},
+  {id:'g12b',base:['人 / 在那儿喝茶','rén / zài nàr hē chá','person / drinking tea over there'],do:'Say: the person drinking tea over there',hz:'在那儿喝茶的人',py:'zài nàr hē chá de rén',en:'the person drinking tea over there',note:'The whole “who” clause comes first.'},
+  {id:'g12c',base:['这是猫','zhè shì māo','this is a cat'],do:'Describe it: the cat I love',hz:'这是我爱的猫',py:'zhè shì wǒ ài de māo',en:'This is the cat I love',note:'我爱的 sits before 猫.'},
+  {id:'g12d',base:['我的朋友 / 住在中国','wǒ de péng.you / zhù zài Zhōng.guó','my friend / lives in China'],do:'Say: my friend who lives in China',hz:'我住在中国的朋友',py:'wǒ zhù zài Zhōng.guó de péng.you',en:'my friend who lives in China',note:'Description first, noun last.'},
+  {id:'g12e',base:['我喜欢那个饭店','wǒ xǐ.huan nà.ge fàn.diàn','I like that restaurant'],do:'Add: the one you told me about',hz:'我喜欢你说的那个饭店',py:'wǒ xǐ.huan nǐ shuō de nà.ge fàn.diàn',en:'I like that restaurant you mentioned',note:'Clause + 的 goes before 那个.'},
+  {id:'g12f',base:['花瓶 / 你上个星期打破','huā.píng / nǐ shàng.ge xīng.qī dǎ.pò','vase / you broke last week'],do:'Say: the vase you broke last week',hz:'你上个星期打破的花瓶',py:'nǐ shàng.ge xīng.qī dǎ.pò de huā.píng',en:'the vase you broke last week',note:'Never put a “that…” clause after the noun.'}]},
+ {ch:13,title:'Connectors',key:'因为…所以, 虽然…但是, 如果…就 (如果 first), 不但…而且, 或者.',drills:[
+  {id:'g13a',base:['我很累 / 我没睡觉','wǒ hěn lèi / wǒ méi shuì.jiào','I’m tired / I didn’t sleep'],do:'Because… so…',hz:'因为没睡觉，所以我很累',py:'yīn.wèi méi shuì.jiào, suǒ.yǐ wǒ hěn lèi',en:'I didn’t sleep, so I’m tired',note:'Cause first with 因为, result with 所以.'},
+  {id:'g13b',base:['很贵 / 很好吃','hěn guì / hěn hǎo.chī','expensive / tasty'],do:'Although… but…',hz:'虽然很贵，但是很好吃',py:'suī.rán hěn guì, dàn.shì hěn hǎo.chī',en:'It’s expensive, but it’s tasty',note:'虽然 … 但是 come as a pair.'},
+  {id:'g13c',base:['你有时间 / 我们去吃饭','nǐ yǒu shí.jiān / wǒ.men qù chī fàn','you have time / we go eat'],do:'If… then… (如果 goes first)',hz:'如果你有时间，我们就去吃饭',py:'rú.guǒ nǐ yǒu shí.jiān, wǒ.men jiù qù chī fàn',en:'If you have time, we’ll go eat',note:'如果 always starts; 就 goes after the second subject.'},
+  {id:'g13d',base:['她聪明 / 她努力','tā cōng.ming / tā nǔ.lì','she’s smart / she works hard'],do:'Not only… but also…',hz:'她不但聪明，而且努力',py:'tā bú.dàn cōng.ming, ér.qiě nǔ.lì',en:'She’s not only smart but hard-working',note:'One subject, 不但 then 而且.'},
+  {id:'g13e',base:['坐地铁 / 打车','zuò dì.tiě / dǎ chē','take the subway / take a taxi'],do:'Give options in a statement: or',hz:'坐地铁或者打车',py:'zuò dì.tiě huò.zhě dǎ chē',en:'Take the subway or a taxi',note:'Statements use 或者; questions use 还是.'},
+  {id:'g13f',base:['我想去 / 我没有时间','wǒ xiǎng qù / wǒ méi.yǒu shí.jiān','I want to go / I have no time'],do:'Contrast with 可是',hz:'我想去，可是我没有时间',py:'wǒ xiǎng qù, kě.shì wǒ méi.yǒu shí.jiān',en:'I want to go, but I don’t have time',note:'可是 = but, lighter than 但是.'}]},
+ {ch:14,title:'Jiu (就)',key:'就 = tiny or zero gap: early, right away, exactly, only. 才 = later or more than expected.',drills:[
+  {id:'g14a',base:['我来 / 一会儿','wǒ lái / yí.huìr','I come / in a moment'],do:'I’ll be right there',hz:'我一会儿就来',py:'wǒ yí.huìr jiù lái',en:'I’ll be there in a moment',note:'Time Magnet: 就 = soon, right away.'},
+  {id:'g14b',base:['吃完 / 走','chī wán / zǒu','finish eating / leave'],do:'As soon as we finish eating, we leave',hz:'吃完就走',py:'chī wán jiù zǒu',en:'We leave right after eating',note:'Logic Lock: A, then 就 B.'},
+  {id:'g14c',base:['我要这个','wǒ yào zhè.ge','I want this'],do:'Spotlight: this is exactly what I want',hz:'我要的就是这个',py:'wǒ yào de jiù shì zhè.ge',en:'This is exactly what I want',note:'就是 = exactly that.'},
+  {id:'g14d',base:['两个人','liǎng ge rén','two people'],do:'Shrink it: only two people',hz:'就两个人',py:'jiù liǎng ge rén',en:'Just two people',note:'Shrinker: 就 = only.'},
+  {id:'g14e',base:['她八点来','tā bā diǎn lái','she comes at eight'],do:'Early: she came already at eight (就)',hz:'她八点就来了',py:'tā bā diǎn jiù lái le',en:'She came as early as eight',note:'就 = earlier than expected, ends with 了.'},
+  {id:'g14f',base:['她十点来','tā shí diǎn lái','she comes at ten'],do:'Late: she didn’t come until ten (才)',hz:'她十点才来',py:'tā shí diǎn cái lái',en:'She didn’t come until ten',note:'才 = later than expected, and no 了.'}]},
+ {ch:15,title:'Five Everyday Sentence Patterns',key:'越来越, 一边…一边, 又…又, 一…就, 不但…而且.',drills:[
+  {id:'g15a',base:['难','nán','hard'],do:'More and more difficult',hz:'越来越难',py:'yuè.lái.yuè nán',en:'harder and harder',note:'越来越 + adjective.'},
+  {id:'g15b',base:['她漂亮','tā piào.liang','she is pretty'],do:'She’s getting prettier and prettier',hz:'她越来越漂亮',py:'tā yuè.lái.yuè piào.liang',en:'She’s getting prettier',note:'No 很 with 越来越.'},
+  {id:'g15c',base:['我喜欢说中文','wǒ xǐ.huan shuō Zhōng.wén','I like speaking Chinese'],do:'I like it more and more',hz:'我越来越喜欢说中文',py:'wǒ yuè.lái.yuè xǐ.huan shuō Zhōng.wén',en:'I like speaking Chinese more and more',note:'越来越 also goes before feeling verbs.'},
+  {id:'g15d',base:['他吃饭 / 他看电视','tā chī fàn / tā kàn diàn.shì','he eats / he watches TV'],do:'Multitask: 一边…一边',hz:'他一边吃饭，一边看电视',py:'tā yì.biān chī fàn, yì.biān kàn diàn.shì',en:'He watches TV while eating',note:'One subject, two actions at once.'},
+  {id:'g15e',base:['便宜 / 好吃','pián.yi / hǎo.chī','cheap / tasty'],do:'Both at once: cheap and tasty',hz:'又便宜又好吃',py:'yòu pián.yi yòu hǎo.chī',en:'Cheap and tasty',note:'又 A 又 B for two qualities.'},
+  {id:'g15f',base:['我坐下 / 老板打电话','wǒ zuò.xià / lǎo.bǎn dǎ diàn.huà','I sit down / the boss calls'],do:'Instant reaction: the moment I sat down, the boss called',hz:'我一坐下，老板就打电话',py:'wǒ yí zuò.xià, lǎo.bǎn jiù dǎ diàn.huà',en:'The moment I sat down, the boss called',note:'Second subject goes BEFORE 就.'}]},
+ {ch:16,title:'Ba (把)',key:'S + 把 + object + verb + result. Never end on a bare verb.',drills:[
+  {id:'g16a',base:['关门','guān mén','close the door'],do:'Spotlight the door with 把',hz:'把门关上',py:'bǎ mén guān.shang',en:'Shut the door',note:'把 + object + verb + result (上).'},
+  {id:'g16b',base:['扔垃圾','rēng lā.jī','throw trash'],do:'Spotlight it: throw the trash away',hz:'把垃圾扔掉',py:'bǎ lā.jī rēng.diào',en:'Throw the trash away',note:'掉 = gone. The result is required.'},
+  {id:'g16c',base:['我放书 / 桌子上','wǒ fàng shū / zhuō.zi shang','I put the book / on the table'],do:'I put the book on the table',hz:'我把书放在桌子上',py:'wǒ bǎ shū fàng zài zhuō.zi shang',en:'I put the book on the table',note:'把 + thing + 放在 + place.'},
+  {id:'g16d',base:['我把饭吃','wǒ bǎ fàn chī','I ate the food (wrong)'],do:'Fix it: never end on a bare verb',hz:'我把饭吃完了',py:'wǒ bǎ fàn chī wán le',en:'I finished the food',note:'Add a result: 吃完了.'},
+  {id:'g16e',base:['我忘了钥匙','wǒ wàng le yào.shi','I forgot my keys'],do:'With 把: I left my keys at home',hz:'我把钥匙忘在家里了',py:'wǒ bǎ yào.shi wàng zài jiā li le',en:'I left my keys at home',note:'把 + thing + 忘在 + place + 了.'},
+  {id:'g16f',base:['你做完作业了吗','nǐ zuò wán zuò.yè le ma?','did you finish your homework?'],do:'Ask it with 把',hz:'你把作业做完了吗',py:'nǐ bǎ zuò.yè zuò wán le ma?',en:'Have you finished your homework?',note:'The object moves before the verb with 把.'}]},
+ {ch:17,title:'Common Mistakes',key:'问 is only for questions, 如果 goes first, 给 + person + thing, no 是 before adjectives.',drills:[
+  {id:'g17a',base:['他问我明天去那里','tā wèn wǒ míng.tiān qù nà.lǐ','he asked me to go there tomorrow (wrong)'],do:'Fix it: it’s a request, not a question',hz:'他叫我明天去那里',py:'tā jiào wǒ míng.tiān qù nà.lǐ',en:'He told me to go there tomorrow',note:'问 = ask a question. 叫 / 请 = ask someone to do something.'},
+  {id:'g17b',base:['我明天不开车如果下雪','wǒ míng.tiān bù kāi chē rú.guǒ xià xuě','I won’t drive tomorrow if it snows (wrong)'],do:'Fix it: 如果 goes first',hz:'如果明天下雪，我就不开车',py:'rú.guǒ míng.tiān xià xuě, wǒ jiù bù kāi chē',en:'If it snows tomorrow, I won’t drive',note:'Condition first, result with 就 second.'},
+  {id:'g17c',base:['人 / 卖水果','rén / mài shuǐ.guǒ','person / sells fruit'],do:'Say: the person who sells fruit',hz:'卖水果的人',py:'mài shuǐ.guǒ de rén',en:'the person who sells fruit',note:'Description + 的 before the noun.'},
+  {id:'g17d',base:['给一杯水我','gěi yì bēi shuǐ wǒ','give a glass of water me (wrong)'],do:'Fix the order: give me a glass of water',hz:'给我一杯水',py:'gěi wǒ yì bēi shuǐ',en:'Give me a glass of water',note:'Mandarin: 给 + person + thing.'},
+  {id:'g17e',base:['请给我要一杯水','qǐng gěi wǒ yào yì bēi shuǐ','please give me want a glass of water (wrong)'],do:'Fix it: pick one pattern',hz:'请给我一杯水',py:'qǐng gěi wǒ yì bēi shuǐ',en:'A glass of water, please',note:'Either 请给我… or 我要…, never both.'},
+  {id:'g17f',base:['我是很高兴','wǒ shì hěn gāo.xìng','I am very happy (wrong)'],do:'Fix it: no 是 before an adjective',hz:'我很高兴',py:'wǒ hěn gāo.xìng',en:'I’m happy',note:'很 + adjective, no 是.'}]},
+ {ch:18,title:'Sentence-Final Particles',key:'吗 asks, 吧 suggests, 呢 bounces back, 啊 adds feeling, 而已 downplays, 的 guarantees.',drills:[
+  {id:'g18a',base:['你明天有空','nǐ míng.tiān yǒu kòng','you’re free tomorrow'],do:'Ask a yes/no question',hz:'你明天有空吗',py:'nǐ míng.tiān yǒu kòng ma?',en:'Are you free tomorrow?',note:'吗 = yes/no.'},
+  {id:'g18b',base:['我们走','wǒ.men zǒu','we go'],do:'Soften it into a suggestion',hz:'我们走吧',py:'wǒ.men zǒu ba',en:'Let’s go',note:'吧 = let’s / shall we.'},
+  {id:'g18c',base:['我很好 / 你','wǒ hěn hǎo / nǐ','I’m good / you'],do:'Bounce it back: and you?',hz:'我很好，你呢',py:'wǒ hěn hǎo, nǐ ne?',en:'I’m good, and you?',note:'Topic + 呢 = what about…?'},
+  {id:'g18d',base:['好漂亮','hǎo piào.liang','so pretty'],do:'Add feeling: wow, so pretty!',hz:'好漂亮啊',py:'hǎo piào.liang a!',en:'Wow, so pretty!',note:'啊 pumps up the emotion.'},
+  {id:'g18e',base:['我只是看看','wǒ zhǐ.shì kàn.kan','I’m just looking'],do:'Downplay it: that’s all',hz:'我只是看看而已',py:'wǒ zhǐ.shì kàn.kan ér.yǐ',en:'I’m only looking, that’s all',note:'而已 = nothing more.'},
+  {id:'g18f',base:['他会来','tā huì lái','he will come'],do:'Stamp it certain: he’ll definitely come',hz:'他会来的',py:'tā huì lái de',en:'He will come, for sure',note:'的 at the end = I guarantee it.'}]}
 ];
 </script>
 <script>// Review schedule. Days are whole local calendar days, so clock changes don't matter.
@@ -137,7 +609,7 @@ if (typeof module !== 'undefined') module.exports = { schedule, planDay, dayNumb
 <script>// One list of missed words, shared by the Mandarin games that are served from the same site.
 // Every game carries an identical copy of this file. The original is in the daily-mandarin repo.
 const Shared = (() => {
-  const KEY = 'mandarin-shared.v1', NAMES = { 'say-it-first': 'Say It First', 'tone-trainer': 'Tone Trainer', 'delivery-run': 'Delivery Run' };
+  const KEY = 'mandarin-shared.v1', NAMES = { 'say-it-first': 'Say It First', 'tone-trainer': 'Tone Trainer', 'delivery-run': 'Delivery Run', 'text-back': 'Text Back', 'mandarin-stories': 'Graded Stories' };
   const day = (d = new Date()) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   function read() {
     const out = { words: Object.create(null), days: {} };
@@ -177,33 +649,59 @@ if (typeof module !== 'undefined') module.exports = Shared;
 <script>{
 const $app = document.getElementById('app'), KEY = 'say-it-first.v1';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const card = id => DECK.find(c => c.id === id);
-const flat = c => c.py.replace(/\./g, '');
+const CARDS = new Map(DECK.map(c => [c.id, c]));
+const DRILLS = GRAMMAR.flatMap(g => g.drills.map(d => Object.assign({ ch: g.ch, title: g.title }, d)));
+const DRILL = new Map(DRILLS.map(d => [d.id, d]));
+const card = id => CARDS.get(id);
+// "." joins syllables of one word. Shown joined, with ’ before a syllable that starts with a vowel (kě’ài).
+const VOWEL = /^[aeoāáǎàēéěèōóǒò]/i;
+const flat = py => py.split('.').reduce((a, s) => a + (VOWEL.test(s) ? '’' : '') + s);
+const sylls = py => py.split(/[ .]/).filter(s => /[a-zü]/i.test(s)).length;
 
 /* ---------- saved progress (never includes recordings) ---------- */
-let S = { words: {}, days: [], hanzi: false }, canSave = true;
+let S = { words: {}, days: [], hanzi: false, grammar: {}, gdays: [] }, canSave = true;
 function load() {
-  try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o.words === 'object' && o.words) S = { words: o.words, days: Array.isArray(o.days) ? o.days : [], hanzi: !!o.hanzi }; } catch (e) {}
+  try {
+    const o = JSON.parse(localStorage.getItem(KEY));
+    if (o && typeof o.words === 'object' && o.words) S = { words: o.words, days: Array.isArray(o.days) ? o.days : [], hanzi: !!o.hanzi,
+      grammar: o.grammar && typeof o.grammar === 'object' ? o.grammar : {}, gdays: Array.isArray(o.gdays) ? o.gdays : [] };
+  } catch (e) {}
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } }
 load();
 
-/* ---------- Chinese voice ---------- */
-let voice = null, voicesKnown = false, talk = 0;
+/* ---------- Chinese voice: recorded neural clips first, the device voice as fallback ---------- */
+let voice = null, voicesKnown = false, talk = 0, clips = null, voiceEl = null;
 function pickVoice() {
   if (!('speechSynthesis' in window)) { voicesKnown = true; return; }
   const vs = speechSynthesis.getVoices(); if (vs.length) voicesKnown = true;
   voice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || null;
 }
 pickVoice();
-if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { pickVoice(); if (screen === 'home') home(); };
-setTimeout(() => { if (!voicesKnown) { voicesKnown = true; pickVoice(); if (screen === 'home') home(); } }, 2500);
-function hush() { talk++; try { speechSynthesis.cancel(); } catch (e) {} if (player) { player.onended = null; player.pause(); player = null; } }
-function say(text, rate = .85) {
-  hush(); if (!('speechSynthesis' in window)) return;
+const refresh = () => { if (screen === 'home') home(); else if (screen === 'grammar') grammarHome(); };
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { pickVoice(); refresh(); };
+setTimeout(() => { if (!voicesKnown) { voicesKnown = true; pickVoice(); refresh(); } }, 2500);
+// The single offline file has no audio folder next to it, so it skips straight to the device voice.
+if (location.protocol !== 'file:' && window.fetch) fetch('audio/manifest.json').then(r => r.ok ? r.json() : null)
+  .then(m => { if (m && m.clips) { clips = m.clips; refresh(); } }).catch(() => {});
+function hush() {
+  talk++; try { speechSynthesis.cancel(); } catch (e) {}
+  if (player) { player.onended = null; player.pause(); player = null; }
+  if (voiceEl) { voiceEl.onerror = null; voiceEl.pause(); voiceEl = null; }
+}
+function synth(text, rate) {
+  if (!('speechSynthesis' in window)) return;
   if (!voice) pickVoice();
   const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = rate;
   speechSynthesis.speak(u);
+}
+function say(text, rate = .85) {
+  hush(); const c = clips && clips[text];
+  if (!c) return synth(text, rate);
+  const mine = talk, el = voiceEl = new Audio('audio/' + (rate <= .75 ? c.s : c.n));
+  const fall = () => { if (mine !== talk || el !== voiceEl) return; voiceEl = null; synth(text, rate); };
+  el.onerror = fall;
+  const p = el.play(); if (p) p.catch(e => { if (!e || e.name !== 'AbortError') fall(); });
 }
 
 /* ---------- recording: kept in memory for one card only ---------- */
@@ -228,7 +726,7 @@ async function startRec() {
       reveal();
     };
     rec.start(); R.phase = 'recording'; round();
-    recTimer = setTimeout(stopRec, 8000);
+    recTimer = setTimeout(stopRec, R.mode === 'g' ? 12000 : 8000);
   } catch (e) {
     if (mine !== attempt) return;
     cancelRec(); R.phase = 'ask'; R.noMic = true;
@@ -238,70 +736,141 @@ async function startRec() {
 }
 function stopRec() { clearTimeout(recTimer); if (rec && rec.state !== 'inactive') rec.stop(); }
 function playMine(thenAnswer) {
-  hush(); if (!takeUrl) return; const c = card(R.queue[0]), mine = talk;
+  hush(); if (!takeUrl) return; const it = item(R.queue[0]), mine = talk;
   const failed = () => { if (mine !== talk) return; micMsg = 'Your recording could not be played back. Hear the answer and rate from memory.'; dropTake(); round(); };
-  player = new Audio(takeUrl); player.onended = () => { if (mine === talk && thenAnswer) say(c.hz); };
+  player = new Audio(takeUrl); player.onended = () => { if (mine === talk && thenAnswer) say(it.hz); };
   player.onerror = failed; player.play().catch(failed);
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { hush(); if (R && (R.phase === 'recording' || R.phase === 'asking')) { cancelRec(); R.phase = 'ask'; round(); } } });
 addEventListener('pagehide', () => { hush(); cancelRec(); });
 
 /* ---------- drawing ---------- */
-let screen = 'home', R = null;
-function tone(s) { const m = s.normalize('NFD'); return /\u0304/.test(m) ? 1 : /\u0301/.test(m) ? 2 : /\u030c/.test(m) ? 3 : /\u0300/.test(m) ? 4 : 0; }
-const pinyin = c => c.py.split(' ').map(w => w.split('.').map(s => `<span class="t${tone(s)}">${s}</span>`).join('')).join(' ');
+let screen = 'home', R = null, wf = { pack: 'all', show: 'all' };
+const item = id => R && R.mode === 'g' ? DRILL.get(id) : card(id);
+function tone(s) { const m = s.normalize('NFD'); return /̄/.test(m) ? 1 : /́/.test(m) ? 2 : /̌/.test(m) ? 3 : /̀/.test(m) ? 4 : 0; }
+const pinyin = py => py.split(' ').map(w => w.split('.').map((s, i) => `<span class="t${tone(s)}">${i && VOWEL.test(s) ? '’' : ''}${esc(s)}</span>`).join('')).join(' ');
 const pic = c => c.dots ? `<div class="dots" role="img" aria-label="Dots to count">${'<i></i>'.repeat(c.dots)}</div>` : `<div class="pic" aria-hidden="true">${esc(c.pic)}</div>`;
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const bar = (n, of, label) => `<div class="bar" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="${of}" aria-valuenow="${n}"><i style="width:${of ? 100 * n / of : 0}%"></i></div>`;
 function when(due, today) { const n = due - today; return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; }
 function show(name, html) { screen = name; $app.innerHTML = html; }
 function on(act, fn) { $app.querySelectorAll(`[data-act="${act}"]`).forEach(b => b.onclick = fn); }
+const mastered = d => { const w = S.grammar[d.id]; return !!w && w.last !== 'miss' && w.step >= 1; };
+const sum = p => [p.reviews.length && plural(p.reviews.length, 'review'), p.fresh.length && plural(p.fresh.length, p.word)].filter(Boolean).join(' and ');
+function plans() {
+  const t = dayNumber(), ask = Shared.wanted('say-it-first');
+  const w = Object.assign(planDay(DECK, S.words, t, c => ask(c.hz)), { word: 'new word' }), g = Object.assign(planDay(DRILLS, S.grammar, t), { word: 'new drill' });
+  return { t, w, g, wn: w.reviews.length + w.fresh.length, gn: g.reviews.length + g.fresh.length };
+}
+const modes = (cur, P) => `<div class="modes" role="group" aria-label="Practice mode">
+  <button data-act="mode-w" aria-pressed="${cur === 'w'}">Today’s Words<small>${P.wn ? `${P.wn} to say` : 'done today'}</small></button>
+  <button data-act="mode-g" aria-pressed="${cur === 'g'}">Grammar Reflex (18 Ch.)<small>${P.gn ? `${P.gn} to say` : 'done today'}</small></button></div>`;
+const voiceNote = () => voicesKnown && !voice && !clips ? '<p class="note">No Mandarin voice found, so answers may be silent or sound wrong. On iPhone or Mac, add a Chinese (China mainland) voice under Settings, Accessibility, Spoken Content.</p>' : '';
+const saveNote = () => canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>';
+function wireModes() { on('mode-w', home); on('mode-g', grammarHome); }
 
 function home() {
-  const t = dayNumber(), ask = Shared.wanted('say-it-first'), p = planDay(DECK, S.words, t, c => ask(c.hz)), n = p.reviews.length + p.fresh.length;
-  const known = DECK.filter(c => S.words[c.id]);
-  const parts = [p.reviews.length && plural(p.reviews.length, 'review'), p.fresh.length && plural(p.fresh.length, 'new word')].filter(Boolean).join(' and ');
+  const P = plans(), { t, w: p } = P, known = DECK.filter(c => S.words[c.id]);
   const next = known.length ? Math.min(...known.map(c => S.words[c.id].due)) : t;
   const nextDay = known.length < DECK.length ? t + 1 : Math.max(next, t + 1);
-  show('home', `<h1>Say It First</h1><p class="lead">See it, say it in Mandarin, then hear the answer.</p>
-  ${voicesKnown && !voice ? '<p class="note">No Mandarin voice found, so answers may be silent or sound wrong. On iPhone or Mac, add a Chinese (China mainland) voice under Settings, Accessibility, Spoken Content.</p>' : ''}
-  ${canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>'}
-  <section class="card stack">${n ? `<h2>Today: ${parts}</h2><button class="main" data-act="start">Start speaking</button>`
+  const at = DECK.findIndex(c => !S.words[c.id]), ladder = at < 0 ? 'All 60 days started' : `Day ${dayOf(at)} of 60: ${DAYS[dayOf(at) - 1]}`;
+  show('home', `<h1>Say It First</h1><p class="lead">See it, say it in Mandarin, then hear the answer.</p>${modes('w', P)}
+  ${voiceNote()}${saveNote()}
+  <section class="card stack"><span class="tag">${esc(ladder)}</span>${bar(known.length, DECK.length, 'Words started')}
+  ${P.wn ? `<h2>Today: ${sum(p)}</h2><button class="main" data-act="start">Start speaking</button>`
     : `<h2>Done for today</h2><p>Your next words are ready ${when(nextDay, t)}.</p>`}
   ${known.length ? `<button data-act="extra">Practise my weakest five</button>` : ''}
   <p class="soft">${known.length ? `${plural(S.days.length, 'day')} practised, ${known.length} of ${DECK.length} words started.` : 'Your recordings are never saved or sent anywhere. Each one is dropped when you move on.'}</p></section>
-  ${known.length ? `<details class="card"><summary>My words</summary><ul>${known.map(c => `<li><span><b>${flat(c)}</b> ${esc(c.en)}</span><span>${when(S.words[c.id].due, t)}</span></li>`).join('')}</ul></details>
-  <button data-act="copy">Copy my progress</button><div id="copied"></div>` : ''}
+  <button data-act="words">Browse all ${DECK.length} words</button>
+  ${known.length || DRILLS.some(d => S.grammar[d.id]) ? `<button data-act="copy">Copy my progress</button><div id="copied"></div>` : ''}
   <button class="plain onjade" data-act="hz" aria-pressed="${S.hanzi}">${S.hanzi ? 'Hide' : 'Show'} Chinese characters in answers</button>`);
-  on('start', () => begin([...p.reviews, ...p.fresh].map(c => c.id), false));
-  on('extra', () => begin(known.slice().sort((a, b) => S.words[b.id].missed - S.words[a.id].missed || S.words[a.id].step - S.words[b.id].step).slice(0, 5).map(c => c.id), true));
+  wireModes();
+  on('start', () => begin('w', [...p.reviews, ...p.fresh].map(c => c.id), false));
+  on('extra', () => begin('w', weakest(known, S.words), true));
+  on('words', words);
   on('hz', () => { S.hanzi = !S.hanzi; save(); home(); });
   on('copy', copy);
 }
-function begin(ids, extra) { const ask = Shared.wanted('say-it-first'); micMsg = ''; R = { from: Object.fromEntries(ids.map(i => [i, ask(card(i).hz)])), queue: ids, total: ids.length, extra, first: {}, phase: 'ask', noMic: !canRecord }; round(); }
-function leave() { hush(); cancelRec(); dropTake(); R = null; home(); }
+const weakest = (list, store) => list.slice().sort((a, b) => store[b.id].missed - store[a.id].missed || store[a.id].step - store[b.id].step).slice(0, 5).map(c => c.id);
+
+function grammarHome() {
+  const P = plans(), { t, g: p } = P, started = DRILLS.filter(d => S.grammar[d.id]), good = DRILLS.filter(mastered).length;
+  show('grammar', `<h1>Grammar Reflex</h1><p class="lead">Read the base sentence, change it as asked, say the new one aloud, then check.</p>${modes('g', P)}
+  ${voiceNote()}${saveNote()}
+  <section class="card stack"><span class="tag">${good} of ${DRILLS.length} drills mastered across 18 chapters</span>${bar(good, DRILLS.length, 'Drills mastered')}
+  ${P.gn ? `<h2>Today: ${sum(p)}</h2><button class="main" data-act="gstart">Start grammar round</button>` : `<h2>Grammar done for today</h2><p>Pick a chapter below to keep going.</p>`}
+  ${started.length ? `<button data-act="gextra">Practise my weakest five</button>` : ''}</section>
+  <section class="card"><h2>Chapters</h2><ul>${GRAMMAR.map(g => {
+    const m = g.drills.filter(mastered).length, s = g.drills.filter(d => S.grammar[d.id]).length;
+    return `<li class="chap"><div><b>${g.ch}. ${esc(g.title)}</b><small>${esc(g.key)}</small>${bar(m, g.drills.length, `Chapter ${g.ch} mastered`)}<small>${m}/${g.drills.length} mastered, ${s} started</small></div><button data-ch="${g.ch}" aria-label="Drill chapter ${g.ch}">Drill</button></li>`;
+  }).join('')}</ul></section>`);
+  wireModes();
+  on('gstart', () => begin('g', [...p.reviews, ...p.fresh].map(d => d.id), false));
+  on('gextra', () => begin('g', weakest(started, S.grammar), true));
+  $app.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => begin('g', GRAMMAR[b.dataset.ch - 1].drills.map(d => d.id), false));
+}
+
+function words() {
+  const t = dayNumber(), started = DECK.filter(c => S.words[c.id]).length;
+  const full = DAYS.filter((_, d) => DECK.slice(d * 5, d * 5 + 5).every(c => S.words[c.id])).length;
+  const range = wf.pack === 'all' ? [1, 60] : PACKS[wf.pack].slice(1);
+  const keep = c => { const w = S.words[c.id]; return wf.show === 'all' || (wf.show === 'started' ? !!w : wf.show === 'new' ? !w : !!w && w.missed > 0); };
+  let list = '';
+  for (let d = range[0]; d <= range[1]; d++) {
+    const cs = DECK.slice((d - 1) * 5, d * 5), shown = cs.filter(keep);
+    if (!shown.length) continue;
+    list += `<h3><span>Day ${d}: ${esc(DAYS[d - 1])}</span><span>${cs.filter(c => S.words[c.id]).length}/5</span></h3><ul>${shown.map(c => {
+      const w = S.words[c.id];
+      return `<li class="w"><button class="wrow" data-say="${esc(c.id)}" aria-label="Hear ${esc(flat(c.py))}, ${esc(c.en)}"><span><b>${esc(flat(c.py))}</b>${S.hanzi ? ` <span lang="zh-CN">${esc(c.hz)}</span>` : ''} ${esc(c.en)}</span><span>${w ? (w.missed ? `missed ${w.missed}, ` : '') + when(w.due, t) : 'new'}</span></button></li>`;
+    }).join('')}</ul>`;
+  }
+  show('words', `<div class="top"><button data-act="back">Back</button><h1 class="sm">Words</h1></div>
+  <section class="card stack"><span class="tag">${started} of ${DECK.length} words started, ${full} of 60 days complete</span>${bar(started, DECK.length, 'Words started')}
+  <div class="row"><label>Pack<select data-f="pack"><option value="all">All 60 days</option>${PACKS.map(([n, a, b], i) => `<option value="${i}"${String(wf.pack) === String(i) ? ' selected' : ''}>${esc(n)} (${a}–${b})</option>`).join('')}</select></label>
+  <label>Show<select data-f="show">${[['all', 'All'], ['started', 'Started'], ['new', 'Not started'], ['missed', 'Missed']].map(([v, n]) => `<option value="${v}"${wf.show === v ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
+  <p class="soft">Tap a word to hear it.</p></section>
+  <section class="card">${list || '<p>No words match.</p>'}</section>`);
+  on('back', home);
+  $app.querySelectorAll('[data-f]').forEach(s => s.onchange = () => { wf[s.dataset.f] = s.value; words(); });
+  $app.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(card(b.dataset.say).hz));
+}
+
+function begin(mode, ids, extra) {
+  const ask = mode === 'w' ? Shared.wanted('say-it-first') : () => ''; micMsg = '';
+  R = { mode, queue: ids, total: ids.length, extra, first: {}, phase: 'ask', noMic: !canRecord };
+  R.from = Object.fromEntries(ids.map(i => [i, ask(item(i).hz)])); round();
+}
+function leave() { const g = R && R.mode === 'g'; hush(); cancelRec(); dropTake(); R = null; g ? grammarHome() : home(); }
 
 function round() {
   if (!R) return;
-  const c = card(R.queue[0]), t = dayNumber(), again = R.first[c.id], done = R.total - new Set(R.queue).size;
-  const sylls = c.py.split(/[ .]/).length;
-  const top = `<div class="top"><button data-act="leave">Stop</button><div class="bar" role="progressbar" aria-label="Words finished" aria-valuemin="0" aria-valuemax="${R.total}" aria-valuenow="${done}"><i style="width:${100 * done / R.total}%"></i></div><span>${done}/${R.total}</span></div>`;
+  const g = R.mode === 'g', c = item(R.queue[0]), store = g ? S.grammar : S.words, t = dayNumber(), again = R.first[c.id], done = R.total - new Set(R.queue).size;
+  const n = sylls(c.py), big = n > 4 ? 'py pys' : 'py';
+  const top = `<div class="top"><button data-act="leave">Stop</button>${bar(done, R.total, g ? 'Drills finished' : 'Words finished')}<span>${done}/${R.total}</span></div>`;
   const note = micMsg ? `<p class="note">${micMsg}</p>` : '';
+  const hz = s => S.hanzi ? `<div class="hz" lang="zh-CN">${esc(s)}</div>` : '';
   if (R.phase !== 'answer') {
-    const tag = again ? 'Try it once more' : R.extra ? 'Extra practice' : R.from[c.id] ? `Missed in ${R.from[c.id]}` : S.words[c.id] ? 'Review' : 'New word';
+    const tag = again ? 'Try it once more' : R.extra ? 'Extra practice' : R.from[c.id] ? `Missed in ${R.from[c.id]}` : store[c.id] ? 'Review' : g ? 'New drill' : 'New word';
     const live = R.phase === 'recording', asking = R.phase === 'asking';
-    show('round', `${top}<section class="card prompt"><span class="tag">${tag}</span>${pic(c)}<h2>${esc(c.cue)}</h2>
-    <span class="soft">${plural(sylls, 'syllable')}</span>${c.hear && !live && !asking ? `<button data-act="hear">Hear them</button>` : ''}</section>${note}
+    const body = g ? `<section class="card prompt gp"><span class="tag">Chapter ${c.ch}: ${esc(c.title)} · ${tag}</span>
+      <div class="base"><div class="pys">${pinyin(c.base[1])}</div>${S.hanzi ? `<div class="hzs" lang="zh-CN">${esc(c.base[0])}</div>` : ''}<span class="soft">${esc(c.base[2])}</span></div>
+      <h2>${esc(c.do)}</h2><span class="soft">Aim: ${esc(c.en)} · ${plural(n, 'syllable')}</span></section>`
+      : `<section class="card prompt"><span class="tag">${tag}</span>${pic(c)}<h2>${esc(c.cue)}</h2>
+      <span class="soft">${plural(n, 'syllable')}</span>${c.hear && !live && !asking ? `<button data-act="hear">Hear them</button>` : ''}</section>`;
+    show('round', `${top}${body}${note}
     ${live ? `<button class="main rec" data-act="stop">Recording. Tap when done</button>` : asking ? `<button class="main" disabled>Waiting for the microphone</button>`
       : R.noMic ? `<button class="main" data-act="said">I said it</button>` : `<button class="main" data-act="rec">Record myself</button>`}
     ${live || asking ? '' : `<div class="row">${R.noMic ? (canRecord ? '<button class="plain onjade" data-act="rec">Try the microphone</button>' : '') : '<button class="plain onjade" data-act="said">I said it aloud</button>'}<button class="plain onjade" data-act="dunno">I don’t know it</button></div>`}`);
   } else {
-    const grade = (r, label) => `<button data-act="${r}">${label}<small>${R.extra || again ? (r === 'miss' ? 'try again' : 'done') : when(schedule(S.words[c.id], r, t).due, t)}</small></button>`;
-    show('round', `${top}<section class="card stack"><div><div class="py">${pinyin(c)}</div>${S.hanzi ? `<div class="hz" lang="zh-CN">${c.hz}</div>` : ''}<p>${esc(c.en)}</p></div>
+    const grade = (r, label) => `<button data-act="${r}">${label}<small>${R.extra || again ? (r === 'miss' ? 'try again' : 'done') : when(schedule(store[c.id], r, t).due, t)}</small></button>`;
+    const extra = g ? `<p class="tip"><b>Rule:</b> ${esc(c.note)}</p><p class="soft">Changed from: ${esc(flat(c.base[1]))}</p>`
+      : `<p class="tip">${esc(c.tip)}</p>
+    <div class="ex"><div><b>${esc(c.ex[1])}</b>${S.hanzi ? `<span lang="zh-CN">${esc(c.ex[0])}</span><br>` : ''}<span class="soft">${esc(c.ex[2])}</span></div><button data-act="ex" aria-label="Hear the example sentence">Hear</button></div>`;
+    show('round', `${top}<section class="card stack"><div><div class="${big}">${pinyin(c.py)}</div>${hz(c.hz)}<p>${esc(c.en)}</p></div>
     <div class="row"><button data-act="ans">Hear it</button><button data-act="slow">Slowly</button></div>
     ${takeUrl ? `<div class="row"><button data-act="mine">Play mine</button><button data-act="both">Mine, then it</button></div>` : ''}
-    <p class="tip">${esc(c.tip)}</p>
-    <div class="ex"><div><b>${esc(c.ex[1])}</b>${S.hanzi ? `<span lang="zh-CN">${c.ex[0]}</span><br>` : ''}<span class="soft">${esc(c.ex[2])}</span></div><button data-act="ex" aria-label="Hear the example sentence">Hear</button></div></section>${note}
-    ${R.dunno ? `<button class="main" data-act="miss">Next word. Ask me again soon</button>` : `<p class="rate">How did yours compare?</p><div class="row grade">${grade('miss', 'Missed it')}${grade('close', 'Close')}${grade('got', 'Got it')}</div>`}`);
+    ${extra}</section>${note}
+    ${R.dunno ? `<button class="main" data-act="miss">${g ? 'Next drill' : 'Next word'}. Ask me again soon</button>` : `<p class="rate">How did yours compare?</p><div class="row grade">${grade('miss', 'Missed it')}${grade('close', 'Close')}${grade('got', 'Got it')}</div>`}`);
   }
   on('leave', leave); on('rec', startRec); on('stop', stopRec); on('hear', () => say(c.hear));
   on('said', reveal); on('dunno', () => { R.dunno = true; reveal(); });
@@ -309,33 +878,37 @@ function round() {
   on('mine', () => playMine(false)); on('both', () => playMine(true));
   for (const r of ['miss', 'close', 'got']) on(r, () => rate(r));
 }
-function reveal() { if (!R) return; const c = card(R.queue[0]); R.phase = 'answer'; round(); scrollTo(0, 0); document.getElementById('live').textContent = `${flat(c)}, ${c.en}`; say(c.hz); }
+function reveal() { if (!R) return; const c = item(R.queue[0]); R.phase = 'answer'; round(); scrollTo(0, 0); document.getElementById('live').textContent = `${flat(c.py)}, ${c.en}`; say(c.hz); }
 function rate(r) {
-  hush(); const id = R.queue.shift(), t = dayNumber();
+  hush(); const id = R.queue.shift(), t = dayNumber(), g = R.mode === 'g', store = g ? S.grammar : S.words, days = g ? S.gdays : S.days;
   // Only the first try counts. Retries in the same round are practice.
   if (!R.first[id]) {
     R.first[id] = r;
-    if (!R.extra) { S.words[id] = schedule(S.words[id], r, t); }
-    if (!S.days.includes(t)) S.days.push(t);
-    save(); const c = card(id); Shared.note('say-it-first', { hz: c.hz, py: flat(c), en: c.en }, r === 'close' ? null : r === 'got');
+    if (!R.extra) store[id] = schedule(store[id], r, t);
+    if (!days.includes(t)) days.push(t);
+    save();
+    if (!g) { const c = card(id); Shared.note('say-it-first', { hz: c.hz, py: flat(c.py), en: c.en }, r === 'close' ? null : r === 'got'); }
   }
   if (r === 'miss') R.queue.splice(Math.min(2, R.queue.length), 0, id);
   dropTake(); micMsg = ''; R.dunno = false; R.phase = 'ask'; scrollTo(0, 0);
   if (R.queue.length) round(); else finish();
 }
 function finish() {
-  const ids = Object.keys(R.first), got = ids.filter(i => R.first[i] === 'got').length, t = dayNumber(), extra = R.extra; R = null; Shared.done('say-it-first');
+  const ids = Object.keys(R.first), got = ids.filter(i => R.first[i] === 'got').length, t = dayNumber(), extra = R.extra, g = R.mode === 'g', store = g ? S.grammar : S.words;
+  const rows = ids.map(item); R = null; if (!g) Shared.done('say-it-first');
   const label = { got: 'got it', close: 'close', miss: 'missed' };
-  show('end', `<h1>${extra ? 'Extra practice done' : 'That’s today done'}</h1><p class="lead">You said ${got} of ${ids.length} right on the first try, by your own rating.</p>
-  <section class="card"><ul style="margin:0">${ids.map(i => { const c = card(i); return `<li><span><b>${flat(c)}</b> ${esc(c.en)}</span><span>${extra ? '' : label[S.words[i].last] + ', '}${when(S.words[i].due, t)}</span></li>`; }).join('')}</ul></section>
+  show('end', `<h1>${extra ? 'Extra practice done' : g ? 'Grammar round done' : 'That’s today done'}</h1><p class="lead">You said ${got} of ${ids.length} right on the first try, by your own rating.</p>
+  <section class="card"><ul style="margin:0">${rows.map(c => `<li><span><b>${esc(flat(c.py))}</b> ${esc(c.en)}</span><span>${extra ? '' : label[store[c.id].last] + ', '}${when(store[c.id].due, t)}</span></li>`).join('')}</ul></section>
   <button class="main" data-act="home">Finish</button><button data-act="copy">Copy my progress</button><div id="copied"></div>`);
-  on('home', home); on('copy', copy); scrollTo(0, 0);
+  on('home', g ? grammarHome : home); on('copy', copy); scrollTo(0, 0);
 }
 function report() {
   const t = dayNumber(), d = new Date(), iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const known = DECK.filter(c => S.words[c.id]), hard = known.filter(c => S.words[c.id].missed).sort((a, b) => S.words[b.id].missed - S.words[a.id].missed);
-  const name = c => `${c.hz} ${flat(c)} (${c.en})`;
-  return `### ${iso}: Say It First\n- Days practised: ${S.days.length}\n- Words started: ${known.length}/${DECK.length}\n- Most missed: ${hard.slice(0, 8).map(c => `${name(c)} x${S.words[c.id].missed}`).join('; ') || 'none'}\n- Last rating: ${known.map(c => `${name(c)} ${S.words[c.id].last}, next ${when(S.words[c.id].due, t)}`).join('; ')}\n- Self-rated spoken recall. Tones not checked by the game.`;
+  const name = c => `${c.hz} ${flat(c.py)} (${c.en})`, at = DECK.findIndex(c => !S.words[c.id]);
+  const gk = DRILLS.filter(x => S.grammar[x.id]), ghard = gk.filter(x => S.grammar[x.id].missed).sort((a, b) => S.grammar[b.id].missed - S.grammar[a.id].missed);
+  const chs = GRAMMAR.map(g => `${g.ch} ${g.drills.filter(mastered).length}/${g.drills.length}`).join(', ');
+  return `### ${iso}: Say It First\n- Days practised: ${S.days.length}\n- Ladder: ${at < 0 ? 'all 60 days started' : `day ${dayOf(at)} of 60 (${DAYS[dayOf(at) - 1]})`}\n- Words started: ${known.length}/${DECK.length}\n- Most missed: ${hard.slice(0, 8).map(c => `${name(c)} x${S.words[c.id].missed}`).join('; ') || 'none'}\n- Last rating: ${known.map(c => `${name(c)} ${S.words[c.id].last}, next ${when(S.words[c.id].due, t)}`).join('; ')}\n- Grammar Reflex: ${gk.length}/${DRILLS.length} drills started, ${DRILLS.filter(mastered).length} mastered, ${plural(S.gdays.length, 'day')} practised\n- Grammar mastered by chapter: ${chs}\n- Grammar most missed: ${ghard.slice(0, 6).map(x => `ch${x.ch} ${x.hz} (${x.en}) x${S.grammar[x.id].missed}`).join('; ') || 'none'}\n- Self-rated spoken recall. Tones not checked by the game.`;
 }
 async function copy() {
   const box = document.getElementById('copied'), text = report();

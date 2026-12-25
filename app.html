@@ -45,6 +45,23 @@ button:active{transform:translateY(1px)}
 .note{background:#fff3cf;color:#4b3500;border-radius:14px;padding:10px 14px;font-size:16px}
 ul{list-style:none;margin:10px 0 0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}li span:last-child{color:var(--soft);text-align:right}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.modes{display:flex;gap:6px;background:var(--deep);border-radius:18px;padding:5px}
+.modes button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;background:none;border-color:transparent;color:#fff;padding:6px 8px;font-size:16px}
+.modes button[aria-pressed=true]{background:#fff;color:var(--ink)}.modes small{font-weight:500;font-size:13px;opacity:.85}
+.top h1.sm{font-size:28px;flex:1}
+.pys{font-size:28px;line-height:1.3;font-weight:800}
+.hzs{font-size:21px}
+.gp{gap:10px}.gp h2{font-size:21px}
+.base{display:flex;flex-direction:column;gap:2px;background:#eaf5f0;border-radius:14px;padding:10px 12px;width:100%}
+h3{display:flex;justify-content:space-between;gap:10px;margin:16px 0 0;font-size:17px}h3:first-child{margin-top:0}h3 span:last-child{color:var(--soft)}
+li.w{padding:0}
+.wrow{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;font-weight:500;background:none;border:0;border-radius:0;padding:6px 0;min-height:44px}
+.wrow span:last-child{color:var(--soft);text-align:right;flex:none}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:var(--soft)}
+select{font:inherit;font-size:16px;color:var(--ink);background:#fff;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:8px 10px;width:100%}
+li.chap{align-items:center}li.chap div{display:flex;flex-direction:column;gap:4px;flex:1}li.chap small{color:var(--soft);font-size:14px}
+li.chap .bar{flex:none;height:8px;background:var(--line)}li.chap .bar i{background:var(--jade)}li.chap button{flex:none}
+.card .bar{flex:none;background:var(--line)}.card .bar i{background:var(--jade)}
 textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace;border:2px solid var(--line);border-radius:12px;padding:8px}
 @media(max-height:680px){.pic{font-size:54px}.prompt{min-height:190px}.py{font-size:38px}.card{padding:14px}h1{font-size:34px}#app{gap:9px}.stack{gap:9px}}
 @media(prefers-reduced-motion:reduce){.rec{animation:none}}
@@ -54,6 +71,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace;border:2px solid 
 <main id="app"></main>
 <div id="live" aria-live="polite" style="position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <script>/*DECK*/</script>
+<script>/*GRAMMAR*/</script>
 <script>/*SCHEDULE*/</script>
 <script>/*SHARED*/</script>
 <script>/*MAIN*/</script>
