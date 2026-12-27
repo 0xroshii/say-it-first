@@ -101,7 +101,42 @@ let screen = 'home', R = null, wf = { pack: 'all', show: 'all' };
 const item = id => R && R.mode === 'g' ? DRILL.get(id) : card(id);
 function tone(s) { const m = s.normalize('NFD'); return /̄/.test(m) ? 1 : /́/.test(m) ? 2 : /̌/.test(m) ? 3 : /̀/.test(m) ? 4 : 0; }
 const pinyin = py => py.split(' ').map(w => w.split('.').map((s, i) => `<span class="t${tone(s)}">${i && VOWEL.test(s) ? '’' : ''}${esc(s)}</span>`).join('')).join(' ');
-const pic = c => c.dots ? `<div class="dots" role="img" aria-label="Dots to count">${'<i></i>'.repeat(c.dots)}</div>` : `<div class="pic" aria-hidden="true">${esc(c.pic)}</div>`;
+const icon = path => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+const mic = icon('M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8');
+const speaker = icon('M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q6 7 0 14');
+const arrow = icon('M12 3v17m-7-7 7 7 7-7');
+const clock = 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2';
+const chapterIcons = [
+  'M3 5h18v4H3zM3 14h7v5H3zm11 0h7v5h-7z', // patterns
+  'M3 20V10h6v10zm11 0V4h6v16z', // comparison
+  'M3 7h18v10H3zM7 7v4m5-4v6m5-6v4',
+  'M3 8h6m-4 4h4m-6 4h6m3-12 10 8-10 8z',
+  clock,
+  'M3 19h5V5H3M21 19h-5V5h5M6 12h12',
+  'M20 11v8H4V5h10M8 11l4 4 9-12',
+  'M3 17h18M3 7h18M8 4v6m8 4v6',
+  'M2 12h5m10 0h5M7 12l5-5 5 5-5 5z',
+  'M4 7h16l-4-4M20 17H4l4 4',
+  'M7 8a5 5 0 1 1 8 4q-3 2-3 4m0 4v.3',
+  'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  'M10 14a4 4 0 0 1 0-6l4-4a4.25 4.25 0 0 1 6 6l-2 2M14 10a4 4 0 0 1 0 6l-4 4a4.25 4.25 0 0 1-6-6l2-2',
+  'M4 5l7 7-7 7m9-14 7 7-7 7',
+  'M3 5h6v5H3zm12 9h6v5h-6zM3 17h7m4-10h7',
+  'M3 9h10v11H3zM8 9V5h13l-3-3m3 3-3 3',
+  'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M6 6l12 12',
+  'M3 4h18v13h-9l-6 4v-4H3zM8 11h.1m4 0h.1m4 0h.1'
+];
+function badge(ch, complete, drill) {
+  let path = chapterIcons[ch - 1];
+  if (drill === 'g1a') path = clock;
+  if (drill === 'g1b') path = 'M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12zM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0';
+  return `<span class="badge${complete ? ' seal' : ''}">${icon(complete ? 'M5 12l5 5 9-10' : path)}</span>`;
+}
+function picture(c) {
+  if (c.dots) return `<div class="dots" role="img" aria-label="Dots to count">${'<i></i>'.repeat(c.dots)}</div>`;
+  if (ART[c.id]) return `<img class="painting ${SCENES.includes(c.id) ? 'scene' : 'item'}" src="${ART[c.id]}" alt="">`;
+  return `<div class="pic" aria-hidden="true">${esc(c.pic)}</div>`;
+}
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const bar = (n, of, label) => `<div class="bar" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="${of}" aria-valuenow="${n}"><i style="width:${of ? 100 * n / of : 0}%"></i></div>`;
 function when(due, today) { const n = due - today; return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; }
@@ -126,14 +161,14 @@ function home() {
   const next = known.length ? Math.min(...known.map(c => S.words[c.id].due)) : t;
   const nextDay = known.length < DECK.length ? t + 1 : Math.max(next, t + 1);
   const at = DECK.findIndex(c => !S.words[c.id]), ladder = at < 0 ? 'All 60 days started' : `Day ${dayOf(at)} of 60: ${DAYS[dayOf(at) - 1]}`;
-  show('home', `<h1>Say It First</h1><p class="lead">See it, say it in Mandarin, then hear the answer.</p>${modes('w', P)}
+  show('home', `<header class="hero"><img src="${ART['home-cards']}" alt=""><h1>Say It First</h1></header><p class="lead">See it, say it in Mandarin, then hear the answer.</p>${modes('w', P)}
   ${voiceNote()}${saveNote()}
   <section class="card stack"><span class="tag">${esc(ladder)}</span>${bar(known.length, DECK.length, 'Words started')}
-  ${P.wn ? `<h2>Today: ${sum(p)}</h2><button class="main" data-act="start">Start speaking</button>`
+  ${P.wn ? `<h2>Today: ${sum(p)}</h2><button class="main" data-act="start">${mic}Start speaking</button>`
     : `<h2>Done for today</h2><p>Your next words are ready ${when(nextDay, t)}.</p>`}
   ${known.length ? `<button data-act="extra">Practise my weakest five</button>` : ''}
   <p class="soft">${known.length ? `${plural(S.days.length, 'day')} practised, ${known.length} of ${DECK.length} words started.` : 'Your recordings are never saved or sent anywhere. Each one is dropped when you move on.'}</p></section>
-  <button data-act="words">Browse all ${DECK.length} words</button>
+  <button data-act="words">${icon('M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14')}Browse all ${DECK.length} words</button>
   ${known.length || DRILLS.some(d => S.grammar[d.id]) ? `<button data-act="copy">Copy my progress</button><div id="copied"></div>` : ''}
   <button class="plain onjade" data-act="hz" aria-pressed="${S.hanzi}">${S.hanzi ? 'Hide' : 'Show'} Chinese characters in answers</button>`);
   wireModes();
@@ -150,11 +185,11 @@ function grammarHome() {
   show('grammar', `<h1>Grammar Reflex</h1><p class="lead">Read the base sentence, change it as asked, say the new one aloud, then check.</p>${modes('g', P)}
   ${voiceNote()}${saveNote()}
   <section class="card stack"><span class="tag">${good} of ${DRILLS.length} drills mastered across 18 chapters</span>${bar(good, DRILLS.length, 'Drills mastered')}
-  ${P.gn ? `<h2>Today: ${sum(p)}</h2><button class="main" data-act="gstart">Start grammar round</button>` : `<h2>Grammar done for today</h2><p>Pick a chapter below to keep going.</p>`}
+  ${P.gn ? `<h2>Today: ${sum(p)}</h2><button class="main" data-act="gstart">${mic}Start grammar round</button>` : `<h2>Grammar done for today</h2><p>Pick a chapter below to keep going.</p>`}
   ${started.length ? `<button data-act="gextra">Practise my weakest five</button>` : ''}</section>
   <section class="card"><h2>Chapters</h2><ul>${GRAMMAR.map(g => {
     const m = g.drills.filter(mastered).length, s = g.drills.filter(d => S.grammar[d.id]).length;
-    return `<li class="chap"><div><b>${g.ch}. ${esc(g.title)}</b><small>${esc(g.key)}</small>${bar(m, g.drills.length, `Chapter ${g.ch} mastered`)}<small>${m}/${g.drills.length} mastered, ${s} started</small></div><button data-ch="${g.ch}" aria-label="Drill chapter ${g.ch}">Drill</button></li>`;
+    return `<li class="chap">${badge(g.ch, m === g.drills.length)}<div><b>${g.ch}. ${esc(g.title)}</b><small>${esc(g.key)}</small>${bar(m, g.drills.length, `Chapter ${g.ch} mastered`)}<small>${m}/${g.drills.length} mastered, ${s} started</small></div><button data-ch="${g.ch}" aria-label="Drill chapter ${g.ch}">Drill</button></li>`;
   }).join('')}</ul></section>`);
   wireModes();
   on('gstart', () => begin('g', [...p.reviews, ...p.fresh].map(d => d.id), false));
@@ -204,22 +239,22 @@ function round() {
   if (R.phase !== 'answer') {
     const tag = again ? 'Try it once more' : R.extra ? 'Extra practice' : R.from[c.id] ? `Missed in ${R.from[c.id]}` : store[c.id] ? 'Review' : g ? 'New drill' : 'New word';
     const live = R.phase === 'recording', asking = R.phase === 'asking';
-    const body = g ? `<section class="card prompt gp"><span class="tag">Chapter ${c.ch}: ${esc(c.title)} · ${tag}</span>
+    const body = g ? `<section class="card prompt gp"><div class="chapter">${badge(c.ch, false, c.id)}<span class="tag">Chapter ${c.ch}: ${esc(c.title)} · ${tag}</span></div>
       <div class="base"><div class="pys">${pinyin(c.base[1])}</div>${S.hanzi ? `<div class="hzs" lang="zh-CN">${esc(c.base[0])}</div>` : ''}<span class="soft">${esc(c.base[2])}</span></div>
-      <h2>${esc(c.do)}</h2><span class="soft">Aim: ${esc(c.en)} · ${plural(n, 'syllable')}</span></section>`
-      : `<section class="card prompt"><span class="tag">${tag}</span>${pic(c)}<h2>${esc(c.cue)}</h2>
+      <div class="arrow">${arrow}</div><h2>${esc(c.do)}</h2><span class="soft">Aim: ${esc(c.en)} · ${plural(n, 'syllable')}</span></section>`
+      : `<section class="card prompt vocab"><span class="tag">${tag}</span>${picture(c)}<h2>${esc(c.cue)}</h2>
       <span class="soft">${plural(n, 'syllable')}</span>${c.hear && !live && !asking ? `<button data-act="hear">Hear them</button>` : ''}</section>`;
     show('round', `${top}${body}${note}
     ${live ? `<button class="main rec" data-act="stop">Recording. Tap when done</button>` : asking ? `<button class="main" disabled>Waiting for the microphone</button>`
-      : R.noMic ? `<button class="main" data-act="said">I said it</button>` : `<button class="main" data-act="rec">Record myself</button>`}
+      : R.noMic ? `<button class="main" data-act="said">I said it</button>` : `<button class="main" data-act="rec">${mic}Record myself</button>`}
     ${live || asking ? '' : `<div class="row">${R.noMic ? (canRecord ? '<button class="plain onjade" data-act="rec">Try the microphone</button>' : '') : '<button class="plain onjade" data-act="said">I said it aloud</button>'}<button class="plain onjade" data-act="dunno">I don’t know it</button></div>`}`);
   } else {
     const grade = (r, label) => `<button data-act="${r}">${label}<small>${R.extra || again ? (r === 'miss' ? 'try again' : 'done') : when(schedule(store[c.id], r, t).due, t)}</small></button>`;
     const extra = g ? `<p class="tip"><b>Rule:</b> ${esc(c.note)}</p><p class="soft">Changed from: ${esc(flat(c.base[1]))}</p>`
       : `<p class="tip">${esc(c.tip)}</p>
     <div class="ex"><div><b>${esc(c.ex[1])}</b>${S.hanzi ? `<span lang="zh-CN">${esc(c.ex[0])}</span><br>` : ''}<span class="soft">${esc(c.ex[2])}</span></div><button data-act="ex" aria-label="Hear the example sentence">Hear</button></div>`;
-    show('round', `${top}<section class="card stack"><div><div class="${big}">${pinyin(c.py)}</div>${hz(c.hz)}<p>${esc(c.en)}</p></div>
-    <div class="row"><button data-act="ans">Hear it</button><button data-act="slow">Slowly</button></div>
+    show('round', `${top}<section class="card stack answer"><div><div class="${big}">${pinyin(c.py)}</div>${hz(c.hz)}<p>${esc(c.en)}</p></div>
+    <div class="row"><button data-act="ans">${speaker}Hear it</button><button data-act="slow">Slowly</button></div>
     ${takeUrl ? `<div class="row"><button data-act="mine">Play mine</button><button data-act="both">Mine, then it</button></div>` : ''}
     ${extra}</section>${note}
     ${R.dunno ? `<button class="main" data-act="miss">${g ? 'Next drill' : 'Next word'}. Ask me again soon</button>` : `<p class="rate">How did yours compare?</p><div class="row grade">${grade('miss', 'Missed it')}${grade('close', 'Close')}${grade('got', 'Got it')}</div>`}`);

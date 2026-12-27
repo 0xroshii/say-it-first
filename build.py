@@ -1,7 +1,22 @@
 """Join the source files into index.html (the public page) and dist/say-it-first.html (one offline file)."""
+from base64 import b64encode
+import json
 from pathlib import Path
 r = Path(__file__).parent
 page = (r/'app.html').read_text()
+# Card filenames are deck IDs. The home vignette has its own reserved key.
+art = {}
+scenes = []
+for path in sorted((r/'assets').rglob('*.webp')):
+    key = path.stem
+    if key in art:
+        raise ValueError(f'Duplicate art key: {key}')
+    if path.parent.name == 'scenes':
+        scenes.append(key)
+    art[key] = 'data:image/webp;base64,' + b64encode(path.read_bytes()).decode('ascii')
+assert page.count('/*ART*/') == 1
+page = page.replace('/*ART*/', 'const ART=' + json.dumps(art, separators=(',', ':')) +
+                    ', SCENES=' + json.dumps(scenes) + ';')
 for mark, name in (('DECK', 'deck.js'), ('GRAMMAR', 'grammar.js'), ('SCHEDULE', 'schedule.js'), ('SHARED', 'shared.js'), ('MAIN', 'main.js')):
     assert page.count(f'/*{mark}*/') == 1
     page = page.replace(f'/*{mark}*/', (r/name).read_text())
@@ -18,4 +33,5 @@ assert page.count('<title>') == 1
 manifest_probe = "if (location.protocol !== 'file:' && window.fetch) fetch('audio/manifest.json').then(r => r.ok ? r.json() : null)\n  .then(m => { if (m && m.clips) { clips = m.clips; refresh(); } }).catch(() => {});"
 assert page.count(manifest_probe) == 1
 (r/'dist/say-it-first.html').write_text(page.replace(manifest_probe, ''))
-print(len(page), 'characters')
+for path in ('index.html', 'dist/say-it-first.html'):
+    print(path, (r/path).stat().st_size, 'bytes')
