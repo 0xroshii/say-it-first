@@ -15,5 +15,7 @@ head = '''<meta name="description" content="See it, say it in Mandarin, then hea
 assert page.count('<title>') == 1
 (r/'index.html').write_text(page.replace('<title>', head + '<title>'))
 (r/'dist').mkdir(exist_ok=True)
-(r/'dist/say-it-first.html').write_text(page)
+manifest_probe = "if (location.protocol !== 'file:' && window.fetch) fetch('audio/manifest.json').then(r => r.ok ? r.json() : null)\n  .then(m => { if (m && m.clips) { clips = m.clips; refresh(); } }).catch(() => {});"
+assert page.count(manifest_probe) == 1
+(r/'dist/say-it-first.html').write_text(page.replace(manifest_probe, ''))
 print(len(page), 'characters')
