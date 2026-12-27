@@ -1,14 +1,20 @@
 {
-const $app = document.getElementById('app'), KEY = 'say-it-first.v1';
+const $app = document.getElementById('app'), LANG = Shared.LANG, IS_ZH = LANG === 'zh-CN', KEY = Shared.key('say-it-first.v1');
+const PACK = !IS_ZH && typeof LANG_PACKS !== 'undefined' && LANG_PACKS[LANG] || null;
+const ADECK = PACK ? PACK.deck : DECK, ADAYS = PACK ? PACK.days : DAYS, APACKS = PACK ? PACK.packs : PACKS, AGRAMMAR = PACK ? PACK.grammar : GRAMMAR;
+const TOTAL_DAYS = ADAYS.length, LANG_NAME = PACK ? PACK.name : 'Mandarin', SCRIPT_NAME = PACK ? PACK.scriptName : 'Chinese characters', VOICE_HINT = PACK ? PACK.voiceHint : 'Chinese (China mainland)';
+const MANIFEST_URL = PACK ? PACK.manifest : 'audio/manifest.json', AUDIO_DIR = PACK ? PACK.audioDir : 'audio/';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const CARDS = new Map(DECK.map(c => [c.id, c]));
-const DRILLS = GRAMMAR.flatMap(g => g.drills.map(d => Object.assign({ ch: g.ch, title: g.title }, d)));
+const CARDS = new Map(ADECK.map(c => [c.id, c]));
+const DRILLS = AGRAMMAR.flatMap(g => g.drills.map(d => Object.assign({ ch: g.ch, title: g.title }, d)));
 const DRILL = new Map(DRILLS.map(d => [d.id, d]));
 const card = id => CARDS.get(id);
 // "." joins syllables of one word. Shown joined, with ’ before a syllable that starts with a vowel (kě’ài).
 const VOWEL = /^[aeoāáǎàēéěèōóǒò]/i;
-const flat = py => py.split('.').reduce((a, s) => a + (VOWEL.test(s) ? '’' : '') + s);
-const sylls = py => py.split(/[ .]/).filter(s => /[a-zü]/i.test(s)).length;
+const flat = py => IS_ZH ? py.split('.').reduce((a, s) => a + (VOWEL.test(s) ? '’' : '') + s) : py;
+const sylls = py => IS_ZH
+  ? py.split(/[ .]/).filter(s => /[a-zü]/i.test(s)).length
+  : py.normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[\s-]+/).filter(s => /[a-zɔɛʉəŋ]/i.test(s)).length;
 
 /* ---------- saved progress (never includes recordings) ---------- */
 let S = { words: {}, days: [], hanzi: false, grammar: {}, gdays: [] }, canSave = true;
@@ -22,19 +28,21 @@ function load() {
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } }
 load();
 
-/* ---------- Chinese voice: recorded neural clips first, the device voice as fallback ---------- */
+/* ---------- voice: recorded neural clips first, the device voice as fallback ---------- */
 let voice = null, voicesKnown = false, talk = 0, clips = null, voiceEl = null;
 function pickVoice() {
   if (!('speechSynthesis' in window)) { voicesKnown = true; return; }
   const vs = speechSynthesis.getVoices(); if (vs.length) voicesKnown = true;
-  voice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || null;
+  if (IS_ZH) voice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || null;
+  else if (LANG === 'th-TH') voice = vs.find(v => /th[-_]TH/i.test(v.lang)) || vs.find(v => /^th/i.test(v.lang)) || null;
+  else voice = vs.find(v => /el[-_]GR/i.test(v.lang)) || vs.find(v => /^el/i.test(v.lang)) || null;
 }
 pickVoice();
 const refresh = () => { if (screen === 'home') home(); else if (screen === 'grammar') grammarHome(); };
 if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { pickVoice(); refresh(); };
 setTimeout(() => { if (!voicesKnown) { voicesKnown = true; pickVoice(); refresh(); } }, 2500);
 // The single offline file has no audio folder next to it, so it skips straight to the device voice.
-if (location.protocol !== 'file:' && window.fetch) fetch('audio/manifest.json').then(r => r.ok ? r.json() : null)
+if (location.protocol !== 'file:' && window.fetch) fetch(MANIFEST_URL).then(r => r.ok ? r.json() : null)
   .then(m => { if (m && m.clips) { clips = m.clips; refresh(); } }).catch(() => {});
 function hush() {
   talk++; try { speechSynthesis.cancel(); } catch (e) {}
@@ -44,13 +52,13 @@ function hush() {
 function synth(text, rate) {
   if (!('speechSynthesis' in window)) return;
   if (!voice) pickVoice();
-  const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = rate;
+  const u = new SpeechSynthesisUtterance(text); u.lang = LANG; if (voice) u.voice = voice; u.rate = rate;
   speechSynthesis.speak(u);
 }
 function say(text, rate = .85) {
   hush(); const c = clips && clips[text];
   if (!c) return synth(text, rate);
-  const mine = talk, el = voiceEl = new Audio('audio/' + (rate <= .75 ? c.s : c.n));
+  const mine = talk, el = voiceEl = new Audio(AUDIO_DIR + (rate <= .75 ? c.s : c.n));
   const fall = () => { if (mine !== talk || el !== voiceEl) return; voiceEl = null; synth(text, rate); };
   el.onerror = fall;
   const p = el.play(); if (p) p.catch(e => { if (!e || e.name !== 'AbortError') fall(); });
@@ -100,7 +108,9 @@ addEventListener('pagehide', () => { hush(); cancelRec(); });
 let screen = 'home', R = null, wf = { pack: 'all', show: 'all' };
 const item = id => R && R.mode === 'g' ? DRILL.get(id) : card(id);
 function tone(s) { const m = s.normalize('NFD'); return /̄/.test(m) ? 1 : /́/.test(m) ? 2 : /̌/.test(m) ? 3 : /̀/.test(m) ? 4 : 0; }
-const pinyin = py => py.split(' ').map(w => w.split('.').map((s, i) => `<span class="t${tone(s)}">${i && VOWEL.test(s) ? '’' : ''}${esc(s)}</span>`).join('')).join(' ');
+const pinyin = py => IS_ZH
+  ? py.split(' ').map(w => w.split('.').map((s, i) => `<span class="t${tone(s)}">${i && VOWEL.test(s) ? '’' : ''}${esc(s)}</span>`).join('')).join(' ')
+  : esc(flat(py));
 const icon = path => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
 const mic = icon('M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8');
 const speaker = icon('M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q6 7 0 14');
@@ -127,14 +137,15 @@ const chapterIcons = [
   'M3 4h18v13h-9l-6 4v-4H3zM8 11h.1m4 0h.1m4 0h.1'
 ];
 function badge(ch, complete, drill) {
-  let path = chapterIcons[ch - 1];
-  if (drill === 'g1a') path = clock;
-  if (drill === 'g1b') path = 'M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12zM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0';
+  let path = chapterIcons[(ch - 1) % chapterIcons.length];
+  if (IS_ZH && drill === 'g1a') path = clock;
+  if (IS_ZH && drill === 'g1b') path = 'M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12zM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0';
   return `<span class="badge${complete ? ' seal' : ''}">${icon(complete ? 'M5 12l5 5 9-10' : path)}</span>`;
 }
 function picture(c) {
   if (c.dots) return `<div class="dots" role="img" aria-label="Dots to count">${'<i></i>'.repeat(c.dots)}</div>`;
-  if (ART[c.id]) return `<img class="painting ${SCENES.includes(c.id) ? 'scene' : 'item'}" src="${ART[c.id]}" alt="">`;
+  const k = c.art || c.id;
+  if (ART[k]) return `<img class="painting ${SCENES.includes(k) ? 'scene' : 'item'}" src="${ART[k]}" alt="">`;
   return `<div class="pic" aria-hidden="true">${esc(c.pic)}</div>`;
 }
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -146,31 +157,31 @@ const mastered = d => { const w = S.grammar[d.id]; return !!w && w.last !== 'mis
 const sum = p => [p.reviews.length && plural(p.reviews.length, 'review'), p.fresh.length && plural(p.fresh.length, p.word)].filter(Boolean).join(' and ');
 function plans() {
   const t = dayNumber(), ask = Shared.wanted('say-it-first');
-  const w = Object.assign(planDay(DECK, S.words, t, c => ask(c.hz)), { word: 'new word' }), g = Object.assign(planDay(DRILLS, S.grammar, t), { word: 'new drill' });
+  const w = Object.assign(planDay(ADECK, S.words, t, c => ask(c.hz)), { word: 'new word' }), g = Object.assign(planDay(DRILLS, S.grammar, t), { word: 'new drill' });
   return { t, w, g, wn: w.reviews.length + w.fresh.length, gn: g.reviews.length + g.fresh.length };
 }
 const modes = (cur, P) => `<div class="modes" role="group" aria-label="Practice mode">
   <button data-act="mode-w" aria-pressed="${cur === 'w'}">Today’s Words<small>${P.wn ? `${P.wn} to say` : 'done today'}</small></button>
-  <button data-act="mode-g" aria-pressed="${cur === 'g'}">Grammar Reflex (18 Ch.)<small>${P.gn ? `${P.gn} to say` : 'done today'}</small></button></div>`;
-const voiceNote = () => voicesKnown && !voice && !clips ? '<p class="note">No Mandarin voice found, so answers may be silent or sound wrong. On iPhone or Mac, add a Chinese (China mainland) voice under Settings, Accessibility, Spoken Content.</p>' : '';
+  <button data-act="mode-g" aria-pressed="${cur === 'g'}">Grammar Reflex (${AGRAMMAR.length} Ch.)<small>${P.gn ? `${P.gn} to say` : 'done today'}</small></button></div>`;
+const voiceNote = () => voicesKnown && !voice && !clips ? `<p class="note">No ${LANG_NAME} voice found, so answers may be silent or sound wrong. On iPhone or Mac, add a ${VOICE_HINT} voice under Settings, Accessibility, Spoken Content.</p>` : '';
 const saveNote = () => canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>';
 function wireModes() { on('mode-w', home); on('mode-g', grammarHome); }
 
 function home() {
-  const P = plans(), { t, w: p } = P, known = DECK.filter(c => S.words[c.id]);
+  const P = plans(), { t, w: p } = P, known = ADECK.filter(c => S.words[c.id]);
   const next = known.length ? Math.min(...known.map(c => S.words[c.id].due)) : t;
-  const nextDay = known.length < DECK.length ? t + 1 : Math.max(next, t + 1);
-  const at = DECK.findIndex(c => !S.words[c.id]), ladder = at < 0 ? 'All 60 days started' : `Day ${dayOf(at)} of 60: ${DAYS[dayOf(at) - 1]}`;
-  show('home', `<header class="hero"><img src="${ART['home-cards']}" alt=""><h1>Say It First</h1></header><p class="lead">See it, say it in Mandarin, then hear the answer.</p>${modes('w', P)}
+  const nextDay = known.length < ADECK.length ? t + 1 : Math.max(next, t + 1);
+  const at = ADECK.findIndex(c => !S.words[c.id]), ladder = at < 0 ? `All ${TOTAL_DAYS} days started` : `Day ${dayOf(at)} of ${TOTAL_DAYS}: ${ADAYS[dayOf(at) - 1]}`;
+  show('home', `<header class="hero"><img src="${ART['home-cards']}" alt=""><h1>Say It First</h1></header><p class="lead">See it, say it in ${LANG_NAME}, then hear the answer.</p>${modes('w', P)}
   ${voiceNote()}${saveNote()}
-  <section class="card stack"><span class="tag">${esc(ladder)}</span>${bar(known.length, DECK.length, 'Words started')}
+  <section class="card stack"><span class="tag">${esc(ladder)}</span>${bar(known.length, ADECK.length, 'Words started')}
   ${P.wn ? `<h2>Today: ${sum(p)}</h2><button class="main" data-act="start">${mic}Start speaking</button>`
     : `<h2>Done for today</h2><p>Your next words are ready ${when(nextDay, t)}.</p>`}
   ${known.length ? `<button data-act="extra">Practise my weakest five</button>` : ''}
-  <p class="soft">${known.length ? `${plural(S.days.length, 'day')} practised, ${known.length} of ${DECK.length} words started.` : 'Your recordings are never saved or sent anywhere. Each one is dropped when you move on.'}</p></section>
-  <button data-act="words">${icon('M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14')}Browse all ${DECK.length} words</button>
+  <p class="soft">${known.length ? `${plural(S.days.length, 'day')} practised, ${known.length} of ${ADECK.length} words started.` : 'Your recordings are never saved or sent anywhere. Each one is dropped when you move on.'}</p></section>
+  <button data-act="words">${icon('M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14')}Browse all ${ADECK.length} words</button>
   ${known.length || DRILLS.some(d => S.grammar[d.id]) ? `<button data-act="copy">Copy my progress</button><div id="copied"></div>` : ''}
-  <button class="plain onjade" data-act="hz" aria-pressed="${S.hanzi}">${S.hanzi ? 'Hide' : 'Show'} Chinese characters in answers</button>`);
+  <button class="plain onjade" data-act="hz" aria-pressed="${S.hanzi}">${S.hanzi ? 'Hide' : 'Show'} ${SCRIPT_NAME} in answers</button>`);
   wireModes();
   on('start', () => begin('w', [...p.reviews, ...p.fresh].map(c => c.id), false));
   on('extra', () => begin('w', weakest(known, S.words), true));
@@ -184,36 +195,36 @@ function grammarHome() {
   const P = plans(), { t, g: p } = P, started = DRILLS.filter(d => S.grammar[d.id]), good = DRILLS.filter(mastered).length;
   show('grammar', `<h1>Grammar Reflex</h1><p class="lead">Read the base sentence, change it as asked, say the new one aloud, then check.</p>${modes('g', P)}
   ${voiceNote()}${saveNote()}
-  <section class="card stack"><span class="tag">${good} of ${DRILLS.length} drills mastered across 18 chapters</span>${bar(good, DRILLS.length, 'Drills mastered')}
+  <section class="card stack"><span class="tag">${good} of ${DRILLS.length} drills mastered across ${AGRAMMAR.length} chapters</span>${bar(good, DRILLS.length, 'Drills mastered')}
   ${P.gn ? `<h2>Today: ${sum(p)}</h2><button class="main" data-act="gstart">${mic}Start grammar round</button>` : `<h2>Grammar done for today</h2><p>Pick a chapter below to keep going.</p>`}
   ${started.length ? `<button data-act="gextra">Practise my weakest five</button>` : ''}</section>
-  <section class="card"><h2>Chapters</h2><ul>${GRAMMAR.map(g => {
+  <section class="card"><h2>Chapters</h2><ul>${AGRAMMAR.map(g => {
     const m = g.drills.filter(mastered).length, s = g.drills.filter(d => S.grammar[d.id]).length;
     return `<li class="chap">${badge(g.ch, m === g.drills.length)}<div><b>${g.ch}. ${esc(g.title)}</b><small>${esc(g.key)}</small>${bar(m, g.drills.length, `Chapter ${g.ch} mastered`)}<small>${m}/${g.drills.length} mastered, ${s} started</small></div><button data-ch="${g.ch}" aria-label="Drill chapter ${g.ch}">Drill</button></li>`;
   }).join('')}</ul></section>`);
   wireModes();
   on('gstart', () => begin('g', [...p.reviews, ...p.fresh].map(d => d.id), false));
   on('gextra', () => begin('g', weakest(started, S.grammar), true));
-  $app.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => begin('g', GRAMMAR[b.dataset.ch - 1].drills.map(d => d.id), false));
+  $app.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => begin('g', AGRAMMAR[b.dataset.ch - 1].drills.map(d => d.id), false));
 }
 
 function words() {
-  const t = dayNumber(), started = DECK.filter(c => S.words[c.id]).length;
-  const full = DAYS.filter((_, d) => DECK.slice(d * 5, d * 5 + 5).every(c => S.words[c.id])).length;
-  const range = wf.pack === 'all' ? [1, 60] : PACKS[wf.pack].slice(1);
+  const t = dayNumber(), started = ADECK.filter(c => S.words[c.id]).length;
+  const full = ADAYS.filter((_, d) => ADECK.slice(d * 5, d * 5 + 5).every(c => S.words[c.id])).length;
+  const range = wf.pack === 'all' ? [1, TOTAL_DAYS] : APACKS[wf.pack].slice(1);
   const keep = c => { const w = S.words[c.id]; return wf.show === 'all' || (wf.show === 'started' ? !!w : wf.show === 'new' ? !w : !!w && w.missed > 0); };
   let list = '';
   for (let d = range[0]; d <= range[1]; d++) {
-    const cs = DECK.slice((d - 1) * 5, d * 5), shown = cs.filter(keep);
+    const cs = ADECK.slice((d - 1) * 5, d * 5), shown = cs.filter(keep);
     if (!shown.length) continue;
-    list += `<h3><span>Day ${d}: ${esc(DAYS[d - 1])}</span><span>${cs.filter(c => S.words[c.id]).length}/5</span></h3><ul>${shown.map(c => {
+    list += `<h3><span>Day ${d}: ${esc(ADAYS[d - 1])}</span><span>${cs.filter(c => S.words[c.id]).length}/5</span></h3><ul>${shown.map(c => {
       const w = S.words[c.id];
-      return `<li class="w"><button class="wrow" data-say="${esc(c.id)}" aria-label="Hear ${esc(flat(c.py))}, ${esc(c.en)}"><span><b>${esc(flat(c.py))}</b>${S.hanzi ? ` <span lang="zh-CN">${esc(c.hz)}</span>` : ''} ${esc(c.en)}</span><span>${w ? (w.missed ? `missed ${w.missed}, ` : '') + when(w.due, t) : 'new'}</span></button></li>`;
+      return `<li class="w"><button class="wrow" data-say="${esc(c.id)}" aria-label="Hear ${esc(flat(c.py))}, ${esc(c.en)}"><span><b>${esc(flat(c.py))}</b>${S.hanzi ? ` <span lang="${LANG}">${esc(c.hz)}</span>` : ''} ${esc(c.en)}</span><span>${w ? (w.missed ? `missed ${w.missed}, ` : '') + when(w.due, t) : 'new'}</span></button></li>`;
     }).join('')}</ul>`;
   }
   show('words', `<div class="top"><button data-act="back">Back</button><h1 class="sm">Words</h1></div>
-  <section class="card stack"><span class="tag">${started} of ${DECK.length} words started, ${full} of 60 days complete</span>${bar(started, DECK.length, 'Words started')}
-  <div class="row"><label>Pack<select data-f="pack"><option value="all">All 60 days</option>${PACKS.map(([n, a, b], i) => `<option value="${i}"${String(wf.pack) === String(i) ? ' selected' : ''}>${esc(n)} (${a}–${b})</option>`).join('')}</select></label>
+  <section class="card stack"><span class="tag">${started} of ${ADECK.length} words started, ${full} of ${TOTAL_DAYS} days complete</span>${bar(started, ADECK.length, 'Words started')}
+  <div class="row"><label>Pack<select data-f="pack"><option value="all">All ${TOTAL_DAYS} days</option>${APACKS.map(([n, a, b], i) => `<option value="${i}"${String(wf.pack) === String(i) ? ' selected' : ''}>${esc(n)} (${a}–${b})</option>`).join('')}</select></label>
   <label>Show<select data-f="show">${[['all', 'All'], ['started', 'Started'], ['new', 'Not started'], ['missed', 'Missed']].map(([v, n]) => `<option value="${v}"${wf.show === v ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
   <p class="soft">Tap a word to hear it.</p></section>
   <section class="card">${list || '<p>No words match.</p>'}</section>`);
@@ -232,15 +243,15 @@ function leave() { const g = R && R.mode === 'g'; hush(); cancelRec(); dropTake(
 function round() {
   if (!R) return;
   const g = R.mode === 'g', c = item(R.queue[0]), store = g ? S.grammar : S.words, t = dayNumber(), again = R.first[c.id], done = R.total - new Set(R.queue).size;
-  const n = sylls(c.py), big = n > 4 ? 'py pys' : 'py';
+  const n = c.sylls || sylls(c.py), big = n > 4 || (!IS_ZH && flat(c.py).length > 13) ? 'py pys' : 'py';
   const top = `<div class="top"><button data-act="leave">Stop</button>${bar(done, R.total, g ? 'Drills finished' : 'Words finished')}<span>${done}/${R.total}</span></div>`;
   const note = micMsg ? `<p class="note">${micMsg}</p>` : '';
-  const hz = s => S.hanzi ? `<div class="hz" lang="zh-CN">${esc(s)}</div>` : '';
+  const hz = s => S.hanzi ? `<div class="hz" lang="${LANG}">${esc(s)}</div>` : '';
   if (R.phase !== 'answer') {
     const tag = again ? 'Try it once more' : R.extra ? 'Extra practice' : R.from[c.id] ? `Missed in ${R.from[c.id]}` : store[c.id] ? 'Review' : g ? 'New drill' : 'New word';
     const live = R.phase === 'recording', asking = R.phase === 'asking';
     const body = g ? `<section class="card prompt gp"><div class="chapter">${badge(c.ch, false, c.id)}<span class="tag">Chapter ${c.ch}: ${esc(c.title)} · ${tag}</span></div>
-      <div class="base"><div class="pys">${pinyin(c.base[1])}</div>${S.hanzi ? `<div class="hzs" lang="zh-CN">${esc(c.base[0])}</div>` : ''}<span class="soft">${esc(c.base[2])}</span></div>
+      <div class="base"><div class="pys">${pinyin(c.base[1])}</div>${S.hanzi ? `<div class="hzs" lang="${LANG}">${esc(c.base[0])}</div>` : ''}<span class="soft">${esc(c.base[2])}</span></div>
       <div class="arrow">${arrow}</div><h2>${esc(c.do)}</h2><span class="soft">Aim: ${esc(c.en)} · ${plural(n, 'syllable')}</span></section>`
       : `<section class="card prompt vocab"><span class="tag">${tag}</span>${picture(c)}<h2>${esc(c.cue)}</h2>
       <span class="soft">${plural(n, 'syllable')}</span>${c.hear && !live && !asking ? `<button data-act="hear">Hear them</button>` : ''}</section>`;
@@ -252,7 +263,7 @@ function round() {
     const grade = (r, label) => `<button data-act="${r}">${label}<small>${R.extra || again ? (r === 'miss' ? 'try again' : 'done') : when(schedule(store[c.id], r, t).due, t)}</small></button>`;
     const extra = g ? `<p class="tip"><b>Rule:</b> ${esc(c.note)}</p><p class="soft">Changed from: ${esc(flat(c.base[1]))}</p>`
       : `<p class="tip">${esc(c.tip)}</p>
-    <div class="ex"><div><b>${esc(c.ex[1])}</b>${S.hanzi ? `<span lang="zh-CN">${esc(c.ex[0])}</span><br>` : ''}<span class="soft">${esc(c.ex[2])}</span></div><button data-act="ex" aria-label="Hear the example sentence">Hear</button></div>`;
+    <div class="ex"><div><b>${esc(c.ex[1])}</b>${S.hanzi ? `<span lang="${LANG}">${esc(c.ex[0])}</span><br>` : ''}<span class="soft">${esc(c.ex[2])}</span></div><button data-act="ex" aria-label="Hear the example sentence">Hear</button></div>`;
     show('round', `${top}<section class="card stack answer"><div><div class="${big}">${pinyin(c.py)}</div>${hz(c.hz)}<p>${esc(c.en)}</p></div>
     <div class="row"><button data-act="ans">${speaker}Hear it</button><button data-act="slow">Slowly</button></div>
     ${takeUrl ? `<div class="row"><button data-act="mine">Play mine</button><button data-act="both">Mine, then it</button></div>` : ''}
@@ -291,11 +302,11 @@ function finish() {
 }
 function report() {
   const t = dayNumber(), d = new Date(), iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const known = DECK.filter(c => S.words[c.id]), hard = known.filter(c => S.words[c.id].missed).sort((a, b) => S.words[b.id].missed - S.words[a.id].missed);
-  const name = c => `${c.hz} ${flat(c.py)} (${c.en})`, at = DECK.findIndex(c => !S.words[c.id]);
+  const known = ADECK.filter(c => S.words[c.id]), hard = known.filter(c => S.words[c.id].missed).sort((a, b) => S.words[b.id].missed - S.words[a.id].missed);
+  const name = c => `${c.hz} ${flat(c.py)} (${c.en})`, at = ADECK.findIndex(c => !S.words[c.id]);
   const gk = DRILLS.filter(x => S.grammar[x.id]), ghard = gk.filter(x => S.grammar[x.id].missed).sort((a, b) => S.grammar[b.id].missed - S.grammar[a.id].missed);
-  const chs = GRAMMAR.map(g => `${g.ch} ${g.drills.filter(mastered).length}/${g.drills.length}`).join(', ');
-  return `### ${iso}: Say It First\n- Days practised: ${S.days.length}\n- Ladder: ${at < 0 ? 'all 60 days started' : `day ${dayOf(at)} of 60 (${DAYS[dayOf(at) - 1]})`}\n- Words started: ${known.length}/${DECK.length}\n- Most missed: ${hard.slice(0, 8).map(c => `${name(c)} x${S.words[c.id].missed}`).join('; ') || 'none'}\n- Last rating: ${known.map(c => `${name(c)} ${S.words[c.id].last}, next ${when(S.words[c.id].due, t)}`).join('; ')}\n- Grammar Reflex: ${gk.length}/${DRILLS.length} drills started, ${DRILLS.filter(mastered).length} mastered, ${plural(S.gdays.length, 'day')} practised\n- Grammar mastered by chapter: ${chs}\n- Grammar most missed: ${ghard.slice(0, 6).map(x => `ch${x.ch} ${x.hz} (${x.en}) x${S.grammar[x.id].missed}`).join('; ') || 'none'}\n- Self-rated spoken recall. Tones not checked by the game.`;
+  const chs = AGRAMMAR.map(g => `${g.ch} ${g.drills.filter(mastered).length}/${g.drills.length}`).join(', ');
+  return `### ${iso}: Say It First${IS_ZH ? '' : ` (${LANG_NAME})`}\n- Days practised: ${S.days.length}\n- Ladder: ${at < 0 ? `all ${TOTAL_DAYS} days started` : `day ${dayOf(at)} of ${TOTAL_DAYS} (${ADAYS[dayOf(at) - 1]})`}\n- Words started: ${known.length}/${ADECK.length}\n- Most missed: ${hard.slice(0, 8).map(c => `${name(c)} x${S.words[c.id].missed}`).join('; ') || 'none'}\n- Last rating: ${known.map(c => `${name(c)} ${S.words[c.id].last}, next ${when(S.words[c.id].due, t)}`).join('; ')}\n- Grammar Reflex: ${gk.length}/${DRILLS.length} drills started, ${DRILLS.filter(mastered).length} mastered, ${plural(S.gdays.length, 'day')} practised\n- Grammar mastered by chapter: ${chs}\n- Grammar most missed: ${ghard.slice(0, 6).map(x => `ch${x.ch} ${x.hz} (${x.en}) x${S.grammar[x.id].missed}`).join('; ') || 'none'}\n- Self-rated spoken recall. ${LANG === 'el-GR' ? 'Pronunciation' : 'Tones'} not checked by the game.`;
 }
 async function copy() {
   const box = document.getElementById('copied'), text = report();

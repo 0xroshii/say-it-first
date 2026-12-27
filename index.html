@@ -54,6 +54,7 @@ button:active{transform:translateY(1px);box-shadow:0 1px 0 #0d57481a}
 .soft{color:var(--soft)}
 .py{font-size:46px;line-height:1.15;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
 .hz{font-size:26px;font-weight:500}
+.hz[lang="th-TH"],.hzs[lang="th-TH"]{line-height:1.45}
 .t0{color:var(--t0)}.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}
 .tip{background:#eaf5f0;border-radius:12px;padding:9px 12px;font-size:16px}
 .ex{display:flex;align-items:center;gap:10px}.ex div{flex:1}.ex b{display:block}
@@ -597,6 +598,474 @@ const GRAMMAR = [
   {id:'g18f',base:['他会来','tā huì lái','he will come'],do:'Stamp it certain: he’ll definitely come',hz:'他会来的',py:'tā huì lái de',en:'He will come, for sure',note:'的 at the end = I guarantee it.'}]}
 ];
 </script>
+<script>// Thai (th-TH) pack for Say It First: 120 spoken words & phrases (24 days x 5) + 6 grammar chapters (24 drills).
+// Romanization: Paiboon-style with tone marks (mid unmarked, low à, falling â, high á, rising ǎ) and hyphens between syllables.
+var LANG_PACKS = LANG_PACKS || {};
+LANG_PACKS['th-TH'] = {
+  name: 'Thai',
+  scriptName: 'Thai script',
+  voiceHint: 'Thai (Thailand)',
+  manifest: 'audio/manifest-th.json',
+  audioDir: 'audio/th/',
+  deck: [
+    // Day 1: First words
+    {id:'th_sawasdee',hz:'สวัสดีครับ',py:'sà-wàt-dii khráp',en:'hello (polite)',pic:'👋🙂',cue:'You walk into a shop and greet someone politely.',ex:['สวัสดีครับ สบายดีไหม','sà-wàt-dii khráp, sà-baai-dii mǎi','Hello, how are you?'],tip:'Men end with khráp (high); women end with khâ (falling).'},
+    {id:'th_khopkhun',art:'xiexie',hz:'ขอบคุณ',py:'khɔ̀ɔp-khun',en:'thank you',pic:'🎁',cue:'A friend hands you a gift. What do you say?',ex:['ขอบคุณมากครับ','khɔ̀ɔp-khun mâak khráp','Thank you very much'],tip:'Low tone on khɔ̀ɔp, mid tone on khun. Add khráp/khâ to be extra polite.'},
+    {id:'th_yindii',art:'bukeqi',hz:'ยินดีครับ',py:'yin-dii khráp',en:'you’re welcome, happy to help',pic:'🙏',cue:'Someone thanks you warmly. Answer them.',hear:'ขอบคุณมากครับ',ex:['ขอบคุณครับ ยินดีครับ','khɔ̀ɔp-khun khráp, yin-dii khráp','Thanks! You’re welcome!'],tip:'Two steady mid tones (yin-dii), literally “glad / pleased”. Women say yin-dii khâ.'},
+    {id:'th_khothot',art:'duibuqi',hz:'ขอโทษ',py:'khɔ̌ɔ-thôot',en:'sorry, excuse me',pic:'🫢',cue:'You bump into someone on the sidewalk. Apologise.',ex:['ขอโทษครับ ผมไม่รู้','khɔ̌ɔ-thôot khráp, phǒm mâi rúu','Sorry, I don’t know'],tip:'Rising khɔ̌ɔ, then falling thôot. Works for both “sorry” and “excuse me”.'},
+    {id:'th_maipenrai',art:'meiguanxi',hz:'ไม่เป็นไร',py:'mâi pen rai',en:'no problem, it’s okay',pic:'🙂',cue:'Someone apologises to you. Tell them it’s totally fine.',hear:'ขอโทษครับ',ex:['ไม่เป็นไรครับ','mâi pen rai khráp','No problem at all'],tip:'Falling mâi, then two smooth mid tones. Also answers “thank you” casually.'},
+
+    // Day 2: Polite essentials
+    {id:'th_khothaam',art:'qingwen',hz:'ขอถามหน่อย',py:'khɔ̌ɔ thǎam nɔ̀i',en:'excuse me, may I ask?',pic:'🙋',cue:'You want to ask a stranger a quick question. How do you open?',ex:['ขอถามหน่อยครับ ห้องน้ำอยู่ที่ไหน','khɔ̌ɔ thǎam nɔ̀i khráp, hɔ̂ng-náam yùu thîi-nǎi','Excuse me, where is the bathroom?'],tip:'Rising khɔ̌ɔ, rising thǎam, low nɔ̀i (“a little” softens any request).'},
+    {id:'th_laakon',art:'zaijian',hz:'ลาก่อน',py:'laa-kɔ̀ɔn',en:'goodbye',pic:'👋',cue:'You are heading off and saying goodbye.',ex:['ลาก่อน เจอกันใหม่','laa-kɔ̀ɔn, jəə kan mài','Goodbye, see you again'],tip:'Mid laa, low kɔ̀ɔn. Between friends, “pai kɔ̀ɔn ná” (going first!) is also common.'},
+    {id:'th_chai',hz:'ใช่',py:'châi',en:'yes, that’s right',pic:'✅',cue:'Someone asks if this is your bag. Confirm: “Yes, right.”',ex:['ใช่ครับ อันนี้','châi khráp, an níi','Yes, this one'],tip:'Sharp falling tone. Opposite is mâi châi (not right).'},
+    {id:'th_mai',hz:'ไม่',py:'mâi',en:'no, not',pic:'🙅',cue:'Put this word before any verb or adjective to say “not”.',ex:['ไม่เอาครับ','mâi ao khráp','No thanks (I don’t want it)'],tip:'Falling tone. Watch out: rising mǎi at the end of a sentence turns it into a question!'},
+    {id:'th_karuna',hz:'กรุณา',py:'kà-rú-naa',en:'please (polite)',pic:'🙏✨',cue:'Make a polite request sound extra courteous: “___ wait a moment.”',ex:['กรุณารอสักครู่','kà-rú-naa rɔɔ sàk-khrûu','Please wait a moment'],tip:'Low, high, mid. In casual speech, adding nɔ̀i at the end also means “please”.'},
+
+    // Day 3: Rescue phrases
+    {id:'th_maikhaojai',hz:'ไม่เข้าใจ',py:'mâi khâo-jai',en:'I don’t understand',pic:'👂😵‍💫',cue:'Someone speaks fast Thai to you. Tell them you don’t understand.',hear:'วันนี้คุณอยากไปกินข้าวที่ไหนครับ',ex:['ขอโทษครับ ผมไม่เข้าใจ','khɔ̌ɔ-thôot khráp, phǒm mâi khâo-jai','Sorry, I don’t understand'],tip:'Falling mâi, falling khâo, mid jai (“enter the heart”).'},
+    {id:'th_phuutchaa',hz:'พูดช้าๆ หน่อย',py:'phûut cháa-cháa nɔ̀i',en:'speak a bit slower please',pic:'🐢🗣️',cue:'They are speaking too fast. Ask them to slow down.',hear:'คุณมาจากประเทศไหนครับ มาเที่ยวเมืองไทยกี่วันแล้ว',ex:['ช่วยพูดช้าๆ หน่อยครับ','chûai phûut cháa-cháa nɔ̀i khráp','Please help speak a bit slower'],tip:'Falling phûut, two high cháa-cháa, low nɔ̀i. Repeating cháa makes it softer.'},
+    {id:'th_iikthii',hz:'พูดอีกครั้งได้ไหม',py:'phûut ìik khráng dâi mǎi',en:'can you say it again?',pic:'🔁🗣️',cue:'You missed what they said. Ask them to repeat it.',ex:['ขอโทษ พูดอีกครั้งได้ไหม','khɔ̌ɔ-thôot, phûut ìik khráng dâi mǎi','Sorry, can you say that again?'],tip:'ìik khráng = one more time; dâi mǎi = can you?'},
+    {id:'th_anniiarai',hz:'อันนี้คืออะไร',py:'an níi khʉʉ à-rai',en:'what is this?',pic:'📝❓',cue:'You point at a dish on the menu and ask what it is.',ex:['อันนี้คืออะไรครับ','an níi khʉʉ à-rai khráp','What is this?'],tip:'an níi = this thing, khʉʉ = is, à-rai = what.'},
+    {id:'th_nidnoi',hz:'นิดหน่อย',py:'nít-nɔ̀i',en:'a little bit',pic:'🤏',cue:'Someone asks if you speak Thai. Answer “just a little bit”.',hear:'พูดภาษาไทยได้ไหมครับ',ex:['พูดได้นิดหน่อยครับ','phûut dâi nít-nɔ̀i khráp','I can speak a little bit'],tip:'High nít, low nɔ̀i. Very handy for spice level too: phèt nít-nɔ̀i (a little spicy).'},
+
+    // Day 4: Wanting & choosing
+    {id:'th_yaak',hz:'อยาก',py:'yàak',en:'want (to do)',pic:'👉✨',cue:'“I ___ to eat Thai food.” Say the “want to” word.',ex:['ผมอยากกินข้าว','phǒm yàak kin khâao','I want to eat'],tip:'Low tone. Use yàak before verbs; use ao for things you want to take or order.'},
+    {id:'th_maiao',hz:'ไม่เอา',py:'mâi ao',en:'don’t want, no thanks',pic:'🙅🍵',cue:'A street vendor offers you something you don’t want. Politely decline.',ex:['ไม่เอาครับ ขอบคุณ','mâi ao khráp, khɔ̀ɔp-khun','No thanks'],tip:'Falling mâi, mid ao. Add khráp/khâ so it sounds friendly, never abrupt.'},
+    {id:'th_choop',hz:'ชอบ',py:'chɔ̂ɔp',en:'like',pic:'😊❤️',cue:'“I ___ Thai tea.” Say the missing verb.',ex:['ผมชอบชาไทยมาก','phǒm chɔ̂ɔp chaa thai mâak','I really like Thai tea'],tip:'Long falling vowel chɔ̂ɔp.'},
+    {id:'th_annii',hz:'อันนี้',py:'an níi',en:'this one',pic:'👇🍎',cue:'Point at the item right in front of you. “I’ll take ___.”',ex:['เอาอันนี้ครับ','ao an níi khráp','I’ll take this one'],tip:'Mid an (generic classifier), high níi (this).'},
+    {id:'th_annan',hz:'อันนั้น',py:'an nán',en:'that one',pic:'👉　　🍎',cue:'Point at the item farther away. “Not this, ___.”',ex:['เอาอันนั้นสองอัน','ao an nán sɔ̌ɔng an','I’ll take two of that one'],tip:'Mid an, high nán (that).'},
+
+    // Day 5: Everyday drinks
+    {id:'th_naam',art:'shui',hz:'น้ำ',py:'náam',en:'water',pic:'💧',cue:'Name it. Essential in Thai heat.',ex:['ขอน้ำเปล่าหนึ่งขวด','khɔ̌ɔ náam plào nʉ̀ng khùat','One bottle of plain water please'],tip:'High tone náam. Plain drinking water is náam plào.'},
+    {id:'th_chaa',art:'cha',hz:'ชา',py:'chaa',en:'tea',pic:'🍵',cue:'Name this drink.',ex:['ขอชาเย็นหนึ่งแก้ว','khɔ̌ɔ chaa yen nʉ̀ng kɛ̂ɛo','One iced tea please'],tip:'Long mid tone chaa. Hot is rɔ́ɔn, iced is yen.'},
+    {id:'th_kaafae',hz:'กาแฟ',py:'kaa-fɛɛ',en:'coffee',pic:'☕',cue:'Your morning pick-me-up.',ex:['ขอกาแฟเย็นไม่หวาน','khɔ̌ɔ kaa-fɛɛ yen mâi wǎan','One iced coffee, not sweet'],tip:'Two long mid tones. Add mâi wǎan if you don’t want sugar.'},
+    {id:'th_nom',art:'niunai',hz:'นม',py:'nom',en:'milk',pic:'🥛',cue:'Name this drink.',ex:['ไม่ใส่นมครับ','mâi sài nom khráp','No milk, please'],tip:'Short mid tone nom.'},
+    {id:'th_kaeo',art:'beizi',hz:'แก้ว',py:'kɛ̂ɛo',en:'glass, cup',pic:'🥤',cue:'Name the cup or glass (also the classifier for drinks).',ex:['ขอน้ำสองแก้ว','khɔ̌ɔ náam sɔ̌ɔng kɛ̂ɛo','Two glasses of water please'],tip:'Long falling tone kɛ̂ɛo. Order drinks with number + kɛ̂ɛo.'},
+
+    // Day 6: Cold drinks & bar
+    {id:'th_bia',art:'pijiu',hz:'เบียร์',py:'bia',en:'beer',pic:'🍺',cue:'Name this cold bar drink.',ex:['ขอเบียร์เย็นหนึ่งขวด','khɔ̌ɔ bia yen nʉ̀ng khùat','One cold beer please'],tip:'Smooth mid tone bia.'},
+    {id:'th_khoolaa',art:'kele',hz:'โคล่า',py:'khoo-lâa',en:'cola',pic:'🥤',cue:'Name this fizzy dark soda.',ex:['ขอโคล่าใส่น้ำแข็ง','khɔ̌ɔ khoo-lâa sài náam-khɛ̌ng','Cola with ice please'],tip:'Mid khoo, falling lâa.'},
+    {id:'th_naam_at_lom',art:'qishui',hz:'น้ำอัดลม',py:'náam àt-lom',en:'soda, soft drink',pic:'🫧🥤',cue:'General word for any fizzy soft drink.',ex:['มีน้ำอัดลมไหมครับ','mii náam àt-lom mǎi khráp','Do you have soft drinks?'],tip:'Literally “water packed with air”: high náam, low àt, mid lom.'},
+    {id:'th_naam_rae_mii_fong',art:'qipaoshui',hz:'น้ำแร่มีฟอง',py:'náam-rɛ̂ɛ mii fɔɔng',en:'sparkling water',pic:'✨💧',cue:'Mineral water with bubbles.',ex:['ขอน้ำแร่มีฟองหนึ่งขวด','khɔ̌ɔ náam-rɛ̂ɛ mii fɔɔng nʉ̀ng khùat','One bottle of sparkling water please'],tip:'náam-rɛ̂ɛ = mineral water; mii fɔɔng = has bubbles.'},
+    {id:'th_soodaa',art:'sudashui',hz:'โซดา',py:'soo-daa',en:'soda water, club soda',pic:'🫧',cue:'Plain carbonated mixer water, super common in Thailand.',ex:['ขอโซดามะนาว','khɔ̌ɔ soo-daa má-naao','Lime soda please'],tip:'Two long mid tones. soo-daa má-naao (lime soda) is a Thai café classic.'},
+
+    // Day 7: Staples & dishes
+    {id:'th_khaao',art:'mifan',hz:'ข้าว',py:'khâao',en:'rice; meal',pic:'🍚',cue:'Name this staple food (also means a meal in general).',ex:['กินข้าวหรือยัง','kin khâao rʉ̌ʉ yang','Have you eaten yet?'],tip:'Long falling khâao. White (color) is rising khǎao.'},
+    {id:'th_kiao',art:'jiaozi',hz:'เกี๊ยว',py:'kíao',en:'dumplings, wontons',pic:'🥟',cue:'Name these filled pockets.',ex:['ขอเกี๊ยวน้ำหนึ่งชาม','khɔ̌ɔ kíao náam nʉ̀ng chaam','One bowl of wonton soup please'],tip:'High tone kíao. Boiled in soup is kíao náam; fried is kíao thɔ̂ɔt.'},
+    {id:'th_saalaapao',art:'baozi',hz:'ซาลาเปา',py:'saa-laa-pao',en:'steamed bun',pic:'🥯',cue:'Name this soft steamed bun.',ex:['เอาซาลาเปาสองลูก','ao saa-laa-pao sɔ̌ɔng lûuk','Two steamed buns please'],tip:'Three steady mid tones: saa-laa-pao.'},
+    {id:'th_kuaitiao',hz:'ก๋วยเตี๋ยว',py:'kǔai-tǐao',en:'noodles, noodle soup',pic:'🍜',cue:'Thailand’s iconic street-food noodle dish.',ex:['ก๋วยเตี๋ยวอร่อยมาก','kǔai-tǐao à-rɔ̀i mâak','The noodles are delicious'],tip:'Two rising tones: kǔai-tǐao.'},
+    {id:'th_kai',hz:'ไก่',py:'kài',en:'chicken',pic:'🍗',cue:'Name this meat.',ex:['ขอข้าวผัดไก่','khɔ̌ɔ khâao-phàt kài','Chicken fried rice please'],tip:'Low tone kài. Egg is khài (aspirated k, low tone).'},
+
+    // Day 8: Fruit & sweets
+    {id:'th_aeppoen',art:'pingguo',hz:'แอปเปิ้ล',py:'ɛ́ɛp-pə̂n',en:'apple',pic:'🍎',cue:'Name this fruit.',ex:['แอปเปิ้ลนี้หวานมาก','ɛ́ɛp-pə̂n níi wǎan mâak','This apple is very sweet'],tip:'High ɛ́ɛp, falling pə̂n.'},
+    {id:'th_phonlamai',art:'shuiguo',hz:'ผลไม้',py:'phǒn-lá-mái',en:'fruit',pic:'🍉🥭',cue:'One word for all fresh fruit at a market stall.',ex:['ผมชอบกินผลไม้','phǒm chɔ̂ɔp kin phǒn-lá-mái','I like eating fruit'],tip:'Rising phǒn, high lá, high mái.'},
+    {id:'th_chokkolat',art:'qiaokeli',hz:'ช็อกโกแลต',py:'chɔ́k-koo-lɛ́t',en:'chocolate',pic:'🍫',cue:'Name this sweet treat.',ex:['ขอไอศกรีมช็อกโกแลต','khɔ̌ɔ ai-sà-kriim chɔ́k-koo-lɛ́t','Chocolate ice cream please'],tip:'High chɔ́k, mid koo, high lɛ́t.'},
+    {id:'th_waan',hz:'หวาน',py:'wǎan',en:'sweet',pic:'🍯',cue:'Describe the taste of sugar or ripe mango.',ex:['เอาหวานน้อยครับ','ao wǎan nɔ́ɔi khráp','Less sweet, please'],tip:'Rising wǎan. wǎan nɔ́ɔi (“less sweet”) is magic at Thai drink stalls.'},
+    {id:'th_naamkhaeng',hz:'น้ำแข็ง',py:'náam-khɛ̌ng',en:'ice',pic:'🧊',cue:'You want your drink chilled. Name what goes in the glass.',ex:['ไม่ใส่น้ำแข็งครับ','mâi sài náam-khɛ̌ng khráp','No ice, please'],tip:'High náam (water) + rising khɛ̌ng (hard).'},
+
+    // Day 9: At the table
+    {id:'th_aroi',hz:'อร่อย',py:'à-rɔ̀i',en:'delicious, tasty',pic:'😋🍜',cue:'The food is amazing. Tell the cook!',ex:['อาหารนี้อร่อยมาก','aa-hǎan níi à-rɔ̀i mâak','This food is delicious'],tip:'Two low tones: à-rɔ̀i.'},
+    {id:'th_phet',hz:'เผ็ด',py:'phèt',en:'spicy',pic:'🌶️',cue:'Describe chili heat. Use with mâi for “not spicy”.',ex:['ไม่เผ็ดนะครับ','mâi phèt ná khráp','Not spicy, please'],tip:'Short low tone with a puff of air: phèt.'},
+    {id:'th_hiu',hz:'หิว',py:'hǐu',en:'hungry',pic:'🍽️😋',cue:'Your stomach is growling. How do you feel?',ex:['ผมหิวข้าวมาก','phǒm hǐu khâao mâak','I’m very hungry'],tip:'Rising tone hǐu. Thirsty is hǐu náam (“hungry for water”).'},
+    {id:'th_im',hz:'อิ่ม',py:'ìm',en:'full (after eating)',pic:'😌🍽️',cue:'You can’t eat another bite. How do you feel?',ex:['อิ่มแล้วครับ','ìm lɛ́ɛo khráp','I’m full already'],tip:'Short low tone ìm. Add lɛ́ɛo for “already full”.'},
+    {id:'th_kheptang',hz:'เก็บตังค์',py:'kèp-tang',en:'the bill please',pic:'🧾',cue:'You finished your meal and want to pay. Call the server.',ex:['เก็บตังค์ด้วยครับ','kèp-tang dûai khráp','Bill please'],tip:'Low kèp, mid tang. Very natural everyday Thai (also chék-bin).'},
+
+    // Day 10: Numbers 1-5
+    {id:'th_nueng',hz:'หนึ่ง',py:'nʉ̀ng',en:'one',dots:1,cue:'How many dots?',ex:['หนึ่งแก้วครับ','nʉ̀ng kɛ̂ɛo khráp','One glass please'],tip:'Low tone nʉ̀ng. Smile wide without rounding your lips for ʉ.'},
+    {id:'th_song',hz:'สอง',py:'sɔ̌ɔng',en:'two',dots:2,cue:'How many dots?',ex:['สองคนครับ','sɔ̌ɔng khon khráp','Two people please'],tip:'Long rising tone sɔ̌ɔng.'},
+    {id:'th_saam',hz:'สาม',py:'sǎam',en:'three',dots:3,cue:'How many dots?',ex:['สามร้อยบาท','sǎam rɔ́ɔi bàat','Three hundred baht'],tip:'Long rising tone sǎam.'},
+    {id:'th_sii',hz:'สี่',py:'sìi',en:'four',dots:4,cue:'How many dots?',ex:['สี่โมงเย็น','sìi moong yen','Four in the afternoon'],tip:'Long low tone sìi.'},
+    {id:'th_haa',hz:'ห้า',py:'hâa',en:'five',dots:5,cue:'How many dots?',ex:['ห้าสิบบาท','hâa-sìp bàat','Fifty baht'],tip:'Long falling tone hâa. That’s why Thai texts laugh with “555”!'},
+
+    // Day 11: Numbers 6-10
+    {id:'th_hok',hz:'หก',py:'hòk',en:'six',dots:6,cue:'How many dots?',ex:['หกโมงเช้า','hòk moong cháo','Six in the morning'],tip:'Short low tone hòk.'},
+    {id:'th_jet',hz:'เจ็ด',py:'jèt',en:'seven',dots:7,cue:'How many dots?',ex:['เจ็ดวัน','jèt wan','Seven days'],tip:'Short low tone jèt.'},
+    {id:'th_paet',hz:'แปด',py:'pɛ̀ɛt',en:'eight',dots:8,cue:'How many dots?',ex:['แปดโมง','pɛ̀ɛt moong','Eight o’clock'],tip:'Long low tone pɛ̀ɛt, unaspirated p.'},
+    {id:'th_kao',hz:'เก้า',py:'kâo',en:'nine',dots:9,cue:'How many dots?',ex:['เก้าสิบบาท','kâo-sìp bàat','Ninety baht'],tip:'Falling tone kâo. Unaspirated k (no puff of air).'},
+    {id:'th_sip',hz:'สิบ',py:'sìp',en:'ten',dots:10,cue:'How many dots?',ex:['สิบนาที','sìp naa-thii','Ten minutes'],tip:'Short low tone sìp.'},
+
+    // Day 12: Big numbers & zero
+    {id:'th_suun',hz:'ศูนย์',py:'sǔun',en:'zero',pic:'0️⃣',cue:'Say the number zero.',ex:['ศูนย์แปดหนึ่ง','sǔun pɛ̀ɛt nʉ̀ng','0-8-1 (phone prefix)'],tip:'Long rising tone sǔun.'},
+    {id:'th_yiisip',hz:'ยี่สิบ',py:'yîi-sìp',en:'twenty',pic:'20',cue:'Say this number. Careful: not sɔ̌ɔng-sìp!',ex:['ยี่สิบบาท','yîi-sìp bàat','Twenty baht'],tip:'Twenty uses yîi (falling), never sɔ̌ɔng!'},
+    {id:'th_haasip',hz:'ห้าสิบ',py:'hâa-sìp',en:'fifty',pic:'50',cue:'Say this number.',ex:['ห้าสิบบาทครับ','hâa-sìp bàat khráp','Fifty baht'],tip:'Falling hâa, low sìp.'},
+    {id:'th_nuengroi',hz:'หนึ่งร้อย',py:'nʉ̀ng rɔ́ɔi',en:'one hundred',pic:'💯',cue:'Say the number on the sign.',ex:['หนึ่งร้อยบาท','nʉ̀ng rɔ́ɔi bàat','One hundred baht'],tip:'Low nʉ̀ng, high rɔ́ɔi.'},
+    {id:'th_nuengphan',hz:'หนึ่งพัน',py:'nʉ̀ng phan',en:'one thousand',pic:'1000',cue:'Say this number.',ex:['หนึ่งพันบาท','nʉ̀ng phan bàat','One thousand baht'],tip:'Low nʉ̀ng, mid phan.'},
+
+    // Day 13: Shopping & prices
+    {id:'th_thaorai',hz:'เท่าไหร่',py:'thâo-rài',en:'how much?',pic:'🏷️❓',cue:'You point at mangoes at the market and ask the price.',ex:['อันนี้เท่าไหร่ครับ','an níi thâo-rài khráp','How much is this?'],tip:'Falling thâo, low rài. The #1 shopping question.'},
+    {id:'th_ngoen',hz:'เงิน',py:'ngən',en:'money',pic:'💵',cue:'You pay with it. Name it.',ex:['มีเงินสดไหม','mii ngən sòt mǎi','Do you have cash?'],tip:'Starts with the “ng” sound from “sing”, mid tone.'},
+    {id:'th_phaeng',hz:'แพง',py:'phɛɛng',en:'expensive',pic:'💸',cue:'A souvenir costs way too much. Describe the price.',ex:['แพงไปหน่อยครับ','phɛɛng pai nɔ̀i khráp','A bit too expensive'],tip:'Long mid tone phɛɛng.'},
+    {id:'th_thuuk',hz:'ถูก',py:'thùuk',en:'cheap; correct',pic:'🏷️⬇️',cue:'A street-food meal is only 40 baht. Describe the price.',ex:['ที่นี่ราคาถูกมาก','thîi-nîi raa-khaa thùuk mâak','Prices here are very cheap'],tip:'Long low tone thùuk. Opposite of phɛɛng.'},
+    {id:'th_sue',hz:'ซื้อ',py:'sʉ́ʉ',en:'buy',pic:'🛍️',cue:'“I want to ___ this.” Say the missing verb.',ex:['อยากซื้ออันนี้','yàak sʉ́ʉ an níi','I want to buy this'],tip:'Long high tone sʉ́ʉ.'},
+
+    // Day 14: Pronouns
+    {id:'th_phom',hz:'ผม',py:'phǒm',en:'I, me (male speaker)',pic:'🙋‍♂️',cue:'Polite “I / me” used by men.',ex:['ผมชื่อเล็กครับ','phǒm chʉ̂ʉ Lék khráp','My name is Lek'],tip:'Rising phǒm. Women say chǎn (casual) or dì-chǎn (formal).'},
+    {id:'th_khun',hz:'คุณ',py:'khun',en:'you (polite)',pic:'👉🧑',cue:'Polite “you” for someone you just met.',ex:['คุณสบายดีไหม','khun sà-baai-dii mǎi','How are you?'],tip:'Mid tone khun. Also goes before someone’s first name like Mr/Ms.'},
+    {id:'th_khao',hz:'เขา',py:'khǎo',en:'he, she, they',pic:'👨👩',cue:'Talk about someone else: one pronoun for both he and she.',ex:['เขาเป็นเพื่อนผม','khǎo pen phʉ̂an phǒm','He/She is my friend'],tip:'Rising khǎo (often pronounced high kháo in fast speech).'},
+    {id:'th_rao',hz:'เรา',py:'rao',en:'we, us',pic:'👫',cue:'You and your friend together. Say “we”.',ex:['เราไปกันเถอะ','rao pai kan thə̀','Let’s go together'],tip:'Smooth mid tone rao.'},
+    {id:'th_phuakkhao',hz:'พวกเขา',py:'phûak-khǎo',en:'they, them (group)',pic:'👥➡️',cue:'Talk about that group of people over there.',ex:['พวกเขามาจากไทย','phûak-khǎo maa jàak Thai','They are from Thailand'],tip:'Falling phûak (group) + rising khǎo.'},
+
+    // Day 15: Family & friends
+    {id:'th_mae',hz:'แม่',py:'mɛ̂ɛ',en:'mom',pic:'👩',cue:'Introduce your mother.',ex:['นี่คือแม่ของผม','nîi khʉʉ mɛ̂ɛ khɔ̌ɔng phǒm','This is my mom'],tip:'Long falling tone mɛ̂ɛ.'},
+    {id:'th_phoo',hz:'พ่อ',py:'phɔ̂ɔ',en:'dad',pic:'👨',cue:'Introduce your father.',ex:['พ่ออยู่บ้าน','phɔ̂ɔ yùu bâan','Dad is at home'],tip:'Long falling tone phɔ̂ɔ.'},
+    {id:'th_phuean',hz:'เพื่อน',py:'phʉ̂an',en:'friend',pic:'🧑‍🤝‍🧑',cue:'Introduce your buddy: “This is my ___.”',ex:['เขาเป็นเพื่อนสนิท','khǎo pen phʉ̂an sà-nìt','They are a close friend'],tip:'Falling tone phʉ̂an.'},
+    {id:'th_dek',hz:'เด็ก',py:'dèk',en:'child, kid',pic:'🧒',cue:'Name a young child.',ex:['เด็กคนนี้น่ารัก','dèk khon níi nâa-rák','This kid is cute'],tip:'Short low tone dèk.'},
+    {id:'th_chue',hz:'ชื่อ',py:'chʉ̂ʉ',en:'name; be named',pic:'📛',cue:'“What is your ___?”',ex:['คุณชื่ออะไรครับ','khun chʉ̂ʉ à-rai khráp','What is your name?'],tip:'Long falling tone chʉ̂ʉ. Works as both noun and verb.'},
+
+    // Day 16: Home & pets
+    {id:'th_baan',art:'home',hz:'บ้าน',py:'bâan',en:'home, house',pic:'🏠',cue:'Where you live and head back to at night.',ex:['ผมจะกลับบ้าน','phǒm jà klàp bâan','I’m going home'],tip:'Long falling tone bâan.'},
+    {id:'th_maeo',art:'mao',hz:'แมว',py:'mɛɛo',en:'cat',pic:'🐱',cue:'Name this animal.',ex:['แมวตัวนี้น่ารักมาก','mɛɛo tua níi nâa-rák mâak','This cat is so cute'],tip:'Long mid tone mɛɛo — sounds just like “meow”!'},
+    {id:'th_maa',art:'gou',hz:'หมา',py:'mǎa',en:'dog',pic:'🐶',cue:'Name this animal (the everyday spoken word).',ex:['ผมชอบหมา','phǒm chɔ̂ɔp mǎa','I like dogs'],tip:'Rising mǎa = dog. High máa = horse. Mid maa = come!'},
+    {id:'th_hong',hz:'ห้อง',py:'hɔ̂ng',en:'room',pic:'🚪🛏️',cue:'Your space in a house or hotel.',ex:['ห้องนี้ใหญ่มาก','hɔ̂ng níi yài mâak','This room is very big'],tip:'Falling tone hɔ̂ng. Bathroom is hɔ̂ng-náam (water room).'},
+    {id:'th_sueaphaa',art:'yifu',hz:'เสื้อผ้า',py:'sʉ̂a-phâa',en:'clothes',pic:'👕👖',cue:'One word for shirts, pants, and outfits.',ex:['อยากซื้อเสื้อผ้าใหม่','yàak sʉ́ʉ sʉ̂a-phâa mài','I want to buy new clothes'],tip:'Two falling tones: sʉ̂a (shirt) + phâa (cloth).'},
+
+    // Day 17: Daily objects
+    {id:'th_thoorasap',art:'dianhua',hz:'โทรศัพท์',py:'thoo-rá-sàp',en:'phone',pic:'📱',cue:'Name the device in your pocket.',ex:['โทรศัพท์อยู่ไหน','thoo-rá-sàp yùu nǎi','Where is the phone?'],tip:'Mid thoo, high rá, low sàp. Shortened to thoo when saying “call”.'},
+    {id:'th_nang',art:'dianying',hz:'หนัง',py:'nǎng',en:'movie, film',pic:'🎬',cue:'What you watch at the cinema.',ex:['คืนนี้ไปดูหนังกัน','khʉʉn níi pai duu nǎng kan','Let’s go watch a movie tonight'],tip:'Rising tone nǎng. Everyday word for movies.'},
+    {id:'th_nangsue',hz:'หนังสือ',py:'nǎng-sʉ̌ʉ',en:'book',pic:'📖',cue:'What you open and read.',ex:['ผมชอบอ่านหนังสือ','phǒm chɔ̂ɔp àan nǎng-sʉ̌ʉ','I like reading books'],tip:'Two rising tones: nǎng-sʉ̌ʉ.'},
+    {id:'th_kunjae',hz:'กุญแจ',py:'kun-jɛɛ',en:'key',pic:'🔑',cue:'You need it to unlock your hotel door.',ex:['ลืมกุญแจไว้ในห้อง','lʉʉm kun-jɛɛ wái nai hɔ̂ng','I left the key in the room'],tip:'Two mid tones: kun-jɛɛ.'},
+    {id:'th_krapao',hz:'กระเป๋า',py:'krà-pǎo',en:'bag, wallet',pic:'🎒',cue:'What you carry your things in.',ex:['กระเป๋านี้หนักมาก','krà-pǎo níi nàk mâak','This bag is very heavy'],tip:'Low krà, rising pǎo.'},
+
+    // Day 18: Transport & places
+    {id:'th_rot',art:'che',hz:'รถ',py:'rót',en:'car, vehicle',pic:'🚗',cue:'The short everyday word for any car or vehicle.',ex:['วันนี้รถติดมาก','wan-níi rót tìt mâak','Traffic is really bad today'],tip:'Short high tone rót. rót tìt = traffic jam!'},
+    {id:'th_khrueangbin',art:'feiji',hz:'เครื่องบิน',py:'khrʉ̂ang-bin',en:'airplane',pic:'✈️',cue:'What flies you between cities.',ex:['ขึ้นเครื่องบินกี่โมง','khʉ̂n khrʉ̂ang-bin kìi moong','What time do you board the plane?'],tip:'Falling khrʉ̂ang (machine) + mid bin (fly).'},
+    {id:'th_rotfai',hz:'รถไฟ',py:'rót-fai',en:'train',pic:'🚆',cue:'Rides on rails (skytrain is rót-fai-fáa).',ex:['ไปรถไฟเร็วกว่า','pai rót-fai reo kwàa','Going by train is faster'],tip:'High rót + mid fai (“fire vehicle”).'},
+    {id:'th_roongraem',hz:'โรงแรม',py:'roong-rɛɛm',en:'hotel',pic:'🏨',cue:'Where travellers stay the night.',ex:['โรงแรมอยู่ที่ไหน','roong-rɛɛm yùu thîi-nǎi','Where is the hotel?'],tip:'Two long mid tones: roong-rɛɛm.'},
+    {id:'th_raanaahaan',hz:'ร้านอาหาร',py:'ráan aa-hǎan',en:'restaurant',pic:'🍽️🏪',cue:'A place to sit down and order food.',ex:['ร้านอาหารนี้อร่อย','ráan aa-hǎan níi à-rɔ̀i','This restaurant is tasty'],tip:'High ráan (shop) + mid aa + rising hǎan (food).'},
+
+    // Day 19: Directions
+    {id:'th_thiinai',hz:'ที่ไหน',py:'thîi-nǎi',en:'where?',pic:'📍❓',cue:'You are looking for a place. Ask “where?”',ex:['สถานีอยู่ที่ไหน','sà-thǎa-nii yùu thîi-nǎi','Where is the station?'],tip:'Falling thîi, rising nǎi. Goes at the END of the sentence.'},
+    {id:'th_thiinii',hz:'ที่นี่',py:'thîi-nîi',en:'here',pic:'📍👇',cue:'Right at this spot.',ex:['จอดที่นี่ครับ','jɔ̀ɔt thîi-nîi khráp','Stop right here please'],tip:'Two falling tones: thîi-nîi.'},
+    {id:'th_thiinan',hz:'ที่นั่น',py:'thîi-nân',en:'there',pic:'📍👉',cue:'Over at that spot.',ex:['เจอกันที่นั่นนะ','jəə kan thîi-nân ná','See you there!'],tip:'Two falling tones: thîi-nân.'},
+    {id:'th_saai',hz:'ซ้าย',py:'sáai',en:'left',pic:'⬅️',cue:'Tell the taxi driver to turn ___.',ex:['เลี้ยวซ้ายข้างหน้า','líao sáai khâang-nâa','Turn left up ahead'],tip:'Long high tone sáai.'},
+    {id:'th_khwaa',hz:'ขวา',py:'khwǎa',en:'right',pic:'➡️',cue:'Tell the taxi driver to turn ___.',ex:['เลี้ยวขวาตรงนี้','líao khwǎa trong níi','Turn right right here'],tip:'Long rising tone khwǎa.'},
+
+    // Day 20: Useful places
+    {id:'th_hongnaam',hz:'ห้องน้ำ',py:'hɔ̂ng-náam',en:'bathroom, toilet',pic:'🚻',cue:'The place you always need to find quickly.',ex:['ห้องน้ำอยู่ที่ไหนครับ','hɔ̂ng-náam yùu thîi-nǎi khráp','Where is the bathroom?'],tip:'Falling hɔ̂ng (room) + high náam (water).'},
+    {id:'th_roongphayaabaan',hz:'โรงพยาบาล',py:'roong-phá-yaa-baan',en:'hospital',pic:'🏥',cue:'Where you go in a medical emergency.',ex:['พาไปโรงพยาบาลหน่อย','phaa pai roong-phá-yaa-baan nɔ̀i','Please take me to the hospital'],tip:'Mid roong, high phá, mid yaa, mid baan.'},
+    {id:'th_talaat',hz:'ตลาด',py:'tà-làat',en:'market',pic:'🛒',cue:'Where you buy fresh fruit and street food.',ex:['ตอนเย็นไปตลาดกัน','tɔɔn-yen pai tà-làat kan','Let’s go to the market this evening'],tip:'Two low tones: tà-làat.'},
+    {id:'th_sanaambin',hz:'สนามบิน',py:'sà-nǎam-bin',en:'airport',pic:'🛫',cue:'Tell the driver where your flight leaves from.',ex:['ไปสนามบินครับ','pai sà-nǎam-bin khráp','To the airport, please'],tip:'Low sà, rising nǎam (field), mid bin (fly).'},
+    {id:'th_klai',hz:'ไกล',py:'klai',en:'far',pic:'🛣️',cue:'Ask if the beach is ___ from here.',ex:['จากที่นี่ไกลไหม','jàak thîi-nîi klai mǎi','Is it far from here?'],tip:'Mid tone klai = far. Falling klâi = near!'},
+
+    // Day 21: Time
+    {id:'th_wannii',hz:'วันนี้',py:'wan-níi',en:'today',pic:'📅',cue:'Not yesterday, not tomorrow. Which day?',ex:['วันนี้อากาศดี','wan-níi aa-kàat dii','The weather is nice today'],tip:'Mid wan (day) + high níi (this).'},
+    {id:'th_phrungnii',hz:'พรุ่งนี้',py:'phrûng-níi',en:'tomorrow',pic:'📅➡️',cue:'The day after today.',ex:['พรุ่งนี้เจอกัน','phrûng-níi jəə kan','See you tomorrow'],tip:'Falling phrûng, high níi.'},
+    {id:'th_mueawaan',hz:'เมื่อวาน',py:'mʉ̂a-waan',en:'yesterday',pic:'⬅️📅',cue:'The day before today.',ex:['เมื่อวานฝนตก','mʉ̂a-waan fǒn tòk','It rained yesterday'],tip:'Falling mʉ̂a, mid waan.'},
+    {id:'th_toonnii',hz:'ตอนนี้',py:'tɔɔn-níi',en:'now',pic:'⏱️',cue:'At this very moment.',ex:['ตอนนี้กี่โมงแล้ว','tɔɔn-níi kìi moong lɛ́ɛo','What time is it now?'],tip:'Mid tɔɔn, high níi.'},
+    {id:'th_kiimoong',hz:'กี่โมง',py:'kìi moong',en:'what time?',pic:'🕒❓',cue:'Ask someone what time it is or when a shop opens.',ex:['ร้านเปิดกี่โมง','ráan pə̀ət kìi moong','What time does the shop open?'],tip:'Low kìi (how many) + mid moong (hour).'},
+
+    // Day 22: Core actions
+    {id:'th_pai',hz:'ไป',py:'pai',en:'go',pic:'🚶➡️',cue:'“I’m ___ing to the market.” Say the verb.',ex:['ไปตลาดครับ','pai tà-làat khráp','Going to the market'],tip:'Mid tone pai, unaspirated p. Works for directions and “let’s go”.'},
+    {id:'th_maacome',hz:'มา',py:'maa',en:'come',pic:'🚶⬅️',cue:'“Please ___ here.” Say the verb.',ex:['มานี่หน่อย','maa nîi nɔ̀i','Come here a second'],tip:'Long mid tone maa. Never mix with rising mǎa (dog)!'},
+    {id:'th_kin',hz:'กิน',py:'kin',en:'eat, drink (everyday)',pic:'🍽️',cue:'Everyday word for eating (and even drinking).',ex:['ไปกินข้าวกัน','pai kin khâao kan','Let’s go eat'],tip:'Mid tone kin, unaspirated k. Polite formal word is thaan.'},
+    {id:'th_duem',hz:'ดื่ม',py:'dʉ̀ʉm',en:'drink',pic:'🥤',cue:'Polite verb specifically for drinking.',ex:['ดื่มน้ำเยอะๆ นะ','dʉ̀ʉm náam yə́-yə́ ná','Drink plenty of water'],tip:'Long low tone dʉ̀ʉm.'},
+    {id:'th_noon',hz:'นอน',py:'nɔɔn',en:'sleep, lie down',pic:'💤',cue:'You’re exhausted and heading to bed.',ex:['ผมจะไปนอนแล้ว','phǒm jà pai nɔɔn lɛ́ɛo','I’m going to sleep now'],tip:'Long mid tone nɔɔn.'},
+
+    // Day 23: More actions
+    {id:'th_duu',hz:'ดู',py:'duu',en:'look, watch',pic:'👀',cue:'“Can I take a ___?”',ex:['ขอดูหน่อยครับ','khɔ̌ɔ duu nɔ̀i khráp','May I have a look?'],tip:'Long mid tone duu.'},
+    {id:'th_phuut',hz:'พูด',py:'phûut',en:'speak, say',pic:'🗣️',cue:'“Can you ___ English?” Say the verb.',ex:['คุณพูดภาษาอังกฤษได้ไหม','khun phûut phaa-sǎa ang-krìt dâi mǎi','Can you speak English?'],tip:'Long falling tone phûut.'},
+    {id:'th_ruu',hz:'รู้',py:'rúu',en:'know (a fact)',pic:'💡',cue:'“I don’t ___.” Say the “know” verb.',ex:['ผมไม่รู้ครับ','phǒm mâi rúu khráp','I don’t know'],tip:'Long high tone rúu. To know a person is rúu-jàk.'},
+    {id:'th_roo',hz:'รอ',py:'rɔɔ',en:'wait',pic:'⏳',cue:'Ask your friend to ___ a second.',ex:['รอแป๊บหนึ่งนะ','rɔɔ pɛ́p nʉ̀ng ná','Wait just a sec!'],tip:'Long mid tone rɔɔ.'},
+    {id:'th_chuai',hz:'ช่วย',py:'chûai',en:'help',pic:'🤝',cue:'Ask someone to ___ you out.',ex:['ช่วยหน่อยได้ไหมครับ','chûai nɔ̀i dâi mǎi khráp','Could you help me please?'],tip:'Falling tone chûai. Also softens requests: chûai + verb.'},
+
+    // Day 24: Feelings & describing
+    {id:'th_dii',hz:'ดี',py:'dii',en:'good, fine',pic:'👍',cue:'Everything is going great. One syllable.',ex:['ดีมากครับ','dii mâak khráp','Very good!'],tip:'Long mid tone dii.'},
+    {id:'th_nueai',hz:'เหนื่อย',py:'nʉ̀ai',en:'tired',pic:'😮‍💨',cue:'After a long walk in the sun, how do you feel?',ex:['วันนี้เหนื่อยมาก','wan-níi nʉ̀ai mâak','I’m very tired today'],tip:'Low tone nʉ̀ai.'},
+    {id:'th_roon',hz:'ร้อน',py:'rɔ́ɔn',en:'hot',pic:'☀️🔥',cue:'Describe Bangkok’s midday weather or hot tea.',ex:['วันนี้อากาศร้อนมาก','wan-níi aa-kàat rɔ́ɔn mâak','It’s very hot today'],tip:'Long high tone rɔ́ɔn.'},
+    {id:'th_naao',hz:'หนาว',py:'nǎao',en:'cold (weather / feeling)',pic:'🥶',cue:'The AC is blasting on the bus. How do you feel?',ex:['ข้างในนี้หนาวมาก','khâang-nai níi nǎao mâak','It’s freezing in here'],tip:'Long rising tone nǎao. For cold drinks use yen (cool/iced).'},
+    {id:'th_suai',hz:'สวย',py:'sǔai',en:'beautiful, pretty',pic:'✨🌸',cue:'You see a stunning temple or sunset. Describe it!',ex:['ที่นี่สวยมาก','thîi-nîi sǔai mâak','It’s so beautiful here'],tip:'Rising tone sǔai. For cute things/pets/kids use nâa-rák.'}
+  ],
+  days: [
+    'First words', 'Polite essentials', 'Rescue phrases', 'Wanting & choosing',
+    'Everyday drinks', 'Cold drinks & bar', 'Staples & dishes', 'Fruit & sweets', 'At the table',
+    'Numbers 1–5', 'Numbers 6–10', 'Big numbers & zero', 'Shopping & prices',
+    'Pronouns', 'Family & friends', 'Home & pets', 'Daily objects',
+    'Transport & places', 'Directions', 'Useful places', 'Time',
+    'Core actions', 'More actions', 'Feelings & describing'
+  ],
+  packs: [
+    ['Starters & politeness', 1, 4],
+    ['Drinks & food', 5, 9],
+    ['Numbers & money', 10, 13],
+    ['People & home', 14, 17],
+    ['Getting around & time', 18, 21],
+    ['Everyday actions & feelings', 22, 24]
+  ],
+  grammar: [
+    {ch:1,title:'Questions & Politeness',key:'Add ไหม (mǎi) to ask yes/no. Question words stay at the end.',drills:[
+      {id:'tg1a',base:['คุณชอบกาแฟ','khun chɔ̂ɔp kaa-fɛɛ','you like coffee'],do:'Turn it into a yes/no question with ไหม',hz:'คุณชอบกาแฟไหม',py:'khun chɔ̂ɔp kaa-fɛɛ mǎi',en:'Do you like coffee?',note:'Just add mǎi at the end; word order never changes.'},
+      {id:'tg1b',base:['อาหารเผ็ด','aa-hǎan phèt','the food is spicy'],do:'Ask: Is the food spicy?',hz:'อาหารเผ็ดไหม',py:'aa-hǎan phèt mǎi',en:'Is the food spicy?',note:'Statement + mǎi works with adjectives too.'},
+      {id:'tg1c',base:['กินข้าว','kin khâao','eat a meal'],do:'Ask: Have you eaten yet? (หรือยัง)',hz:'กินข้าวหรือยัง',py:'kin khâao rʉ̌ʉ yang',en:'Have you eaten yet?',note:'rʉ̌ʉ yang at the end means “yet / or not yet”.'},
+      {id:'tg1d',base:['ห้องน้ำอยู่','hɔ̂ng-náam yùu','the bathroom is at...'],do:'Ask where: Where is the bathroom?',hz:'ห้องน้ำอยู่ที่ไหน',py:'hɔ̂ng-náam yùu thîi-nǎi',en:'Where is the bathroom?',note:'thîi-nǎi goes at the end, right where the answer sits.'}
+    ]},
+    {ch:2,title:'Negation & Wanting',key:'Put ไม่ (mâi) right before the verb or adjective. อยาก + verb = want to.',drills:[
+      {id:'tg2a',base:['ผมกินเผ็ด','phǒm kin phèt','I eat spicy food'],do:'Negate it: I don’t eat spicy food',hz:'ผมไม่กินเผ็ด',py:'phǒm mâi kin phèt',en:'I don’t eat spicy food',note:'Put mâi straight before the verb.'},
+      {id:'tg2b',base:['อันนี้แพง','an níi phɛɛng','this one is expensive'],do:'Negate it: This one isn’t expensive',hz:'อันนี้ไม่แพง',py:'an níi mâi phɛɛng',en:'This one is not expensive',note:'No “is” needed — mâi goes right before the adjective.'},
+      {id:'tg2c',base:['ผมไปตลาด','phǒm pai tà-làat','I go to the market'],do:'Add want to: I want to go to the market',hz:'ผมอยากไปตลาด',py:'phǒm yàak pai tà-làat',en:'I want to go to the market',note:'yàak goes right before the action verb.'},
+      {id:'tg2d',base:['ผมอยากกลับบ้าน','phǒm yàak klàp bâan','I want to go home'],do:'Negate it: I don’t want to go home',hz:'ผมไม่อยากกลับบ้าน',py:'phǒm mâi yàak klàp bâan',en:'I don’t want to go home',note:'mâi goes before yàak: mâi yàak + verb.'}
+    ]},
+    {ch:3,title:'Time & Aspect',key:'Verbs never conjugate: กำลัง (-ing), จะ (will), แล้ว (already), เคย (ever).',drills:[
+      {id:'tg3a',base:['ผมกินข้าว','phǒm kin khâao','I eat'],do:'Make it right now: I am eating',hz:'ผมกำลังกินข้าว',py:'phǒm kam-lang kin khâao',en:'I am eating right now',note:'kam-lang before the verb = happening right now.'},
+      {id:'tg3b',base:['ผมไปสนามบิน','phǒm pai sà-nǎam-bin','I go to the airport'],do:'Make it future: I will go to the airport',hz:'ผมจะไปสนามบิน',py:'phǒm jà pai sà-nǎam-bin',en:'I will go to the airport',note:'jà before the verb marks future.'},
+      {id:'tg3c',base:['ผมกินข้าว','phǒm kin khâao','I eat'],do:'Mark it done: I already ate',hz:'ผมกินข้าวแล้ว',py:'phǒm kin khâao lɛ́ɛo',en:'I already ate',note:'lɛ́ɛo at the end marks completed or new state.'},
+      {id:'tg3d',base:['คุณไปไทย','khun pai Thai','you go to Thailand'],do:'Ask: Have you ever been to Thailand?',hz:'คุณเคยไปไทยไหม',py:'khun khəəi pai Thai mǎi',en:'Have you ever been to Thailand?',note:'khəəi before the verb = have ever experienced.'}
+    ]},
+    {ch:4,title:'Classifiers & Ordering',key:'Noun + number + classifier (or noun + classifier + นี้/นั้น).',drills:[
+      {id:'tg4a',base:['น้ำ / สองแก้ว','náam / sɔ̌ɔng kɛ̂ɛo','water / two glasses'],do:'Order politely with ขอ: Two glasses of water please',hz:'ขอน้ำสองแก้ว',py:'khɔ̌ɔ náam sɔ̌ɔng kɛ̂ɛo',en:'Two glasses of water, please',note:'khɔ̌ɔ + item + number + classifier.'},
+      {id:'tg4b',base:['แมว / ตัว','mɛɛo / tua','cat / classifier'],do:'Point at it: This cat is cute',hz:'แมวตัวนี้น่ารัก',py:'mɛɛo tua níi nâa-rák',en:'This cat is cute',note:'Noun + classifier (tua for animals) + níi.'},
+      {id:'tg4c',base:['คน / กี่','khon / kìi','person / how many'],do:'Ask at a restaurant: How many people?',hz:'กี่คนครับ',py:'kìi khon khráp',en:'How many people?',note:'kìi + classifier asks “how many?”.'},
+      {id:'tg4d',base:['กาแฟเย็น / หนึ่งแก้ว','kaa-fɛɛ yen / nʉ̀ng kɛ̂ɛo','iced coffee / one cup'],do:'Add “not sweet”: One iced coffee, not sweet',hz:'ขอกาแฟเย็นไม่หวานหนึ่งแก้ว',py:'khɔ̌ɔ kaa-fɛɛ yen mâi wǎan nʉ̀ng kɛ̂ɛo',en:'One unsweetened iced coffee, please',note:'Descriptions (yen, mâi wǎan) follow the noun.'}
+    ]},
+    {ch:5,title:'Describing & Comparing',key:'Adjective + มาก (very), กว่า (more than), ที่สุด (most).',drills:[
+      {id:'tg5a',base:['ที่นี่สวย','thîi-nîi sǔai','here is pretty'],do:'Boost it: It’s very pretty here',hz:'ที่นี่สวยมาก',py:'thîi-nîi sǔai mâak',en:'It’s very pretty here',note:'mâak (very) goes AFTER the adjective.'},
+      {id:'tg5b',base:['รถไฟเร็ว / รถ','rót-fai reo / rót','train fast / car'],do:'Compare: The train is faster than a car',hz:'รถไฟเร็วกว่ารถ',py:'rót-fai reo kwàa rót',en:'The train is faster than a car',note:'A + adjective + kwàa + B.'},
+      {id:'tg5c',base:['ร้านนี้อร่อย','ráan níi à-rɔ̀i','this shop is tasty'],do:'Superlative: This shop is the tastiest',hz:'ร้านนี้อร่อยที่สุด',py:'ráan níi à-rɔ̀i thîi-sùt',en:'This shop is the most delicious',note:'Adjective + thîi-sùt = the most.'},
+      {id:'tg5d',base:['วันนี้อากาศร้อน','wan-níi aa-kàat rɔ́ɔn','today is hot'],do:'Soften it: Today isn’t very hot (ไม่ค่อย)',hz:'วันนี้อากาศไม่ค่อยร้อน',py:'wan-níi aa-kàat mâi khɔ̂i rɔ́ɔn',en:'Today isn’t very hot',note:'mâi khɔ̂i before an adjective = not very / not really.'}
+    ]},
+    {ch:6,title:'Can, Must & Connectors',key:'ได้ (can) goes at the end. ต้อง (must) before the verb. เพราะ (because), แต่ (but).',drills:[
+      {id:'tg6a',base:['พูดไทย','phûut Thai','speak Thai'],do:'Say: I can speak a little Thai',hz:'ผมพูดไทยได้นิดหน่อย',py:'phǒm phûut Thai dâi nít-nɔ̀i',en:'I can speak a little Thai',note:'dâi (can) comes AFTER the verb phrase.'},
+      {id:'tg6b',base:['ผมไปสนามบิน','phǒm pai sà-nǎam-bin','I go to the airport'],do:'Add must: I have to go to the airport',hz:'ผมต้องไปสนามบิน',py:'phǒm tɔ̂ng pai sà-nǎam-bin',en:'I have to go to the airport',note:'tɔ̂ng (must / have to) sits right before the verb.'},
+      {id:'tg6c',base:['แพง / อร่อย','phɛɛng / à-rɔ̀i','expensive / delicious'],do:'Contrast with แต่: Expensive, but delicious',hz:'แพงแต่อร่อย',py:'phɛɛng tɛ̀ɛ à-rɔ̀i',en:'Expensive, but delicious',note:'tɛ̀ɛ links two contrasting qualities cleanly.'},
+      {id:'tg6d',base:['ผมนอน / เหนื่อย','phǒm nɔɔn / nʉ̀ai','I sleep / tired'],do:'Give the reason with เพราะ: I’m sleeping because I’m tired',hz:'ผมจะนอนเพราะเหนื่อย',py:'phǒm jà nɔɔn phráw nʉ̀ai',en:'I’m going to sleep because I’m tired',note:'phráw (because) introduces the reason clause.'}
+    ]}
+  ]
+};
+
+// Greek (el-GR) pack for Say It First: 120 spoken words & phrases (24 days x 5) + 6 grammar chapters (24 drills).
+// Romanization: clear stressed Latin syllables with acute accent on the stressed vowel and hyphens within words.
+var LANG_PACKS = LANG_PACKS || {};
+LANG_PACKS['el-GR'] = {
+  name: 'Greek',
+  scriptName: 'Greek script',
+  voiceHint: 'Greek (Greece)',
+  manifest: 'audio/manifest-el.json',
+  audioDir: 'audio/el/',
+  deck: [
+    // Day 1: First words
+    {id:'el_yiasou',hz:'γεια σου',py:'yá sou',en:'hello, hi (informal)',pic:'👋🙂',cue:'You meet a friend or café server casually. Greet them.',ex:['Γεια σου, τι κάνεις;','Yá sou, ti ká-nis?','Hi, how are you?'],tip:'Stress on yá. For polite or plural “hello”, say yá sas (γεια σας).'},
+    {id:'el_efharisto',art:'xiexie',hz:'ευχαριστώ',py:'ef-ha-ri-stó',en:'thank you',pic:'🎁',cue:'Someone hands you a coffee. Thank them.',ex:['Ευχαριστώ πολύ!','Ef-ha-ri-stó po-lí!','Thank you very much!'],tip:'Stress the final -stó. The ευ sounds like “ef” before h.'},
+    {id:'el_parakalo',art:'bukeqi',hz:'παρακαλώ',py:'pa-ra-ka-ló',en:'you’re welcome; please',pic:'🙏',cue:'Someone thanks you. Answer them warmly.',hear:'Ευχαριστώ πολύ!',ex:['Ευχαριστώ! Παρακαλώ!','Ef-ha-ri-stó! Pa-ra-ka-ló!','Thanks! You’re welcome!'],tip:'Stress the last syllable -ló. Works for both “please” and “you’re welcome”.'},
+    {id:'el_signomi',art:'duibuqi',hz:'συγγνώμη',py:'si-gnó-mi',en:'sorry, excuse me',pic:'🫢',cue:'You bump someone’s arm on the bus. Apologise.',ex:['Συγγνώμη, δεν κατάλαβα.','Si-gnó-mi, den ka-tá-la-va.','Sorry, I didn’t understand.'],tip:'Stress the middle -gnó-. Used for “sorry” and getting attention.'},
+    {id:'el_denpirazi',art:'meiguanxi',hz:'δεν πειράζει',py:'den pi-rá-zi',en:'no problem, it doesn’t matter',pic:'🙂',cue:'Someone apologises to you. Tell them it’s completely fine.',hear:'Συγγνώμη!',ex:['Δεν πειράζει, όλα καλά.','Den pi-rá-zi, ó-la ka-lá.','No problem, all good.'],tip:'δ is a soft “th” like in “this”. Stress on -rá-.'},
+
+    // Day 2: Polite essentials
+    {id:'el_mesinhorite',art:'qingwen',hz:'με συγχωρείτε',py:'me sin-ho-rí-te',en:'excuse me (polite)',pic:'🙋',cue:'You want to ask a stranger for directions politely. How do you start?',ex:['Με συγχωρείτε, πού είναι το μετρό;','Me sin-ho-rí-te, pou í-ne to me-tró?','Excuse me, where is the metro?'],tip:'Stress on -rí-. More formal and polite than si-gnó-mi.'},
+    {id:'el_adio',art:'zaijian',hz:'αντίο',py:'a-dí-o',en:'goodbye',pic:'👋',cue:'You are parting ways. Say goodbye.',ex:['Αντίο, τα λέμε αύριο!','A-dí-o, ta lé-me áv-ri-o!','Goodbye, see you tomorrow!'],tip:'ντ together sounds like “d” (or “nd”). Stress on -dí-. Casually people also say yá sou!'},
+    {id:'el_ne',hz:'ναι',py:'ne',en:'yes',pic:'✅',cue:'Careful — this short word sounds like “no” in English, but means YES!',ex:['Ναι, παρακαλώ.','Ne, pa-ra-ka-ló.','Yes, please.'],tip:'Classic Greek trap: ne = YES! Don’t nod yes and say ó-hi.'},
+    {id:'el_ohi',hz:'όχι',py:'ó-hi',en:'no',pic:'🙅',cue:'Politely decline an offer with the word for “no”.',ex:['Όχι, ευχαριστώ.','Ó-hi, ef-ha-ri-stó.','No, thank you.'],tip:'Stress on ó, followed by a soft throaty h.'},
+    {id:'el_kalimera',hz:'καλημέρα',py:'ka-li-mé-ra',en:'good morning',pic:'🌅',cue:'Greet the baker in the morning.',ex:['Καλημέρα σας!','Ka-li-mé-ra sas!','Good morning to you!'],tip:'Literally “good day” (used until noon). Stress on -mé-.'},
+
+    // Day 3: Rescue phrases
+    {id:'el_denkatalaveno',hz:'δεν καταλαβαίνω',py:'den ka-ta-la-vé-no',en:'I don’t understand',pic:'👂😵‍💫',cue:'Someone speaks rapid Greek to you. Tell them you can’t follow.',hear:'Μήπως ξέρετε τι ώρα φεύγει το επόμενο πλοίο;',ex:['Συγγνώμη, δεν καταλαβαίνω.','Si-gnó-mi, den ka-ta-la-vé-no.','Sorry, I don’t understand.'],tip:'Stress on -vé-. To say “I didn’t catch that” (past): den ka-tá-la-va.'},
+    {id:'el_pioarga',hz:'πιο αργά παρακαλώ',py:'pió ar-gá pa-ra-ka-ló',en:'slower, please',pic:'🐢🗣️',cue:'They are talking too fast. Ask them to slow down.',hear:'Από πού είστε και πόσες μέρες θα μείνετε στην Ελλάδα;',ex:['Μιλάτε πιο αργά, παρακαλώ.','Mi-lá-te pió ar-gá, pa-ra-ka-ló.','Please speak more slowly.'],tip:'pió = more, ar-gá = slowly.'},
+    {id:'el_xana',hz:'ξανά παρακαλώ',py:'xa-ná pa-ra-ka-ló',en:'again, please',pic:'🔁🗣️',cue:'You missed a word. Ask them to repeat it.',ex:['Πείτε το ξανά, παρακαλώ.','Pí-te to xa-ná, pa-ra-ka-ló.','Say it again, please.'],tip:'xa-ná starts with “ks” and stresses the second syllable -ná.'},
+    {id:'el_tiineafto',hz:'τι είναι αυτό',py:'ti í-ne af-tó',en:'what is this?',pic:'📝❓',cue:'You see an unfamiliar Greek pastry. Point and ask what it is.',ex:['Τι είναι αυτό το γλυκό;','Ti í-ne af-tó to gli-kó?','What is this sweet?'],tip:'ει and αι both sound clean: í-ne (“is”), af-tó (“this”).'},
+    {id:'el_ligo',hz:'λίγο',py:'lí-go',en:'a little',pic:'🤏',cue:'Someone asks if you speak Greek. Answer “just a little”.',hear:'Μιλάτε ελληνικά;',ex:['Μιλάω λίγο ελληνικά.','Mi-lá-o lí-go e-li-ni-ká.','I speak a little Greek.'],tip:'Stress on lí-. Very useful everywhere.'},
+
+    // Day 4: Wanting & choosing
+    {id:'el_thelo',hz:'θέλω',py:'thé-lo',en:'I want',pic:'👉✨',cue:'“I ___ a coffee.” Say the verb.',ex:['Θέλω έναν καφέ.','Thé-lo é-nan ka-fé.','I want a coffee.'],tip:'θ sounds like “th” in “think”. More polite: tha í-the-la (I would like).'},
+    {id:'el_denthelo',hz:'δεν θέλω',py:'den thé-lo',en:'I don’t want',pic:'🙅🍵',cue:'Tell someone you don’t want any.',ex:['Δεν θέλω ζάχαρη.','Den thé-lo zá-ha-ri.','I don’t want sugar.'],tip:'Just put den right in front of the verb.'},
+    {id:'el_mouaresi',hz:'μου αρέσει',py:'mou a-ré-si',en:'I like (it)',pic:'😊❤️',cue:'“I ___ Greece!” Say “it pleases me”.',ex:['Μου αρέσει πολύ η Αθήνα.','Mou a-ré-si po-lí i A-thí-na.','I really like Athens.'],tip:'Literally “to me it pleases”. For plural things: mou a-ré-soun.'},
+    {id:'el_afto',hz:'αυτό',py:'af-tó',en:'this one (neuter)',pic:'👇🍎',cue:'Point at the pastry right in front of you. “I want ___.”',ex:['Θέλω αυτό, παρακαλώ.','Thé-lo af-tó, pa-ra-ka-ló.','I want this one, please.'],tip:'αυ sounds like “af” before t. Stress on -tó.'},
+    {id:'el_ekino',hz:'εκείνο',py:'e-kí-no',en:'that one (neuter)',pic:'👉　　🍎',cue:'Point at the item further down the counter. “___.”',ex:['Όχι αυτό, εκείνο.','Ó-hi af-tó, e-kí-no.','Not this one, that one.'],tip:'Stress the middle -kí-.'},
+
+    // Day 5: Everyday drinks
+    {id:'el_nero',art:'shui',hz:'νερό',py:'ne-ró',en:'water',pic:'💧',cue:'Name it. First thing served at every Greek taverna.',ex:['Ένα μπουκάλι νερό, παρακαλώ.','É-na bou-ká-li ne-ró, pa-ra-ka-ló.','A bottle of water, please.'],tip:'Stress on -ró. Cold water is krí-o ne-ró.'},
+    {id:'el_tsai',art:'cha',hz:'τσάι',py:'tsá-i',en:'tea',pic:'🍵',cue:'Name this drink.',ex:['Θα ήθελα ένα τσάι.','Tha í-the-la é-na tsá-i.','I would like a tea.'],tip:'Two quick syllables, stress on tsá-.'},
+    {id:'el_kafes',hz:'καφές',py:'ka-fés',en:'coffee',pic:'☕',cue:'Greece’s favourite daily ritual.',ex:['Έναν ελληνικό καφέ, παρακαλώ.','É-nan e-li-ni-kó ka-fé, pa-ra-ka-ló.','One Greek coffee, please.'],tip:'Stress on -fés. Drops the -s when ordered as an object (é-nan ka-fé).'},
+    {id:'el_gala',art:'niunai',hz:'γάλα',py:'gá-la',en:'milk',pic:'🥛',cue:'Name this drink.',ex:['Καφέ με λίγο γάλα.','Ka-fé me lí-go gá-la.','Coffee with a little milk.'],tip:'Stress on gá-. Smooth soft g sound.'},
+    {id:'el_potiri',art:'beizi',hz:'ποτήρι',py:'po-tí-ri',en:'glass, cup',pic:'🥤',cue:'Name the glass you drink from.',ex:['Ένα ποτήρι νερό, παρακαλώ.','É-na po-tí-ri ne-ró, pa-ra-ka-ló.','A glass of water, please.'],tip:'Stress on -tí-. For a coffee cup, people also say fli-tzá-ni.'},
+
+    // Day 6: Cold drinks & bar
+    {id:'el_bira',art:'pijiu',hz:'μπύρα',py:'bí-ra',en:'beer',pic:'🍺',cue:'Name this cold drink.',ex:['Μία κρύα μπύρα, παρακαλώ.','Mí-a krí-a bí-ra, pa-ra-ka-ló.','One cold beer, please.'],tip:'μπ at the start sounds like “b”. Stress on bí-.'},
+    {id:'el_kola',art:'kele',hz:'κόλα',py:'kó-la',en:'cola',pic:'🥤',cue:'Name this dark fizzy drink.',ex:['Μία κόλα με πάγο.','Mí-a kó-la me pá-go.','One cola with ice.'],tip:'Stress on kó-.'},
+    {id:'el_anapsiktiko',art:'qishui',hz:'αναψυκτικό',py:'a-na-psi-kti-kó',en:'soft drink, soda',pic:'🫧🥤',cue:'Menu category for any fizzy soft drink.',ex:['Έχετε αναψυκτικά;','É-he-te a-na-psi-kti-ká?','Do you have soft drinks?'],tip:'Stress on the final -kó.'},
+    {id:'el_anthrakouho',art:'qipaoshui',hz:'ανθρακούχο νερό',py:'an-thra-koú-ho ne-ró',en:'sparkling water',pic:'✨💧',cue:'Water with bubbles at a restaurant.',ex:['Θέλω ανθρακούχο νερό.','Thé-lo an-thra-koú-ho ne-ró.','I want sparkling water.'],tip:'Stress on -koú-. Still water is a-pló ne-ró.'},
+    {id:'el_soda',art:'sudashui',hz:'σόδα',py:'só-da',en:'soda water, club soda',pic:'🫧',cue:'Plain carbonated soda water.',ex:['Μία σόδα με λεμόνι.','Mí-a só-da me le-mó-ni.','A soda water with lemon.'],tip:'Stress on só-. Soft d sound.'},
+
+    // Day 7: Staples & dishes
+    {id:'el_rizi',art:'mifan',hz:'ρύζι',py:'rí-zi',en:'rice',pic:'🍚',cue:'Name this staple grain.',ex:['Κοτόπουλο με ρύζι.','Ko-tó-pou-lo me rí-zi.','Chicken with rice.'],tip:'Stress on rí-. Greek υ sounds just like “ee”.'},
+    {id:'el_zimarika',art:'jiaozi',hz:'πιτάκια',py:'pi-tá-ki-a',en:'savory dumplings, little pies',pic:'🥟',cue:'Bite-sized filled dough pockets (like cheese or spinach pies).',ex:['Τα πιτάκια είναι ζεστά.','Ta pi-tá-ki-a í-ne ze-stá.','The little pies are warm.'],tip:'Stress on -tá-. Diminutive of píta!'},
+    {id:'el_psomi',art:'baozi',hz:'ψωμί',py:'pso-mí',en:'bread, roll',pic:'🥯',cue:'Fresh warm bread served at every Greek meal.',ex:['Λίγο ψωμί ακόμα, παρακαλώ.','Lí-go pso-mí a-kó-ma, pa-ra-ka-ló.','A little more bread, please.'],tip:'Starts with “ps” (like “lips”), stress on -mí.'},
+    {id:'el_salata',hz:'σαλάτα',py:'sa-lá-ta',en:'salad',pic:'🥗',cue:'Essential Greek table starter.',ex:['Μία χωριάτικη σαλάτα.','Mí-a ho-ri-á-ti-ki sa-lá-ta.','One Greek village salad.'],tip:'Stress on -lá-. ho-ri-á-ti-ki = classic Greek salad.'},
+    {id:'el_psari',hz:'ψάρι',py:'psá-ri',en:'fish',pic:'🐟',cue:'Fresh seafood by the Aegean.',ex:['Έχετε φρέσκο ψάρι;','É-he-te fré-sko psá-ri?','Do you have fresh fish?'],tip:'Starts with “ps”, stress on psá-.'},
+
+    // Day 8: Fruit & sweets
+    {id:'el_milo',art:'pingguo',hz:'μήλο',py:'mí-lo',en:'apple',pic:'🍎',cue:'Name this fruit.',ex:['Ένα κόκκινο μήλο.','É-na kó-ki-no mí-lo.','One red apple.'],tip:'Stress on mí-.'},
+    {id:'el_frouta',art:'shuiguo',hz:'φρούτα',py:'froú-ta',en:'fruit (plural)',pic:'🍉🍇',cue:'Fresh produce at the street market.',ex:['Μου αρέσουν τα φρούτα.','Mou a-ré-soun ta froú-ta.','I like fruit.'],tip:'Stress on froú-. Singular is to froú-to.'},
+    {id:'el_sokolata',art:'qiaokeli',hz:'σοκολάτα',py:'so-ko-lá-ta',en:'chocolate',pic:'🍫',cue:'Name this sweet treat.',ex:['Παγωτό σοκολάτα, παρακαλώ.','Pa-go-tó so-ko-lá-ta, pa-ra-ka-ló.','Chocolate ice cream, please.'],tip:'Stress on -lá-.'},
+    {id:'el_zahari',hz:'ζάχαρη',py:'zá-ha-ri',en:'sugar',pic:'🍯',cue:'Tell the barista whether you want it in your coffee.',ex:['Χωρίς ζάχαρη, παρακαλώ.','Ho-rís zá-ha-ri, pa-ra-ka-ló.','Without sugar, please.'],tip:'Stress the first syllable zá-.'},
+    {id:'el_pagos',hz:'πάγος',py:'pá-gos',en:'ice',pic:'🧊',cue:'You want your drink chilled. Name what goes in it.',ex:['Με λίγο πάγο, παρακαλώ.','Me lí-go pá-go, pa-ra-ka-ló.','With a little ice, please.'],tip:'Stress on pá-. Drops -s after me (with): me pá-go.'},
+
+    // Day 9: At the table
+    {id:'el_nostimo',hz:'νόστιμο',py:'nó-sti-mo',en:'delicious, tasty',pic:'😋🍽️',cue:'The dish is wonderful. Compliment the food!',ex:['Είναι πολύ νόστιμο!','Í-ne po-lí nó-sti-mo!','It is very delicious!'],tip:'Stress on the first syllable nó-.'},
+    {id:'el_zesto',hz:'ζεστό',py:'ze-stó',en:'hot, warm',pic:'♨️',cue:'Describe hot soup or warm bread.',ex:['Το φαγητό είναι ζεστό.','To fa-yi-tó í-ne ze-stó.','The food is hot.'],tip:'Stress on -stó. Opposite is krí-o (cold).'},
+    {id:'el_pinao',hz:'πεινάω',py:'pi-ná-o',en:'I’m hungry',pic:'🍽️😋',cue:'Your stomach is rumbling. Tell your friend.',ex:['Πεινάω πολύ τώρα.','Pi-ná-o po-lí tó-ra.','I’m really hungry now.'],tip:'Stress on -ná-. Includes “I” in the verb ending -o.'},
+    {id:'el_dipsao',hz:'διψάω',py:'di-psá-o',en:'I’m thirsty',pic:'💧😋',cue:'It’s a sunny afternoon and you need water.',ex:['Διψάω, θέλω νερό.','Di-psá-o, thé-lo ne-ró.','I’m thirsty, I want water.'],tip:'Soft d, stress on -psá-.'},
+    {id:'el_logariasmos',hz:'τον λογαριασμό',py:'ton lo-ga-ri-a-zmó',en:'the bill, please',pic:'🧾',cue:'You finished dinner and want to pay. Ask the waiter.',ex:['Τον λογαριασμό, παρακαλώ.','Ton lo-ga-ri-a-zmó, pa-ra-ka-ló.','The bill, please.'],tip:'Stress on the final -zmó. σ before μ sounds like “z”.'},
+
+    // Day 10: Numbers 1-5
+    {id:'el_ena',hz:'ένα',py:'é-na',en:'one',dots:1,cue:'How many dots?',ex:['Ένα νερό, παρακαλώ.','É-na ne-ró, pa-ra-ka-ló.','One water, please.'],tip:'Stress on é-. For masculine nouns: é-nas; feminine: mí-a.'},
+    {id:'el_dio',hz:'δύο',py:'dí-o',en:'two',dots:2,cue:'How many dots?',ex:['Δύο καφέδες, παρακαλώ.','Dí-o ka-fé-des, pa-ra-ka-ló.','Two coffees, please.'],tip:'Stress on dí-. Often pronounced dío quickly.'},
+    {id:'el_tria',hz:'τρία',py:'trí-a',en:'three',dots:3,cue:'How many dots?',ex:['Τρία ευρώ.','Trí-a ev-ró.','Three euros.'],tip:'Stress on trí-. For people (masc/fem): tris.'},
+    {id:'el_tesera',hz:'τέσσερα',py:'té-se-ra',en:'four',dots:4,cue:'How many dots?',ex:['Τέσσερα άτομα.','Té-se-ra á-to-ma.','Four people.'],tip:'Stress on the first syllable té-.'},
+    {id:'el_pede',hz:'πέντε',py:'pé-de',en:'five',dots:5,cue:'How many dots?',ex:['Σε πέντε λεπτά.','Se pé-de le-ptá.','In five minutes.'],tip:'ντ sounds like “d” (or “nd”). Stress on pé-.'},
+
+    // Day 11: Numbers 6-10
+    {id:'el_exi',hz:'έξι',py:'é-xi',en:'six',dots:6,cue:'How many dots?',ex:['Στις έξι η ώρα.','Stis é-xi i ó-ra.','At six o’clock.'],tip:'Stress on é-, x sounds like “ks”.'},
+    {id:'el_epta',hz:'εφτά',py:'ef-tá',en:'seven',dots:7,cue:'How many dots?',ex:['Εφτά μέρες.','Ef-tá mé-res.','Seven days.'],tip:'Stress on -tá. Formal spelling is ep-tá; everyday speech says ef-tá.'},
+    {id:'el_ohto',hz:'οχτώ',py:'o-htó',en:'eight',dots:8,cue:'How many dots?',ex:['Οχτώ ευρώ.','O-htó ev-ró.','Eight euros.'],tip:'Stress on -htó. Also spelled o-któ.'},
+    {id:'el_enea',hz:'εννιά',py:'e-ni-á',en:'nine',dots:9,cue:'How many dots?',ex:['Στις εννιά το βράδυ.','Stis e-ni-á to vrá-di.','At nine in the evening.'],tip:'Stress on -á. Everyday spoken form of e-né-a.'},
+    {id:'el_deka',hz:'δέκα',py:'dé-ka',en:'ten',dots:10,cue:'How many dots?',ex:['Δέκα ευρώ.','Dé-ka ev-ró.','Ten euros.'],tip:'Soft d, stress on dé-.'},
+
+    // Day 12: Big numbers & zero
+    {id:'el_miden',hz:'μηδέν',py:'mi-dén',en:'zero',pic:'0️⃣',cue:'Say the number zero.',ex:['Μηδέν βαθμοί.','Mi-dén vath-mí.','Zero degrees.'],tip:'Stress on -dén.'},
+    {id:'el_ikosi',hz:'είκοσι',py:'í-ko-si',en:'twenty',pic:'20',cue:'Say this number.',ex:['Είκοσι ευρώ.','Í-ko-si ev-ró.','Twenty euros.'],tip:'Stress on the first syllable í-.'},
+    {id:'el_penida',hz:'πενήντα',py:'pe-ní-da',en:'fifty',pic:'50',cue:'Say this number.',ex:['Πενήντα ευρώ.','Pe-ní-da ev-ró.','Fifty euros.'],tip:'Stress on -ní-.'},
+    {id:'el_ekato',hz:'εκατό',py:'e-ka-tó',en:'one hundred',pic:'💯',cue:'Say the number on the sign.',ex:['Εκατό μέτρα.','E-ka-tó mé-tra.','One hundred meters.'],tip:'Stress on -tó.'},
+    {id:'el_hilia',hz:'χίλια',py:'hí-li-a',en:'one thousand',pic:'1000',cue:'Say this number.',ex:['Χίλια ευχαριστώ!','Hí-li-a ef-ha-ri-stó!','A thousand thanks!'],tip:'Stress on hí-.'},
+
+    // Day 13: Shopping & prices
+    {id:'el_posokani',hz:'πόσο κάνει',py:'pó-so ká-ni',en:'how much does it cost?',pic:'🏷️❓',cue:'You pick up a bottle of olive oil and ask the price.',ex:['Πόσο κάνει αυτό;','Pó-so ká-ni af-tó?','How much is this?'],tip:'Literally “how much does it make?”. For plural items: pó-so ká-noun.'},
+    {id:'el_lefta',hz:'λεφτά',py:'lef-tá',en:'money (everyday)',pic:'💶',cue:'The everyday Greek word for money.',ex:['Δεν έχω λεφτά πάνω μου.','Den é-ho lef-tá pá-no mou.','I don’t have money on me.'],tip:'Stress on -tá. Formal word is hrí-ma-ta.'},
+    {id:'el_akrivo',hz:'ακριβό',py:'a-kri-vó',en:'expensive',pic:'💸',cue:'The souvenir is overpriced. Describe it.',ex:['Είναι πολύ ακριβό.','Í-ne po-lí a-kri-vó.','It’s very expensive.'],tip:'Stress on -vó.'},
+    {id:'el_ftino',hz:'φτηνό',py:'fti-nó',en:'cheap',pic:'🏷️⬇️',cue:'A great bargain! Describe the price.',ex:['Είναι καλό και φτηνό.','Í-ne ka-ló ke fti-nó.','It’s good and cheap.'],tip:'Stress on -nó. Opposite of a-kri-vó.'},
+    {id:'el_agorazo',hz:'αγοράζω',py:'a-go-rá-zo',en:'I buy',pic:'🛍️',cue:'“I’m ___ing fruit at the market.”',ex:['Αγοράζω φρούτα.','A-go-rá-zo froú-ta.','I buy fruit.'],tip:'Stress on -rá-.'},
+
+    // Day 14: Pronouns
+    {id:'el_ego',hz:'εγώ',py:'e-gó',en:'I, me',pic:'🙋',cue:'Point at yourself for emphasis: “I”.',ex:['Εγώ είμαι από εδώ.','E-gó í-me a-pó e-dó.','I am from here.'],tip:'Stress on -gó. Often dropped since verb endings already show who!'},
+    {id:'el_esi',hz:'εσύ',py:'e-sí',en:'you (singular)',pic:'👉🧑',cue:'Point at your friend: “And ___?”',ex:['Καλά, εσύ;','Ka-lá, e-sí?','Good, and you?'],tip:'Stress on -sí.'},
+    {id:'el_aftos',hz:'αυτός',py:'af-tós',en:'he; this (masc.)',pic:'👨',cue:'Point at a man: “He is my friend.”',ex:['Αυτός είναι ο φίλος μου.','Af-tós í-ne o fí-los mou.','He is my friend.'],tip:'Feminine is af-tí (“she”), neuter is af-tó (“it / this”).'},
+    {id:'el_emis',hz:'εμείς',py:'e-mís',en:'we',pic:'👫',cue:'You and your friends together: “we”.',ex:['Εμείς πάμε τώρα.','E-mís pá-me tó-ra.','We’re going now.'],tip:'Stress on -mís.'},
+    {id:'el_afti',hz:'αυτοί',py:'af-tí',en:'they',pic:'👥➡️',cue:'Talk about that group over there.',ex:['Αυτοί είναι φίλοι μου.','Af-tí í-ne fí-li mou.','They are my friends.'],tip:'οι sounds like “ee”. Stress on -tí.'},
+
+    // Day 15: Family & friends
+    {id:'el_mama',hz:'μαμά',py:'ma-má',en:'mom',pic:'👩',cue:'Call out to your mother.',ex:['Αυτή είναι η μαμά μου.','Af-tí í-ne i ma-má mou.','This is my mom.'],tip:'Stress on the second syllable -má.'},
+    {id:'el_babas',hz:'μπαμπάς',py:'ba-bás',en:'dad',pic:'👨',cue:'Introduce your father.',ex:['Ο μπαμπάς μου μένει εδώ.','O ba-bás mou mé-ni e-dó.','My dad lives here.'],tip:'μπ sounds like “b”. Stress on -bás.'},
+    {id:'el_filos',hz:'φίλος',py:'fí-los',en:'friend (male)',pic:'🧑‍🤝‍🧑',cue:'Introduce your buddy.',ex:['Είναι καλός μου φίλος.','Í-ne ka-lós mou fí-los.','He’s a good friend of mine.'],tip:'Stress on fí-. Female friend is fí-li (φίλη).'},
+    {id:'el_pedi',hz:'παιδί',py:'pe-dí',en:'child, kid',pic:'🧒',cue:'Name a young child.',ex:['Έχω ένα παιδί.','É-ho é-na pe-dí.','I have one child.'],tip:'αι sounds like “e”. Stress on -dí.'},
+    {id:'el_onoma',hz:'όνομα',py:'ó-no-ma',en:'name',pic:'📛',cue:'What goes on a reservation list.',ex:['Ποιο είναι το όνομά σου;','Pió í-ne to ó-no-má sou?','What is your name?'],tip:'Stress on ó-. Casual way to ask: pos se lé-ne?'},
+
+    // Day 16: Home & pets
+    {id:'el_spiti',art:'home',hz:'σπίτι',py:'spí-ti',en:'home, house',pic:'🏠',cue:'Where you live.',ex:['Πάω σπίτι τώρα.','Pá-o spí-ti tó-ra.','I’m going home now.'],tip:'Stress on spí-.'},
+    {id:'el_gata',art:'mao',hz:'γάτα',py:'gá-ta',en:'cat',pic:'🐱',cue:'You see one sunbathing on every Greek island step!',ex:['Τι όμορφη γάτα!','Ti ó-mor-fi gá-ta!','What a pretty cat!'],tip:'Stress on gá-.'},
+    {id:'el_skilos',art:'gou',hz:'σκύλος',py:'skí-los',en:'dog',pic:'🐶',cue:'Name this animal.',ex:['Ο σκύλος είναι φιλικός.','O skí-los í-ne fi-li-kós.','The dog is friendly.'],tip:'Stress on skí-.'},
+    {id:'el_domatio',hz:'δωμάτιο',py:'do-má-ti-o',en:'room',pic:'🚪🛏️',cue:'What you book at a hotel.',ex:['Έχω κλείσει ένα δωμάτιο.','É-ho klí-si é-na do-má-ti-o.','I have booked a room.'],tip:'Stress on -má-.'},
+    {id:'el_rouha',art:'yifu',hz:'ρούχα',py:'roú-ha',en:'clothes',pic:'👕👖',cue:'One word for shirts, pants, and dresses.',ex:['Θέλω να αγοράσω ρούχα.','Thé-lo na a-go-rá-so roú-ha.','I want to buy clothes.'],tip:'Stress on roú-, soft h.'},
+
+    // Day 17: Daily objects
+    {id:'el_tilefono',art:'dianhua',hz:'τηλέφωνο',py:'ti-lé-fo-no',en:'phone',pic:'📱',cue:'Look familiar? English borrowed this word from Greek!',ex:['Πού είναι το τηλέφωνό μου;','Pou í-ne to ti-lé-fo-nó mou?','Where is my phone?'],tip:'Stress on -lé-. Literally “far-voice”.'},
+    {id:'el_tenia',art:'dianying',hz:'ταινία',py:'te-ní-a',en:'movie, film',pic:'🎬',cue:'What you watch at an outdoor summer cinema in Athens.',ex:['Είδα μια ωραία ταινία.','Í-da mi-a o-ré-a te-ní-a.','I watched a great movie.'],tip:'Stress on -ní-.'},
+    {id:'el_vivlio',hz:'βιβλίο',py:'vi-vlí-o',en:'book',pic:'📖',cue:'What you read on the ferry.',ex:['Διαβάζω ένα βιβλίο.','Di-a-vá-zo é-na vi-vlí-o.','I’m reading a book.'],tip:'β always sounds like “v”. Stress on -vlí-.'},
+    {id:'el_klidi',hz:'κλειδί',py:'kli-dí',en:'key',pic:'🔑',cue:'Unlocks your door.',ex:['Να το κλειδί σας.','Na to kli-dí sas.','Here is your key.'],tip:'Stress on -dí.'},
+    {id:'el_tsada',hz:'τσάντα',py:'tsá-da',en:'bag',pic:'🎒',cue:'What you carry over your shoulder.',ex:['Η τσάντα μου είναι βαριά.','I tsá-da mou í-ne va-ri-á.','My bag is heavy.'],tip:'Stress on tsá-.'},
+
+    // Day 18: Transport & places
+    {id:'el_aftokinito',art:'che',hz:'αυτοκίνητο',py:'af-to-kí-ni-to',en:'car',pic:'🚗',cue:'Literally “self-moving” — name this vehicle.',ex:['Έχουμε αυτοκίνητο.','É-hou-me af-to-kí-ni-to.','We have a car.'],tip:'Stress on -kí-. Short casual word: a-má-xi.'},
+    {id:'el_aeroplano',art:'feiji',hz:'αεροπλάνο',py:'a-e-ro-plá-no',en:'airplane',pic:'✈️',cue:'What flies you to Athens or Crete.',ex:['Το αεροπλάνο φεύγει στις έξι.','To a-e-ro-plá-no fév-yi stis é-xi.','The plane leaves at six.'],tip:'Stress on -plá-.'},
+    {id:'el_treno',hz:'τρένο',py:'tré-no',en:'train',pic:'🚆',cue:'Rides on rails between cities.',ex:['Πάμε με το τρένο.','Pá-me me to tré-no.','Let’s go by train.'],tip:'Stress on tré-.'},
+    {id:'el_xenodohio',hz:'ξενοδοχείο',py:'xe-no-do-hí-o',en:'hotel',pic:'🏨',cue:'Literally “guest-receiver”. Where you stay.',ex:['Το ξενοδοχείο είναι κοντά.','To xe-no-do-hí-o í-ne ko-dá.','The hotel is nearby.'],tip:'Stress on -hí-.'},
+    {id:'el_estiatorio',hz:'εστιατόριο',py:'e-sti-a-tó-ri-o',en:'restaurant',pic:'🍽️🏪',cue:'A sit-down restaurant (or say ta-vér-na for a classic Greek spot!).',ex:['Ένα καλό εστιατόριο.','É-na ka-ló e-sti-a-tó-ri-o.','A good restaurant.'],tip:'Stress on -tó-.'},
+
+    // Day 19: Directions
+    {id:'el_pou',hz:'πού',py:'pou',en:'where?',pic:'📍❓',cue:'You’re looking for the ferry port. Ask “where?”',ex:['Πού είναι το λιμάνι;','Pou í-ne to li-má-ni?','Where is the port?'],tip:'One syllable, sounds like “poo”.'},
+    {id:'el_edo',hz:'εδώ',py:'e-dó',en:'here',pic:'📍👇',cue:'Right at this spot.',ex:['Σταματήστε εδώ, παρακαλώ.','Sta-ma-tí-ste e-dó, pa-ra-ka-ló.','Stop here, please.'],tip:'Stress on -dó.'},
+    {id:'el_eki',hz:'εκεί',py:'e-kí',en:'there',pic:'📍👉',cue:'Point across the square: “Over ___.”',ex:['Είναι εκεί δεξιά.','Í-ne e-kí de-xi-á.','It’s over there on the right.'],tip:'Stress on -kí.'},
+    {id:'el_aristera',hz:'αριστερά',py:'a-ri-ste-rá',en:'left',pic:'⬅️',cue:'Turn ___ at the corner.',ex:['Στρίψτε αριστερά.','Stríp-ste a-ri-ste-rá.','Turn left.'],tip:'Stress on the final -rá.'},
+    {id:'el_dexia',hz:'δεξιά',py:'de-xi-á',en:'right',pic:'➡️',cue:'Turn ___ at the light.',ex:['Είναι δεξιά σας.','Í-ne de-xi-á sas.','It’s on your right.'],tip:'Stress on the final -á.'},
+
+    // Day 20: Useful places
+    {id:'el_toualeta',hz:'τουαλέτα',py:'tou-a-lé-ta',en:'bathroom, toilet',pic:'🚻',cue:'Essential café question: “Where is the ___?”',ex:['Πού είναι η τουαλέτα;','Pou í-ne i tou-a-lé-ta?','Where is the bathroom?'],tip:'Stress on -lé-.'},
+    {id:'el_nosokomio',hz:'νοσοκομείο',py:'no-so-ko-mí-o',en:'hospital',pic:'🏥',cue:'Where you go for medical help.',ex:['Πού είναι το νοσοκομείο;','Pou í-ne to no-so-ko-mí-o?','Where is the hospital?'],tip:'Stress on -mí-.'},
+    {id:'el_agora',hz:'αγορά',py:'a-go-rá',en:'market',pic:'🛒',cue:'Ancient and modern Greek word for the market.',ex:['Πάω στην αγορά.','Pá-o stin a-go-rá.','I’m going to the market.'],tip:'Stress on -rá.'},
+    {id:'el_aerodromio',hz:'αεροδρόμιο',py:'a-e-ro-dró-mi-o',en:'airport',pic:'🛫',cue:'Tell the taxi driver where your flight departs.',ex:['Στο αεροδρόμιο, παρακαλώ.','Sto a-e-ro-dró-mi-o, pa-ra-ka-ló.','To the airport, please.'],tip:'Stress on -dró-.'},
+    {id:'el_makria',hz:'μακριά',py:'ma-kri-á',en:'far',pic:'🛣️',cue:'Ask if the beach is ___ from here.',ex:['Είναι μακριά από εδώ;','Í-ne ma-kri-á a-pó e-dó?','Is it far from here?'],tip:'Stress on -á. Opposite is ko-dá (near).'},
+
+    // Day 21: Time
+    {id:'el_simera',hz:'σήμερα',py:'sí-me-ra',en:'today',pic:'📅',cue:'Not yesterday, not tomorrow. Which day?',ex:['Σήμερα έχει ήλιο.','Sí-me-ra é-hi í-li-o.','Today it’s sunny.'],tip:'Stress on the first syllable sí-.'},
+    {id:'el_avrio',hz:'αύριο',py:'áv-ri-o',en:'tomorrow',pic:'📅➡️',cue:'The day after today.',ex:['Τα λέμε αύριο!','Ta lé-me áv-ri-o!','See you tomorrow!'],tip:'αυ before r sounds like “av”. Stress on áv-.'},
+    {id:'el_htes',hz:'χτες',py:'htes',en:'yesterday',pic:'⬅️📅',cue:'The day before today.',ex:['Χτες πήγα στη θάλασσα.','Htes pí-ga sti thá-la-sa.','Yesterday I went to the sea.'],tip:'One crisp syllable. Also spelled hthes.'},
+    {id:'el_tora',hz:'τώρα',py:'tó-ra',en:'now',pic:'⏱️',cue:'At this very moment.',ex:['Φεύγουμε τώρα.','Fév-gou-me tó-ra.','We are leaving now.'],tip:'Stress on tó-.'},
+    {id:'el_tiora',hz:'τι ώρα είναι',py:'ti ó-ra í-ne',en:'what time is it?',pic:'🕒❓',cue:'You left your phone in your bag. Ask the time.',ex:['Συγγνώμη, τι ώρα είναι;','Si-gnó-mi, ti ó-ra í-ne?','Excuse me, what time is it?'],tip:'ó-ra = hour/time; í-ne = is.'},
+
+    // Day 22: Core actions
+    {id:'el_pao',hz:'πάω',py:'pá-o',en:'I go',pic:'🚶➡️',cue:'“I’m ___ing to the beach.”',ex:['Πάω στη θάλασσα.','Pá-o sti thá-la-sa.','I’m going to the beach.'],tip:'Stress on pá-. Short everyday form of pi-yé-no.'},
+    {id:'el_erhome',hz:'έρχομαι',py:'ér-ho-me',en:'I come, I’m coming',pic:'🚶⬅️',cue:'Your friend calls you over. Shout “I’m coming!”',ex:['Έρχομαι σε λίγο!','Ér-ho-me se lí-go!','I’m coming in a bit!'],tip:'Stress on ér-.'},
+    {id:'el_troo',hz:'τρώω',py:'tró-o',en:'I eat',pic:'🍽️',cue:'“I ___ fish.”',ex:['Δεν τρώω κρέας.','Den tró-o kré-as.','I don’t eat meat.'],tip:'Stress on tró-.'},
+    {id:'el_pino',hz:'πίνω',py:'pí-no',en:'I drink',pic:'🥤',cue:'“I ___ coffee every morning.”',ex:['Πίνω καφέ κάθε πρωί.','Pí-no ka-fé ká-the pro-í.','I drink coffee every morning.'],tip:'Stress on pí-.'},
+    {id:'el_kimame',hz:'κοιμάμαι',py:'ki-má-me',en:'I sleep',pic:'💤',cue:'Heading to bed early tonight.',ex:['Πάω να κοιμηθώ.','Pá-o na ki-mi-thó.','I’m going to sleep.'],tip:'Stress on -má-.'},
+
+    // Day 23: More actions
+    {id:'el_vlepo',hz:'βλέπω',py:'vlé-po',en:'I see, I watch',pic:'👀',cue:'“I ___ the sea from the window.”',ex:['Βλέπω τη θάλασσα.','Vlé-po ti thá-la-sa.','I see the sea.'],tip:'β = “v”, stress on vlé-.'},
+    {id:'el_milao',hz:'μιλάω',py:'mi-lá-o',en:'I speak',pic:'🗣️',cue:'“I ___ a little Greek.”',ex:['Μιλάτε αγγλικά;','Mi-lá-te an-gli-ká?','Do you speak English?'],tip:'Stress on -lá-. Polite “you speak”: mi-lá-te.'},
+    {id:'el_xero',hz:'ξέρω',py:'xé-ro',en:'I know',pic:'💡',cue:'“I don’t ___.” Say the verb.',ex:['Δεν ξέρω πού είναι.','Den xé-ro pou í-ne.','I don’t know where it is.'],tip:'Starts with “ks”, stress on xé-.'},
+    {id:'el_perimeno',hz:'περιμένω',py:'pe-ri-mé-no',en:'I wait',pic:'⏳',cue:'“I’m ___ing for a friend.”',ex:['Περίμενε λίγο!','Pe-rí-me-ne lí-go!','Wait a second!'],tip:'Stress on -mé-. Command “wait!”: pe-rí-me-ne.'},
+    {id:'el_voithia',hz:'βοήθεια',py:'vo-í-thi-a',en:'help',pic:'🤝',cue:'You need assistance. Say “help”.',ex:['Μπορείτε να με βοηθήσετε;','Bo-rí-te na me vo-i-thí-se-te?','Can you help me?'],tip:'Stress on -í-.'},
+
+    // Day 24: Feelings & describing
+    {id:'el_kala',hz:'καλά',py:'ka-lá',en:'good, well, fine',pic:'👍',cue:'Someone asks how you are. Answer “good!”',hear:'Τι κάνεις;',ex:['Καλά, ευχαριστώ!','Ka-lá, ef-ha-ri-stó!','Good, thank you!'],tip:'Stress on -lá. The standard reply to ti ká-nis?'},
+    {id:'el_kourazmenos',hz:'κουρασμένος',py:'kou-ra-zmé-nos',en:'tired',pic:'😮‍💨',cue:'After climbing up to the Acropolis, how do you feel?',ex:['Είμαι πολύ κουρασμένος.','Í-me po-lí kou-ra-zmé-nos.','I’m very tired.'],tip:'Stress on -zmé-. Women say kou-ra-zmé-ni (κουρασμένη).'},
+    {id:'el_zesti',hz:'ζέστη',py:'zé-sti',en:'heat, hot (weather)',pic:'☀️🔥',cue:'Describe the Greek summer afternoon.',ex:['Έχει πολύ ζέστη σήμερα.','É-hi po-lí zé-sti sí-me-ra.','It’s very hot today.'],tip:'Greek says “it has heat” (é-hi zé-sti). Stress on zé-.'},
+    {id:'el_krio',hz:'κρύο',py:'krí-o',en:'cold',pic:'🥶',cue:'Describe chilly weather or a cold drink.',ex:['Κάνει κρύο έξω.','Ká-ni krí-o é-xo.','It’s cold outside.'],tip:'Stress on krí-.'},
+    {id:'el_omorfo',hz:'όμορφο',py:'ó-mor-fo',en:'beautiful, lovely',pic:'✨🌸',cue:'You see a sunset over Santorini. Describe it!',ex:['Τι όμορφο μέρος!','Ti ó-mor-fo mé-ros!','What a beautiful place!'],tip:'Stress on the first syllable ó-.'}
+  ],
+  days: [
+    'First words', 'Polite essentials', 'Rescue phrases', 'Wanting & choosing',
+    'Everyday drinks', 'Cold drinks & bar', 'Staples & dishes', 'Fruit & sweets', 'At the table',
+    'Numbers 1–5', 'Numbers 6–10', 'Big numbers & zero', 'Shopping & prices',
+    'Pronouns', 'Family & friends', 'Home & pets', 'Daily objects',
+    'Transport & places', 'Directions', 'Useful places', 'Time',
+    'Core actions', 'More actions', 'Feelings & describing'
+  ],
+  packs: [
+    ['Starters & politeness', 1, 4],
+    ['Drinks & food', 5, 9],
+    ['Numbers & money', 10, 13],
+    ['People & home', 14, 17],
+    ['Getting around & time', 18, 21],
+    ['Everyday actions & feelings', 22, 24]
+  ],
+  grammar: [
+    {ch:1,title:'Statements & Questions',key:'Yes/no questions keep the exact same word order — just raise your voice! Greek uses ; as a question mark.',drills:[
+      {id:'eg1a',base:['Μιλάτε αγγλικά.','Mi-lá-te an-gli-ká.','You speak English.'],do:'Turn it into a question: Do you speak English?',hz:'Μιλάτε αγγλικά;',py:'Mi-lá-te an-gli-ká?',en:'Do you speak English?',note:'Exact same words, just lift your voice at the end.'},
+      {id:'eg1b',base:['Είναι μακριά.','Í-ne ma-kri-á.','It is far.'],do:'Ask: Is it far from here?',hz:'Είναι μακριά από εδώ;',py:'Í-ne ma-kri-á a-pó e-dó?',en:'Is it far from here?',note:'No helper “do/does” — statement + rising tone.'},
+      {id:'eg1c',base:['Το μετρό είναι εκεί.','To me-tró í-ne e-kí.','The metro is there.'],do:'Ask where: Where is the metro?',hz:'Πού είναι το μετρό;',py:'Pou í-ne to me-tró?',en:'Where is the metro?',note:'Question word (pou) comes first, then the verb.'},
+      {id:'eg1d',base:['Αυτό κάνει δέκα ευρώ.','Af-tó ká-ni dé-ka ev-ró.','This costs ten euros.'],do:'Ask the price: How much does this cost?',hz:'Πόσο κάνει αυτό;',py:'Pó-so ká-ni af-tó?',en:'How much does this cost?',note:'pó-so ká-ni + item.'}
+    ]},
+    {ch:2,title:'Negation & Wanting',key:'Put δεν (den) straight before any verb. θέλω να + verb = want to.',drills:[
+      {id:'eg2a',base:['Καταλαβαίνω.','Ka-ta-la-vé-no.','I understand.'],do:'Negate it: I don’t understand',hz:'Δεν καταλαβαίνω.',py:'Den ka-ta-la-vé-no.',en:'I don’t understand.',note:'den goes right before the verb.'},
+      {id:'eg2b',base:['Τρώω κρέας.','Tró-o kré-as.','I eat meat.'],do:'Negate it: I don’t eat meat',hz:'Δεν τρώω κρέας.',py:'Den tró-o kré-as.',en:'I don’t eat meat.',note:'Drop “I” (e-gó) — the -o ending already says “I”.'},
+      {id:'eg2c',base:['Πίνω καφέ.','Pí-no ka-fé.','I drink coffee.'],do:'Add want to: I want to drink coffee',hz:'Θέλω να πιω καφέ.',py:'Thé-lo na pió ka-fé.',en:'I want to drink coffee.',note:'Greek has no infinitive: use thé-lo na + verb.'},
+      {id:'eg2d',base:['Θέλω ζάχαρη.','Thé-lo zá-ha-ri.','I want sugar.'],do:'Negate it: I don’t want sugar',hz:'Δεν θέλω ζάχαρη.',py:'Den thé-lo zá-ha-ri.',en:'I don’t want sugar.',note:'den goes directly before thé-lo.'}
+    ]},
+    {ch:3,title:'Articles & Gender',key:'Every noun is masculine (ο / ένας), feminine (η / μία), or neuter (το / ένα).',drills:[
+      {id:'eg3a',base:['καφές (masc.)','ka-fés','coffee'],do:'Order one: One coffee, please',hz:'Έναν καφέ, παρακαλώ.',py:'É-nan ka-fé, pa-ra-ka-ló.',en:'One coffee, please.',note:'Masculine objects drop the final -s: é-nan ka-fé.'},
+      {id:'eg3b',base:['μπύρα (fem.)','bí-ra','beer'],do:'Order one cold beer',hz:'Μία κρύα μπύρα, παρακαλώ.',py:'Mí-a krí-a bí-ra, pa-ra-ka-ló.',en:'One cold beer, please.',note:'Feminine uses mí-a and the adjective matches (-a).'},
+      {id:'eg3c',base:['νερό (neut.)','ne-ró','water'],do:'Order one cold water',hz:'Ένα κρύο νερό, παρακαλώ.',py:'É-na krí-o ne-ró, pa-ra-ka-ló.',en:'One cold water, please.',note:'Neuter uses é-na and adjective ending -o.'},
+      {id:'eg3d',base:['το ξενοδοχείο','to xe-no-do-hí-o','the hotel'],do:'Say “to the hotel” (σε + το = στο)',hz:'Πάω στο ξενοδοχείο.',py:'Pá-o sto xe-no-do-hí-o.',en:'I’m going to the hotel.',note:'se + to fuses into sto (and se + tin = stin).'}
+    ]},
+    {ch:4,title:'Future & Ability',key:'Put θα (tha) before a verb for future. μπορώ να = I can.',drills:[
+      {id:'eg4a',base:['Πάμε αύριο.','Pá-me áv-ri-o.','We go tomorrow.'],do:'Make it future: We will go tomorrow',hz:'Θα πάμε αύριο.',py:'Tha pá-me áv-ri-o.',en:'We will go tomorrow.',note:'tha before the verb creates the future tense.'},
+      {id:'eg4b',base:['Θέλω έναν καφέ.','Thé-lo é-nan ka-fé.','I want a coffee.'],do:'Make it extra polite: I would like a coffee',hz:'Θα ήθελα έναν καφέ.',py:'Tha í-the-la é-nan ka-fé.',en:'I would like a coffee.',note:'tha í-the-la is the golden polite phrase in every shop.'},
+      {id:'eg4c',base:['Πληρώνω με κάρτα.','Pli-ró-no me kár-ta.','I pay by card.'],do:'Ask: Can I pay by card?',hz:'Μπορώ να πληρώσω με κάρτα;',py:'Bo-ró na pli-ró-so me kár-ta?',en:'Can I pay by card?',note:'bo-ró na + verb = can I ...?'},
+      {id:'eg4d',base:['Μένω εδώ.','Mé-no e-dó.','I stay here.'],do:'Future: I will stay here',hz:'Θα μείνω εδώ.',py:'Tha mí-no e-dó.',en:'I will stay here.',note:'tha + single-action future verb stem.'}
+    ]},
+    {ch:5,title:'Polite Requests & Everyday Phrases',key:'Μπορείτε να... (Can you polite?), με (with), χωρίς (without), μου (my).',drills:[
+      {id:'eg5a',base:['Με βοηθάτε.','Me vo-i-thá-te.','You help me.'],do:'Ask politely: Could you help me?',hz:'Μπορείτε να με βοηθήσετε;',py:'Bo-rí-te na me vo-i-thí-se-te?',en:'Could you help me?',note:'bo-rí-te na + me (me) + verb.'},
+      {id:'eg5b',base:['Καφές / γάλα','ka-fés / gá-la','coffee / milk'],do:'Ask for coffee WITH milk',hz:'Καφέ με γάλα, παρακαλώ.',py:'Ka-fé me gá-la, pa-ra-ka-ló.',en:'Coffee with milk, please.',note:'me = with.'},
+      {id:'eg5c',base:['Καφές / ζάχαρη','ka-fés / zá-ha-ri','coffee / sugar'],do:'Ask for coffee WITHOUT sugar',hz:'Καφέ χωρίς ζάχαρη, παρακαλώ.',py:'Ka-fé ho-rís zá-ha-ri, pa-ra-ka-ló.',en:'Coffee without sugar, please.',note:'ho-rís = without.'},
+      {id:'eg5d',base:['το τηλέφωνο','to ti-lé-fo-no','the phone'],do:'Make it possessive: my phone',hz:'Το τηλέφωνό μου.',py:'To ti-lé-fo-nó mou.',en:'My phone.',note:'Possessive (mou = my, sou = your) goes AFTER the noun.'}
+    ]},
+    {ch:6,title:'Describing & Connecting',key:'πολύ (very), πιο ... από (more ... than), αλλά (but), γιατί (because).',drills:[
+      {id:'eg6a',base:['Είναι νόστιμο.','Í-ne nó-sti-mo.','It is delicious.'],do:'Boost it: It is very delicious',hz:'Είναι πολύ νόστιμο.',py:'Í-ne po-lí nó-sti-mo.',en:'It is very delicious.',note:'po-lí goes right before the adjective.'},
+      {id:'eg6b',base:['Αυτό / ακριβό / εκείνο','af-tó / a-kri-vó / e-kí-no','this / expensive / that'],do:'Compare: This is more expensive than that',hz:'Αυτό είναι πιο ακριβό από εκείνο.',py:'Af-tó í-ne pió a-kri-vó a-pó e-kí-no.',en:'This is more expensive than that.',note:'pió + adjective + a-pó = more ... than.'},
+      {id:'eg6c',base:['Ακριβό / νόστιμο','a-kri-vó / nó-sti-mo','expensive / tasty'],do:'Contrast with αλλά: Expensive, but tasty',hz:'Είναι ακριβό, αλλά νόστιμο.',py:'Í-ne a-kri-vó, a-lá nó-sti-mo.',en:'It’s expensive, but tasty.',note:'a-lá = but.'},
+      {id:'eg6d',base:['Πάω σπίτι / είμαι κουρασμένος','pá-o spí-ti / í-me kou-ra-zmé-nos','I go home / I’m tired'],do:'Join with γιατί: I’m going home because I’m tired',hz:'Πάω σπίτι γιατί είμαι κουρασμένος.',py:'Pá-o spí-ti ya-tí í-me kou-ra-zmé-nos.',en:'I’m going home because I’m tired.',note:'ya-tí means both “why?” and “because”.'}
+    ]}
+  ]
+};
+</script>
 <script>// Review schedule. Days are whole local calendar days, so clock changes don't matter.
 const NEW_PER_DAY = 5, REVIEW_LIMIT = 15, STEPS = [3, 7, 16, 35, 70];
 function dayNumber(d = new Date()) { return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
@@ -620,21 +1089,32 @@ function planDay(deck, words, today, wanted = () => false) {
 }
 if (typeof module !== 'undefined') module.exports = { schedule, planDay, dayNumber, STEPS };
 </script>
-<script>// One list of missed words, shared by the Mandarin games that are served from the same site.
+<script>// One list of missed words per language, shared by the Daily games served from the same site.
 // Every game carries an identical copy of this file. The original is in the daily-mandarin repo.
+// Mandarin (zh-CN) keeps its exact original keys ('mandarin-shared.v1') so existing progress is untouched.
 const Shared = (() => {
-  const KEY = 'mandarin-shared.v1', NAMES = { 'say-it-first': 'Say It First', 'tone-trainer': 'Tone Trainer', 'delivery-run': 'Delivery Run', 'text-back': 'Text Back', 'mandarin-stories': 'Graded Stories' };
+  const SUPPORTED = ['zh-CN', 'th-TH', 'el-GR'];
+  const LANG = (() => {
+    try {
+      const p = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('lang') : '';
+      if (SUPPORTED.includes(p)) return p;
+    } catch (e) {}
+    return 'zh-CN';
+  })();
+  const key = (base, lang = LANG) => lang && lang !== 'zh-CN' ? `${base}:${lang}` : base;
+  const KEY = key('mandarin-shared.v1', LANG);
+  const NAMES = { 'say-it-first': 'Say It First', 'tone-trainer': 'Tone Trainer', 'delivery-run': 'Delivery Run', 'text-back': 'Text Back', 'mandarin-stories': 'Graded Stories' };
   const day = (d = new Date()) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
-  function read() {
+  function read(lang = LANG) {
     const out = { words: Object.create(null), days: {} };
     try {
-      const o = JSON.parse(localStorage.getItem(KEY)) || {};
+      const o = JSON.parse(localStorage.getItem(key('mandarin-shared.v1', lang))) || {};
       for (const [hz, w] of Object.entries(o.words || {})) if (w && w.n > 0 && typeof w.py === 'string' && typeof w.en === 'string' && NAMES[w.from]) out.words[hz] = { n: Math.min(9, w.n), py: w.py, en: w.en, from: w.from, at: +w.at || 0, seen: w.seen && typeof w.seen === 'object' ? w.seen : {} };
       for (const [d, list] of Object.entries(o.days || {})) if (Array.isArray(list)) out.days[d] = list.filter(g => NAMES[g]);
     } catch (e) {}
     return out;
   }
-  function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); return true; } catch (e) { return false; } }
+  function write(o, lang = LANG) { try { localStorage.setItem(key('mandarin-shared.v1', lang), JSON.stringify(o)); return true; } catch (e) { return false; } }
   // ok: true = right, false = missed, null = seen but not judged. Right answers in any game clear a word.
   function note(game, word, ok) {
     const o = read(), now = Date.now(); let w = o.words[word.hz];
@@ -654,23 +1134,29 @@ const Shared = (() => {
   }
   function done(game) {
     const o = read(), list = o.days[day()] || (o.days[day()] = []); if (!list.includes(game)) list.push(game); write(o);
-    try { if (parent !== window) parent.postMessage({ mandarinDone: game }, '*'); } catch (e) {}
+    try { if (parent !== window) parent.postMessage({ mandarinDone: game, lang: LANG }, '*'); } catch (e) {}
   }
-  return { KEY, NAMES, day, read, write, note, boost, wanted, done };
+  return { KEY, LANG, SUPPORTED, NAMES, key, day, read, write, note, boost, wanted, done };
 })();
 if (typeof module !== 'undefined') module.exports = Shared;
 </script>
 <script>{
-const $app = document.getElementById('app'), KEY = 'say-it-first.v1';
+const $app = document.getElementById('app'), LANG = Shared.LANG, IS_ZH = LANG === 'zh-CN', KEY = Shared.key('say-it-first.v1');
+const PACK = !IS_ZH && typeof LANG_PACKS !== 'undefined' && LANG_PACKS[LANG] || null;
+const ADECK = PACK ? PACK.deck : DECK, ADAYS = PACK ? PACK.days : DAYS, APACKS = PACK ? PACK.packs : PACKS, AGRAMMAR = PACK ? PACK.grammar : GRAMMAR;
+const TOTAL_DAYS = ADAYS.length, LANG_NAME = PACK ? PACK.name : 'Mandarin', SCRIPT_NAME = PACK ? PACK.scriptName : 'Chinese characters', VOICE_HINT = PACK ? PACK.voiceHint : 'Chinese (China mainland)';
+const MANIFEST_URL = PACK ? PACK.manifest : 'audio/manifest.json', AUDIO_DIR = PACK ? PACK.audioDir : 'audio/';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const CARDS = new Map(DECK.map(c => [c.id, c]));
-const DRILLS = GRAMMAR.flatMap(g => g.drills.map(d => Object.assign({ ch: g.ch, title: g.title }, d)));
+const CARDS = new Map(ADECK.map(c => [c.id, c]));
+const DRILLS = AGRAMMAR.flatMap(g => g.drills.map(d => Object.assign({ ch: g.ch, title: g.title }, d)));
 const DRILL = new Map(DRILLS.map(d => [d.id, d]));
 const card = id => CARDS.get(id);
 // "." joins syllables of one word. Shown joined, with ’ before a syllable that starts with a vowel (kě’ài).
 const VOWEL = /^[aeoāáǎàēéěèōóǒò]/i;
-const flat = py => py.split('.').reduce((a, s) => a + (VOWEL.test(s) ? '’' : '') + s);
-const sylls = py => py.split(/[ .]/).filter(s => /[a-zü]/i.test(s)).length;
+const flat = py => IS_ZH ? py.split('.').reduce((a, s) => a + (VOWEL.test(s) ? '’' : '') + s) : py;
+const sylls = py => IS_ZH
+  ? py.split(/[ .]/).filter(s => /[a-zü]/i.test(s)).length
+  : py.normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[\s-]+/).filter(s => /[a-zɔɛʉəŋ]/i.test(s)).length;
 
 /* ---------- saved progress (never includes recordings) ---------- */
 let S = { words: {}, days: [], hanzi: false, grammar: {}, gdays: [] }, canSave = true;
@@ -684,19 +1170,21 @@ function load() {
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } }
 load();
 
-/* ---------- Chinese voice: recorded neural clips first, the device voice as fallback ---------- */
+/* ---------- voice: recorded neural clips first, the device voice as fallback ---------- */
 let voice = null, voicesKnown = false, talk = 0, clips = null, voiceEl = null;
 function pickVoice() {
   if (!('speechSynthesis' in window)) { voicesKnown = true; return; }
   const vs = speechSynthesis.getVoices(); if (vs.length) voicesKnown = true;
-  voice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || null;
+  if (IS_ZH) voice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || null;
+  else if (LANG === 'th-TH') voice = vs.find(v => /th[-_]TH/i.test(v.lang)) || vs.find(v => /^th/i.test(v.lang)) || null;
+  else voice = vs.find(v => /el[-_]GR/i.test(v.lang)) || vs.find(v => /^el/i.test(v.lang)) || null;
 }
 pickVoice();
 const refresh = () => { if (screen === 'home') home(); else if (screen === 'grammar') grammarHome(); };
 if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { pickVoice(); refresh(); };
 setTimeout(() => { if (!voicesKnown) { voicesKnown = true; pickVoice(); refresh(); } }, 2500);
 // The single offline file has no audio folder next to it, so it skips straight to the device voice.
-if (location.protocol !== 'file:' && window.fetch) fetch('audio/manifest.json').then(r => r.ok ? r.json() : null)
+if (location.protocol !== 'file:' && window.fetch) fetch(MANIFEST_URL).then(r => r.ok ? r.json() : null)
   .then(m => { if (m && m.clips) { clips = m.clips; refresh(); } }).catch(() => {});
 function hush() {
   talk++; try { speechSynthesis.cancel(); } catch (e) {}
@@ -706,13 +1194,13 @@ function hush() {
 function synth(text, rate) {
   if (!('speechSynthesis' in window)) return;
   if (!voice) pickVoice();
-  const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = rate;
+  const u = new SpeechSynthesisUtterance(text); u.lang = LANG; if (voice) u.voice = voice; u.rate = rate;
   speechSynthesis.speak(u);
 }
 function say(text, rate = .85) {
   hush(); const c = clips && clips[text];
   if (!c) return synth(text, rate);
-  const mine = talk, el = voiceEl = new Audio('audio/' + (rate <= .75 ? c.s : c.n));
+  const mine = talk, el = voiceEl = new Audio(AUDIO_DIR + (rate <= .75 ? c.s : c.n));
   const fall = () => { if (mine !== talk || el !== voiceEl) return; voiceEl = null; synth(text, rate); };
   el.onerror = fall;
   const p = el.play(); if (p) p.catch(e => { if (!e || e.name !== 'AbortError') fall(); });
@@ -762,7 +1250,9 @@ addEventListener('pagehide', () => { hush(); cancelRec(); });
 let screen = 'home', R = null, wf = { pack: 'all', show: 'all' };
 const item = id => R && R.mode === 'g' ? DRILL.get(id) : card(id);
 function tone(s) { const m = s.normalize('NFD'); return /̄/.test(m) ? 1 : /́/.test(m) ? 2 : /̌/.test(m) ? 3 : /̀/.test(m) ? 4 : 0; }
-const pinyin = py => py.split(' ').map(w => w.split('.').map((s, i) => `<span class="t${tone(s)}">${i && VOWEL.test(s) ? '’' : ''}${esc(s)}</span>`).join('')).join(' ');
+const pinyin = py => IS_ZH
+  ? py.split(' ').map(w => w.split('.').map((s, i) => `<span class="t${tone(s)}">${i && VOWEL.test(s) ? '’' : ''}${esc(s)}</span>`).join('')).join(' ')
+  : esc(flat(py));
 const icon = path => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
 const mic = icon('M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8');
 const speaker = icon('M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q6 7 0 14');
@@ -789,14 +1279,15 @@ const chapterIcons = [
   'M3 4h18v13h-9l-6 4v-4H3zM8 11h.1m4 0h.1m4 0h.1'
 ];
 function badge(ch, complete, drill) {
-  let path = chapterIcons[ch - 1];
-  if (drill === 'g1a') path = clock;
-  if (drill === 'g1b') path = 'M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12zM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0';
+  let path = chapterIcons[(ch - 1) % chapterIcons.length];
+  if (IS_ZH && drill === 'g1a') path = clock;
+  if (IS_ZH && drill === 'g1b') path = 'M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12zM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0';
   return `<span class="badge${complete ? ' seal' : ''}">${icon(complete ? 'M5 12l5 5 9-10' : path)}</span>`;
 }
 function picture(c) {
   if (c.dots) return `<div class="dots" role="img" aria-label="Dots to count">${'<i></i>'.repeat(c.dots)}</div>`;
-  if (ART[c.id]) return `<img class="painting ${SCENES.includes(c.id) ? 'scene' : 'item'}" src="${ART[c.id]}" alt="">`;
+  const k = c.art || c.id;
+  if (ART[k]) return `<img class="painting ${SCENES.includes(k) ? 'scene' : 'item'}" src="${ART[k]}" alt="">`;
   return `<div class="pic" aria-hidden="true">${esc(c.pic)}</div>`;
 }
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -808,31 +1299,31 @@ const mastered = d => { const w = S.grammar[d.id]; return !!w && w.last !== 'mis
 const sum = p => [p.reviews.length && plural(p.reviews.length, 'review'), p.fresh.length && plural(p.fresh.length, p.word)].filter(Boolean).join(' and ');
 function plans() {
   const t = dayNumber(), ask = Shared.wanted('say-it-first');
-  const w = Object.assign(planDay(DECK, S.words, t, c => ask(c.hz)), { word: 'new word' }), g = Object.assign(planDay(DRILLS, S.grammar, t), { word: 'new drill' });
+  const w = Object.assign(planDay(ADECK, S.words, t, c => ask(c.hz)), { word: 'new word' }), g = Object.assign(planDay(DRILLS, S.grammar, t), { word: 'new drill' });
   return { t, w, g, wn: w.reviews.length + w.fresh.length, gn: g.reviews.length + g.fresh.length };
 }
 const modes = (cur, P) => `<div class="modes" role="group" aria-label="Practice mode">
   <button data-act="mode-w" aria-pressed="${cur === 'w'}">Today’s Words<small>${P.wn ? `${P.wn} to say` : 'done today'}</small></button>
-  <button data-act="mode-g" aria-pressed="${cur === 'g'}">Grammar Reflex (18 Ch.)<small>${P.gn ? `${P.gn} to say` : 'done today'}</small></button></div>`;
-const voiceNote = () => voicesKnown && !voice && !clips ? '<p class="note">No Mandarin voice found, so answers may be silent or sound wrong. On iPhone or Mac, add a Chinese (China mainland) voice under Settings, Accessibility, Spoken Content.</p>' : '';
+  <button data-act="mode-g" aria-pressed="${cur === 'g'}">Grammar Reflex (${AGRAMMAR.length} Ch.)<small>${P.gn ? `${P.gn} to say` : 'done today'}</small></button></div>`;
+const voiceNote = () => voicesKnown && !voice && !clips ? `<p class="note">No ${LANG_NAME} voice found, so answers may be silent or sound wrong. On iPhone or Mac, add a ${VOICE_HINT} voice under Settings, Accessibility, Spoken Content.</p>` : '';
 const saveNote = () => canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>';
 function wireModes() { on('mode-w', home); on('mode-g', grammarHome); }
 
 function home() {
-  const P = plans(), { t, w: p } = P, known = DECK.filter(c => S.words[c.id]);
+  const P = plans(), { t, w: p } = P, known = ADECK.filter(c => S.words[c.id]);
   const next = known.length ? Math.min(...known.map(c => S.words[c.id].due)) : t;
-  const nextDay = known.length < DECK.length ? t + 1 : Math.max(next, t + 1);
-  const at = DECK.findIndex(c => !S.words[c.id]), ladder = at < 0 ? 'All 60 days started' : `Day ${dayOf(at)} of 60: ${DAYS[dayOf(at) - 1]}`;
-  show('home', `<header class="hero"><img src="${ART['home-cards']}" alt=""><h1>Say It First</h1></header><p class="lead">See it, say it in Mandarin, then hear the answer.</p>${modes('w', P)}
+  const nextDay = known.length < ADECK.length ? t + 1 : Math.max(next, t + 1);
+  const at = ADECK.findIndex(c => !S.words[c.id]), ladder = at < 0 ? `All ${TOTAL_DAYS} days started` : `Day ${dayOf(at)} of ${TOTAL_DAYS}: ${ADAYS[dayOf(at) - 1]}`;
+  show('home', `<header class="hero"><img src="${ART['home-cards']}" alt=""><h1>Say It First</h1></header><p class="lead">See it, say it in ${LANG_NAME}, then hear the answer.</p>${modes('w', P)}
   ${voiceNote()}${saveNote()}
-  <section class="card stack"><span class="tag">${esc(ladder)}</span>${bar(known.length, DECK.length, 'Words started')}
+  <section class="card stack"><span class="tag">${esc(ladder)}</span>${bar(known.length, ADECK.length, 'Words started')}
   ${P.wn ? `<h2>Today: ${sum(p)}</h2><button class="main" data-act="start">${mic}Start speaking</button>`
     : `<h2>Done for today</h2><p>Your next words are ready ${when(nextDay, t)}.</p>`}
   ${known.length ? `<button data-act="extra">Practise my weakest five</button>` : ''}
-  <p class="soft">${known.length ? `${plural(S.days.length, 'day')} practised, ${known.length} of ${DECK.length} words started.` : 'Your recordings are never saved or sent anywhere. Each one is dropped when you move on.'}</p></section>
-  <button data-act="words">${icon('M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14')}Browse all ${DECK.length} words</button>
+  <p class="soft">${known.length ? `${plural(S.days.length, 'day')} practised, ${known.length} of ${ADECK.length} words started.` : 'Your recordings are never saved or sent anywhere. Each one is dropped when you move on.'}</p></section>
+  <button data-act="words">${icon('M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14')}Browse all ${ADECK.length} words</button>
   ${known.length || DRILLS.some(d => S.grammar[d.id]) ? `<button data-act="copy">Copy my progress</button><div id="copied"></div>` : ''}
-  <button class="plain onjade" data-act="hz" aria-pressed="${S.hanzi}">${S.hanzi ? 'Hide' : 'Show'} Chinese characters in answers</button>`);
+  <button class="plain onjade" data-act="hz" aria-pressed="${S.hanzi}">${S.hanzi ? 'Hide' : 'Show'} ${SCRIPT_NAME} in answers</button>`);
   wireModes();
   on('start', () => begin('w', [...p.reviews, ...p.fresh].map(c => c.id), false));
   on('extra', () => begin('w', weakest(known, S.words), true));
@@ -846,36 +1337,36 @@ function grammarHome() {
   const P = plans(), { t, g: p } = P, started = DRILLS.filter(d => S.grammar[d.id]), good = DRILLS.filter(mastered).length;
   show('grammar', `<h1>Grammar Reflex</h1><p class="lead">Read the base sentence, change it as asked, say the new one aloud, then check.</p>${modes('g', P)}
   ${voiceNote()}${saveNote()}
-  <section class="card stack"><span class="tag">${good} of ${DRILLS.length} drills mastered across 18 chapters</span>${bar(good, DRILLS.length, 'Drills mastered')}
+  <section class="card stack"><span class="tag">${good} of ${DRILLS.length} drills mastered across ${AGRAMMAR.length} chapters</span>${bar(good, DRILLS.length, 'Drills mastered')}
   ${P.gn ? `<h2>Today: ${sum(p)}</h2><button class="main" data-act="gstart">${mic}Start grammar round</button>` : `<h2>Grammar done for today</h2><p>Pick a chapter below to keep going.</p>`}
   ${started.length ? `<button data-act="gextra">Practise my weakest five</button>` : ''}</section>
-  <section class="card"><h2>Chapters</h2><ul>${GRAMMAR.map(g => {
+  <section class="card"><h2>Chapters</h2><ul>${AGRAMMAR.map(g => {
     const m = g.drills.filter(mastered).length, s = g.drills.filter(d => S.grammar[d.id]).length;
     return `<li class="chap">${badge(g.ch, m === g.drills.length)}<div><b>${g.ch}. ${esc(g.title)}</b><small>${esc(g.key)}</small>${bar(m, g.drills.length, `Chapter ${g.ch} mastered`)}<small>${m}/${g.drills.length} mastered, ${s} started</small></div><button data-ch="${g.ch}" aria-label="Drill chapter ${g.ch}">Drill</button></li>`;
   }).join('')}</ul></section>`);
   wireModes();
   on('gstart', () => begin('g', [...p.reviews, ...p.fresh].map(d => d.id), false));
   on('gextra', () => begin('g', weakest(started, S.grammar), true));
-  $app.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => begin('g', GRAMMAR[b.dataset.ch - 1].drills.map(d => d.id), false));
+  $app.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => begin('g', AGRAMMAR[b.dataset.ch - 1].drills.map(d => d.id), false));
 }
 
 function words() {
-  const t = dayNumber(), started = DECK.filter(c => S.words[c.id]).length;
-  const full = DAYS.filter((_, d) => DECK.slice(d * 5, d * 5 + 5).every(c => S.words[c.id])).length;
-  const range = wf.pack === 'all' ? [1, 60] : PACKS[wf.pack].slice(1);
+  const t = dayNumber(), started = ADECK.filter(c => S.words[c.id]).length;
+  const full = ADAYS.filter((_, d) => ADECK.slice(d * 5, d * 5 + 5).every(c => S.words[c.id])).length;
+  const range = wf.pack === 'all' ? [1, TOTAL_DAYS] : APACKS[wf.pack].slice(1);
   const keep = c => { const w = S.words[c.id]; return wf.show === 'all' || (wf.show === 'started' ? !!w : wf.show === 'new' ? !w : !!w && w.missed > 0); };
   let list = '';
   for (let d = range[0]; d <= range[1]; d++) {
-    const cs = DECK.slice((d - 1) * 5, d * 5), shown = cs.filter(keep);
+    const cs = ADECK.slice((d - 1) * 5, d * 5), shown = cs.filter(keep);
     if (!shown.length) continue;
-    list += `<h3><span>Day ${d}: ${esc(DAYS[d - 1])}</span><span>${cs.filter(c => S.words[c.id]).length}/5</span></h3><ul>${shown.map(c => {
+    list += `<h3><span>Day ${d}: ${esc(ADAYS[d - 1])}</span><span>${cs.filter(c => S.words[c.id]).length}/5</span></h3><ul>${shown.map(c => {
       const w = S.words[c.id];
-      return `<li class="w"><button class="wrow" data-say="${esc(c.id)}" aria-label="Hear ${esc(flat(c.py))}, ${esc(c.en)}"><span><b>${esc(flat(c.py))}</b>${S.hanzi ? ` <span lang="zh-CN">${esc(c.hz)}</span>` : ''} ${esc(c.en)}</span><span>${w ? (w.missed ? `missed ${w.missed}, ` : '') + when(w.due, t) : 'new'}</span></button></li>`;
+      return `<li class="w"><button class="wrow" data-say="${esc(c.id)}" aria-label="Hear ${esc(flat(c.py))}, ${esc(c.en)}"><span><b>${esc(flat(c.py))}</b>${S.hanzi ? ` <span lang="${LANG}">${esc(c.hz)}</span>` : ''} ${esc(c.en)}</span><span>${w ? (w.missed ? `missed ${w.missed}, ` : '') + when(w.due, t) : 'new'}</span></button></li>`;
     }).join('')}</ul>`;
   }
   show('words', `<div class="top"><button data-act="back">Back</button><h1 class="sm">Words</h1></div>
-  <section class="card stack"><span class="tag">${started} of ${DECK.length} words started, ${full} of 60 days complete</span>${bar(started, DECK.length, 'Words started')}
-  <div class="row"><label>Pack<select data-f="pack"><option value="all">All 60 days</option>${PACKS.map(([n, a, b], i) => `<option value="${i}"${String(wf.pack) === String(i) ? ' selected' : ''}>${esc(n)} (${a}–${b})</option>`).join('')}</select></label>
+  <section class="card stack"><span class="tag">${started} of ${ADECK.length} words started, ${full} of ${TOTAL_DAYS} days complete</span>${bar(started, ADECK.length, 'Words started')}
+  <div class="row"><label>Pack<select data-f="pack"><option value="all">All ${TOTAL_DAYS} days</option>${APACKS.map(([n, a, b], i) => `<option value="${i}"${String(wf.pack) === String(i) ? ' selected' : ''}>${esc(n)} (${a}–${b})</option>`).join('')}</select></label>
   <label>Show<select data-f="show">${[['all', 'All'], ['started', 'Started'], ['new', 'Not started'], ['missed', 'Missed']].map(([v, n]) => `<option value="${v}"${wf.show === v ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
   <p class="soft">Tap a word to hear it.</p></section>
   <section class="card">${list || '<p>No words match.</p>'}</section>`);
@@ -894,15 +1385,15 @@ function leave() { const g = R && R.mode === 'g'; hush(); cancelRec(); dropTake(
 function round() {
   if (!R) return;
   const g = R.mode === 'g', c = item(R.queue[0]), store = g ? S.grammar : S.words, t = dayNumber(), again = R.first[c.id], done = R.total - new Set(R.queue).size;
-  const n = sylls(c.py), big = n > 4 ? 'py pys' : 'py';
+  const n = c.sylls || sylls(c.py), big = n > 4 || (!IS_ZH && flat(c.py).length > 13) ? 'py pys' : 'py';
   const top = `<div class="top"><button data-act="leave">Stop</button>${bar(done, R.total, g ? 'Drills finished' : 'Words finished')}<span>${done}/${R.total}</span></div>`;
   const note = micMsg ? `<p class="note">${micMsg}</p>` : '';
-  const hz = s => S.hanzi ? `<div class="hz" lang="zh-CN">${esc(s)}</div>` : '';
+  const hz = s => S.hanzi ? `<div class="hz" lang="${LANG}">${esc(s)}</div>` : '';
   if (R.phase !== 'answer') {
     const tag = again ? 'Try it once more' : R.extra ? 'Extra practice' : R.from[c.id] ? `Missed in ${R.from[c.id]}` : store[c.id] ? 'Review' : g ? 'New drill' : 'New word';
     const live = R.phase === 'recording', asking = R.phase === 'asking';
     const body = g ? `<section class="card prompt gp"><div class="chapter">${badge(c.ch, false, c.id)}<span class="tag">Chapter ${c.ch}: ${esc(c.title)} · ${tag}</span></div>
-      <div class="base"><div class="pys">${pinyin(c.base[1])}</div>${S.hanzi ? `<div class="hzs" lang="zh-CN">${esc(c.base[0])}</div>` : ''}<span class="soft">${esc(c.base[2])}</span></div>
+      <div class="base"><div class="pys">${pinyin(c.base[1])}</div>${S.hanzi ? `<div class="hzs" lang="${LANG}">${esc(c.base[0])}</div>` : ''}<span class="soft">${esc(c.base[2])}</span></div>
       <div class="arrow">${arrow}</div><h2>${esc(c.do)}</h2><span class="soft">Aim: ${esc(c.en)} · ${plural(n, 'syllable')}</span></section>`
       : `<section class="card prompt vocab"><span class="tag">${tag}</span>${picture(c)}<h2>${esc(c.cue)}</h2>
       <span class="soft">${plural(n, 'syllable')}</span>${c.hear && !live && !asking ? `<button data-act="hear">Hear them</button>` : ''}</section>`;
@@ -914,7 +1405,7 @@ function round() {
     const grade = (r, label) => `<button data-act="${r}">${label}<small>${R.extra || again ? (r === 'miss' ? 'try again' : 'done') : when(schedule(store[c.id], r, t).due, t)}</small></button>`;
     const extra = g ? `<p class="tip"><b>Rule:</b> ${esc(c.note)}</p><p class="soft">Changed from: ${esc(flat(c.base[1]))}</p>`
       : `<p class="tip">${esc(c.tip)}</p>
-    <div class="ex"><div><b>${esc(c.ex[1])}</b>${S.hanzi ? `<span lang="zh-CN">${esc(c.ex[0])}</span><br>` : ''}<span class="soft">${esc(c.ex[2])}</span></div><button data-act="ex" aria-label="Hear the example sentence">Hear</button></div>`;
+    <div class="ex"><div><b>${esc(c.ex[1])}</b>${S.hanzi ? `<span lang="${LANG}">${esc(c.ex[0])}</span><br>` : ''}<span class="soft">${esc(c.ex[2])}</span></div><button data-act="ex" aria-label="Hear the example sentence">Hear</button></div>`;
     show('round', `${top}<section class="card stack answer"><div><div class="${big}">${pinyin(c.py)}</div>${hz(c.hz)}<p>${esc(c.en)}</p></div>
     <div class="row"><button data-act="ans">${speaker}Hear it</button><button data-act="slow">Slowly</button></div>
     ${takeUrl ? `<div class="row"><button data-act="mine">Play mine</button><button data-act="both">Mine, then it</button></div>` : ''}
@@ -953,11 +1444,11 @@ function finish() {
 }
 function report() {
   const t = dayNumber(), d = new Date(), iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const known = DECK.filter(c => S.words[c.id]), hard = known.filter(c => S.words[c.id].missed).sort((a, b) => S.words[b.id].missed - S.words[a.id].missed);
-  const name = c => `${c.hz} ${flat(c.py)} (${c.en})`, at = DECK.findIndex(c => !S.words[c.id]);
+  const known = ADECK.filter(c => S.words[c.id]), hard = known.filter(c => S.words[c.id].missed).sort((a, b) => S.words[b.id].missed - S.words[a.id].missed);
+  const name = c => `${c.hz} ${flat(c.py)} (${c.en})`, at = ADECK.findIndex(c => !S.words[c.id]);
   const gk = DRILLS.filter(x => S.grammar[x.id]), ghard = gk.filter(x => S.grammar[x.id].missed).sort((a, b) => S.grammar[b.id].missed - S.grammar[a.id].missed);
-  const chs = GRAMMAR.map(g => `${g.ch} ${g.drills.filter(mastered).length}/${g.drills.length}`).join(', ');
-  return `### ${iso}: Say It First\n- Days practised: ${S.days.length}\n- Ladder: ${at < 0 ? 'all 60 days started' : `day ${dayOf(at)} of 60 (${DAYS[dayOf(at) - 1]})`}\n- Words started: ${known.length}/${DECK.length}\n- Most missed: ${hard.slice(0, 8).map(c => `${name(c)} x${S.words[c.id].missed}`).join('; ') || 'none'}\n- Last rating: ${known.map(c => `${name(c)} ${S.words[c.id].last}, next ${when(S.words[c.id].due, t)}`).join('; ')}\n- Grammar Reflex: ${gk.length}/${DRILLS.length} drills started, ${DRILLS.filter(mastered).length} mastered, ${plural(S.gdays.length, 'day')} practised\n- Grammar mastered by chapter: ${chs}\n- Grammar most missed: ${ghard.slice(0, 6).map(x => `ch${x.ch} ${x.hz} (${x.en}) x${S.grammar[x.id].missed}`).join('; ') || 'none'}\n- Self-rated spoken recall. Tones not checked by the game.`;
+  const chs = AGRAMMAR.map(g => `${g.ch} ${g.drills.filter(mastered).length}/${g.drills.length}`).join(', ');
+  return `### ${iso}: Say It First${IS_ZH ? '' : ` (${LANG_NAME})`}\n- Days practised: ${S.days.length}\n- Ladder: ${at < 0 ? `all ${TOTAL_DAYS} days started` : `day ${dayOf(at)} of ${TOTAL_DAYS} (${ADAYS[dayOf(at) - 1]})`}\n- Words started: ${known.length}/${ADECK.length}\n- Most missed: ${hard.slice(0, 8).map(c => `${name(c)} x${S.words[c.id].missed}`).join('; ') || 'none'}\n- Last rating: ${known.map(c => `${name(c)} ${S.words[c.id].last}, next ${when(S.words[c.id].due, t)}`).join('; ')}\n- Grammar Reflex: ${gk.length}/${DRILLS.length} drills started, ${DRILLS.filter(mastered).length} mastered, ${plural(S.gdays.length, 'day')} practised\n- Grammar mastered by chapter: ${chs}\n- Grammar most missed: ${ghard.slice(0, 6).map(x => `ch${x.ch} ${x.hz} (${x.en}) x${S.grammar[x.id].missed}`).join('; ') || 'none'}\n- Self-rated spoken recall. ${LANG === 'el-GR' ? 'Pronunciation' : 'Tones'} not checked by the game.`;
 }
 async function copy() {
   const box = document.getElementById('copied'), text = report();

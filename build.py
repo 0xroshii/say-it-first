@@ -17,6 +17,9 @@ for path in sorted((r/'assets').rglob('*.webp')):
 assert page.count('/*ART*/') == 1
 page = page.replace('/*ART*/', 'const ART=' + json.dumps(art, separators=(',', ':')) +
                     ', SCENES=' + json.dumps(scenes) + ';')
+assert page.count('/*PACKS*/') == 1
+packs_src = '\n'.join((r / 'packs' / f'{code}.js').read_text() for code in ('th-TH', 'el-GR'))
+page = page.replace('/*PACKS*/', packs_src)
 for mark, name in (('DECK', 'deck.js'), ('GRAMMAR', 'grammar.js'), ('SCHEDULE', 'schedule.js'), ('SHARED', 'shared.js'), ('MAIN', 'main.js')):
     assert page.count(f'/*{mark}*/') == 1
     page = page.replace(f'/*{mark}*/', (r/name).read_text())
@@ -30,7 +33,7 @@ head = '''<meta name="description" content="See it, say it in Mandarin, then hea
 assert page.count('<title>') == 1
 (r/'index.html').write_text(page.replace('<title>', head + '<title>'))
 (r/'dist').mkdir(exist_ok=True)
-manifest_probe = "if (location.protocol !== 'file:' && window.fetch) fetch('audio/manifest.json').then(r => r.ok ? r.json() : null)\n  .then(m => { if (m && m.clips) { clips = m.clips; refresh(); } }).catch(() => {});"
+manifest_probe = "if (location.protocol !== 'file:' && window.fetch) fetch(MANIFEST_URL).then(r => r.ok ? r.json() : null)\n  .then(m => { if (m && m.clips) { clips = m.clips; refresh(); } }).catch(() => {});"
 assert page.count(manifest_probe) == 1
 (r/'dist/say-it-first.html').write_text(page.replace(manifest_probe, ''))
 for path in ('index.html', 'dist/say-it-first.html'):
